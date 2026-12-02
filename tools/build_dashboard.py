@@ -370,6 +370,36 @@ def document_html(text, json_document=False):
     return ''.join(blocks)
 
 
+def page_name(path):
+    """Stable, human-readable routes; source paths remain the canonical IDs."""
+    fixed = {
+        'registry/skills.json': 'skills.html',
+        'registry/agents.json': 'agents.html',
+        'documentation/architecture.md': 'architecture.html',
+        'documentation/tool-reference.md': 'tools.html',
+        'documentation/service-access.md': 'services.html',
+        'reports/release-report.md': 'validation.html',
+        'reports/benchmark-results.md': 'benchmarks.html',
+        'reports/upstream-audit.md': 'audits.html',
+        'README.md': 'user-guide.html',
+        'workflows/README.md': 'workflow-guide.html',
+    }
+    if path in fixed:
+        return fixed[path]
+    for pattern, prefix in (
+        (r'\.agents/skills/([^/]+)/SKILL\.md', 'skill-'),
+        (r'agents/portable-definitions/([^/]+)\.md', 'agent-'),
+        (r'workflows/([^/]+)\.json', 'workflow-'),
+    ):
+        match = re.fullmatch(pattern, path)
+        if match:
+            return prefix + match[1] + '.html'
+    match = re.fullmatch(r'reports/([^/]+)\.(md|json)', path)
+    if match:
+        return 'report-' + match[1] + ('-data' if match[2] == 'json' else '') + '.html'
+    return 'source-' + re.sub(r'[^a-z0-9]+', '-', path.lower()).strip('-') + '.html'
+
+
 def render(root=ROOT):
     root = Path(root).resolve()
     src, data = load(root)
@@ -378,17 +408,15 @@ def render(root=ROOT):
               FLOW + '.html': shell('Workflows', workflow(data, src), data['version'], 'workflow')}
     # Every repository-source link gets a readable local HTML companion.
     pending = list(output)
-    def page_name(path):
-        if path == 'registry/skills.json':
-            return 'skills.html'
-        if path == 'registry/agents.json':
-            return 'agents.html'
-        return 'read-' + hashlib.sha256(path.encode()).hexdigest()[:16] + '.html'
+    route_sources = {'skills.html': 'registry/skills.json', 'agents.html': 'registry/agents.json'}
     while pending:
         name = pending.pop()
         def rewrite(match):
             path = unquote(match[1])
             destination = page_name(path)
+            previous = route_sources.setdefault(destination, path)
+            if previous != path or destination in {'index.html', FLOW + '.html'}:
+                raise ValueError(f'Dashboard route collision: {path} -> {destination}')
             if destination not in output:
                 text = src.text(path)
                 title = human(Path(path).stem)
@@ -398,9 +426,6 @@ def render(root=ROOT):
             return 'href="' + destination + '"'
         output[name] = re.sub(r'href="\.\./([^"#]+)"', rewrite, output[name])
         output[name] = output[name].replace('Two HTML pages. Library links open existing Markdown or JSON sources.', 'Local HTML library generated from canonical sources.').replace('Source ↗', 'Read →')
-    # Preserve existing bookmarks to the formerly generic registry view.
-    output['read-' + hashlib.sha256(b'registry/skills.json').hexdigest()[:16] + '.html'] = output['skills.html']
-    output['read-' + hashlib.sha256(b'registry/agents.json').hexdigest()[:16] + '.html'] = output['agents.html']
     for name in ('dashboard.css', 'catalog.css', 'dashboard.js', 'skills.svg', 'agents.svg',
                  'workflows.svg', 'operations.svg', 'sequence-alignment.svg'):
         output['assets/' + name] = src.text((ASSETS / name).as_posix())
@@ -417,8 +442,21 @@ def build(root=ROOT, check=False):
     root = Path(root).resolve()
     output = render(root)
     stale = []
+    dashboard_dir = root / 'dashboard'
+    old_manifest = dashboard_dir / 'manifest.json'
+    obsolete = {}
+    if old_manifest.is_file():
+        if old_manifest.is_symlink():
+            raise ValueError('Linked dashboard manifest refused')
+        previous = json.loads(old_manifest.read_text(encoding='utf-8'))
+        for name, digest in previous.get('outputs', {}).items():
+            if name not in output and re.fullmatch(
+                r'(?:read-[0-9a-f]{16}|(?:skill|agent|workflow|report|source)-[a-z0-9-]+|architecture|tools|services|validation|benchmarks|audits|user-guide)\.html',
+                name,
+            ):
+                obsolete[name] = digest
     # Preflight every destination before writing anything; never follow redirected outputs.
-    for name in output:
+    for name in (*output, *obsolete):
         path = root / 'dashboard' / name
         path.resolve().relative_to(root)
         for parent in (path, *path.parents):
@@ -426,6 +464,14 @@ def build(root=ROOT, check=False):
                 break
             if parent.is_symlink() or (hasattr(parent, 'is_junction') and parent.is_junction()):
                 raise ValueError(f'Linked dashboard destination refused: {parent}')
+    # Never delete a manually edited or untracked file.
+    for name, digest in obsolete.items():
+        path = dashboard_dir / name
+        if path.exists():
+            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise ValueError(f'Modified obsolete dashboard output refused: {name}')
+            if check:
+                stale.append(name)
     for name, body in output.items():
         path = root / 'dashboard' / name
         if check:
@@ -434,6 +480,9 @@ def build(root=ROOT, check=False):
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(body)
+    if not check:
+        for name in obsolete:
+            (dashboard_dir / name).unlink(missing_ok=True)
     return stale
 
 
