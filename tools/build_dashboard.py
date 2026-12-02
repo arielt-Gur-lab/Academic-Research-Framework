@@ -97,12 +97,12 @@ def shell(title, content, version, active):
 <link rel="stylesheet" href="assets/dashboard.css"><link rel="stylesheet" href="assets/catalog.css"><script src="assets/dashboard.js" defer></script></head>
 <body class="page-{e(active)}"><a class="skip" href="#main">Skip to content</a>
 <aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">ARF</span><span>Academic Research<br>Framework</span></a>
-<div class="version">VERSION {e(version)} <span>RESEARCH GUIDE</span></div>
-<nav aria-label="Framework"><p class="nav-label">RESEARCH COMPANION</p>
+<div class="version">VERSION {e(version)} <span>SKILL LIBRARY</span></div>
+<nav aria-label="Framework"><p class="nav-label">SKILL LIBRARY</p>
 <a href="index.html" {'aria-current="page"' if active == 'overview' else ''}>Overview <span>01</span></a>
-<a href="workflows.html" {'aria-current="page"' if active == 'workflow' else ''}>Research tasks <span>02</span></a>
-<a href="showcase.html">Demonstrations</a><a href="skills.html">Skills</a><a href="agents.html">Agents</a><details class="secondary-nav"><summary>Documentation &amp; evidence</summary>{links}</details></nav>
-<div class="sidebar-note"><strong>Research guide</strong><p>Browse procedures and examples. Execution requires your research environment.</p></div></aside>
+<a href="skills.html" {'aria-current="page"' if active == 'skills' else ''}>Skills <span>02</span></a>
+<a href="showcase.html" {'aria-current="page"' if active == 'showcase' else ''}>Demonstrations</a><p class="nav-label">OPTIONAL COORDINATION</p><a href="agents.html" {'aria-current="page"' if active == 'agents' else ''}>Agents</a><a href="workflows.html" {'aria-current="page"' if active == 'workflow' else ''}>Workflows</a><details class="secondary-nav"><summary>Documentation &amp; evidence</summary>{links}</details></nav>
+<div class="sidebar-note"><strong>Start with a skill</strong><p>Choose a procedure for your question. Use roles or workflows only when useful.</p></div></aside>
 <div class="workspace"><header class="topbar"><span>ARF <span class="slash">/</span> {e(title)}</span><span>Offline · no data sent</span></header>
 <main id="main" tabindex="-1">{content}</main>
 <footer><span>Generated from local ARF sources · scientific conclusions require human review.</span><a href="manifest.json">Build provenance</a></footer></div>
@@ -157,8 +157,17 @@ def overview(d):
         f'<div><strong>{n:02}<img class="arf-stat-icon" src="assets/{icon}.svg" width="24" height="24" alt="" aria-hidden="true"></strong>'
         f'<span>{label}</span><small>{hint}</small></div>'
         for n, label, hint, icon in stats)
-    command = re.search(r'^> (Use \$fasta-quality-control.*)$', d['readme'], re.M).group(1)
-    steps = ''.join(f'<li><span>{i:02}</span>{e(human(s["id"]))}</li>' for i, s in enumerate(d['flow']['stages'], 1))
+    command = ("Check whether ARF has a relevant skill for my research question. Read and apply "
+               "the smallest relevant set of skills. If none fits, tell me and answer normally. "
+               "Briefly identify the skills used and important limitations.")
+    examples = [
+        ("Check a scientific claim", "claim-evidence-mapping"),
+        ("Review an experimental design", "experimental-design-review"),
+        ("Inspect an analysis script", "research-code-review"),
+        ("Interpret a sequence variant", "nucleotide-variant-analysis"),
+    ]
+    steps = ''.join(f'<li><span>{i:02}</span><a href="skills.html#skill-{e(name)}">{e(label)}</a></li>'
+                    for i, (label, name) in enumerate(examples, 1))
     bench, behavior, release = d['benchmark'], d['behavior'], d['release']
     counts = bench['counts']
     behavior_rows = ''.join(f'<li>{e(x)}</li>' for x in behavior['limitations'])
@@ -172,17 +181,19 @@ def overview(d):
         ('Native role execution', d['native']['status'],
          'Captured evidence does not establish the native spawn target or child identity.', 'reports/native-role-assessment.json')]
     evidence = ''.join(f'<tr><th scope="row">{e(name)}</th><td><strong>{e(result)}</strong><p>{e(note)}</p></td><td>{source_link(path, "Evidence")}</td></tr>' for name, result, note, path in rows)
-    return f'''<div class="eyebrow">RESEARCH, WITH TRACEABLE EVIDENCE</div><h1>Choose your next research task.</h1>
-<p class="lede">Move from a question to a reviewable result. Find the right capability,<br class="wide-only"> follow its handoffs, and keep uncertainty visible.</p>
-<p><a class="button primary" href="workflows.html">Browse all research tasks</a> · <a href="showcase.html">See example results</a></p><section aria-labelledby="framework-inventory"><h2 id="framework-inventory">Framework inventory</h2><div class="stats">{strip}</div></section>
-<div class="overview-grid"><section class="featured"><div class="section-kicker">EXPLORE A WORKFLOW <span>01 / {len(d['flows']):02}</span></div>
-<div class="arf-feature-heading"><h2>Sequence, reference &amp; variants</h2><img class="arf-sequence-art" src="assets/sequence-alignment.svg" width="96" height="64" alt="" aria-hidden="true"></div><p>Follow the defined path from sequence quality control to interpretation and reproducibility review.</p>
+    return f'''<div class="eyebrow">ACADEMIC &amp; SCIENTIFIC SKILLS</div><h1>Find a skill for your research question.</h1>
+<p class="lede">ARF is a reusable skill library for AI assistants. Consult the relevant method, apply it to your task, and check the result. Agents and workflows are optional.</p>
+<p><a class="button primary" href="skills.html">Browse the skill library</a> · <a href="showcase.html">See worked examples</a></p><section aria-labelledby="framework-inventory"><h2 id="framework-inventory">Framework inventory</h2><div class="stats">{strip}</div></section>
+<div class="overview-grid"><section class="featured"><div class="section-kicker">START WITH YOUR TASK</div>
+<div class="arf-feature-heading"><h2>Skills for everyday research</h2></div><p>Open a skill to see when it applies, what evidence it needs, and how to use it.</p>
 <ol class="mini-flow">{steps}</ol>
-<div class="inline-meta">{tag(str(sum(s['independent_review'] for s in d['flow']['stages'])) + ' independent review stages', 'agent')}{tag('Human review required', 'warning')}</div>
-<a class="button primary" href="sequence-reference-variants.html">Explore this workflow <span aria-hidden="true">→</span></a></section>
-<section class="quick-start"><div class="section-kicker">QUICK START</div><h2>Start with one skill</h2><p>Open the ARF repository in Codex. Supply your original inputs, then use this example from the README.</p>
-<div class="command"><code id="quick-command" dir="ltr">{e(command)}</code><button type="button" data-copy="quick-command">Copy invocation</button></div>
-<p class="small">A skill provides a procedure. Tool availability and execution must be checked separately.</p>{source_link('README.md', 'Setup & usage')}</section></div>
+<p class="small">Use one skill or a small combination. No agent or workflow is required.</p>
+<a class="button primary" href="skills.html">Explore all {len(d['skills'])} skills <span aria-hidden="true">→</span></a></section>
+<section class="quick-start"><div class="section-kicker">QUICK START</div><h2>Ask in your own words</h2><p>Share ARF with your assistant, supply your research question and use this prompt. You do not need to know a skill name.</p>
+<div class="command"><code id="quick-command" dir="ltr">{e(command)}</code><button type="button" data-copy="quick-command">Copy request</button></div>
+<p class="small">The assistant must be able to read the actual skill instructions. This dashboard does not run the assistant.</p>{source_link('README.md', 'Setup & usage')}</section></div>
+<section class="section"><div class="section-heading"><div><div class="eyebrow">WHEN A TASK NEEDS MORE</div><h2>Optional coordination</h2></div><img class="arf-sequence-art" src="assets/sequence-alignment.svg" width="96" height="64" alt="" aria-hidden="true"></div>
+<p>For genuinely dependent steps or independent review, use an <a href="agents.html">agent role</a> or a <a href="workflows.html">workflow</a>. For example, <a href="sequence-reference-variants.html">sequence, reference &amp; variant analysis</a> can link several skills and checks. A focused question normally does not need this structure.</p></section>
 <section class="section"><div class="section-heading"><div><div class="eyebrow">EVIDENCE BEFORE CONFIDENCE</div><h2>What has actually been checked?</h2></div>{source_link('reports/release-report.md', 'Full release record')}</div>
 <p class="small">Recorded evidence · deterministic run {e(bench['executed_at_utc'])}. A registered capability is not scientific validation.</p>
 <div class="table-scroll"><table><caption class="sr-only">Recorded ARF validation evidence and its limitations</caption><thead><tr><th scope="col">Check</th><th scope="col">Result &amp; scope</th><th scope="col">Source</th></tr></thead><tbody>{evidence}</tbody></table></div>
@@ -201,7 +212,7 @@ def workflow_catalog(d):
 <p><strong>Bring:</strong> {e(', '.join(human(x) for x in initial))}</p>
 <p><strong>Receive:</strong> {e(', '.join(human(x) for x in flow['stages'][-1]['produces']))}</p>
 <details><summary>Execution requirements</summary><p>{len(flow['stages'])} defined stages. Check each skill's tools and source access before starting. Independent review requires actual host delegation; unavailable tools and single-model review must remain explicit. Human review is required before accepting conclusions.</p></details></article>''')
-    return f'''<h1>Find a research workflow</h1><p class="lede">Choose a task, inspect its inputs and outputs, then follow the procedure in your research environment.</p>
+    return f'''<h1>Optional research workflows</h1><p class="lede">Combine skills when a task genuinely needs ordered handoffs, multiple specialties or independent review.</p>
 <p>For a simple question, answer directly. For a focused analysis, start with <a href="skills.html">one skill</a>. Use a full workflow when its handoffs and review stages serve the task.</p>
 <div class="filters"><label>Search tasks or skills<input id="workflow-search" type="search" aria-controls="workflow-list" placeholder="Try literature, primer, or manuscript"></label><button id="reset-workflows" type="button">Clear search</button></div>
 <p id="workflow-count" role="status">{len(rows)} workflows</p><p id="no-workflows" hidden>No matching tasks. Clear the search or try a broader term.</p>
@@ -311,7 +322,7 @@ def agents_catalog(d, src):
 <section class="agent-workflow-section"><h3>Workflow responsibilities</h3><ul class="catalog-workflows">{''.join(workflow_rows) or '<li>No workflow stage assigned in the definitions. This role can still be requested for an individual task.</li>'}</ul></section></div>
 <aside class="catalog-detail-side"><h3>Assigned skills <span>{len(agent['skills'])}</span></h3><p class="catalog-help">Open a skill to inspect its method and computational limits.</p><ul class="agent-skills">{skill_links}</ul></aside></div></details>''')
     options = ''.join(f'<option value="{e(f["id"])}">{e(human(f["id"]))}</option>' for f in d['flows'])
-    return f'''<div class="catalog-heading"><div><div class="eyebrow">RESEARCH TEAM</div><h1>Know who does what.</h1><p class="lede">Explore each agent’s responsibilities, skills and handoffs. <br>Role definitions describe work; actual execution must be recorded separately.</p></div><span class="catalog-version">ARF {e(d['version'])}<br>Agent catalog</span></div>
+    return f'''<div class="catalog-heading"><div><div class="eyebrow">OPTIONAL COORDINATION</div><h1>Explore agent roles.</h1><p class="lede">Roles group related skills around a responsibility. You can use any relevant skill directly, without an agent. Actual delegation must be recorded separately.</p></div><span class="catalog-version">ARF {e(d['version'])}<br>Agent catalog</span></div>
 <div class="catalog-overview"><div><strong>{len(d['agents'])}</strong> agent roles</div><div><strong>{len(d['skills'])}</strong> registered skills</div><div><strong>{len(d['flows'])}</strong> workflows</div><div><strong>{len(review_roles)}</strong> roles assigned independent review</div></div>
 <div class="catalog-controls"><label class="catalog-search"><span>Search agents</span><input type="search" id="role-search" placeholder="Find a role, responsibility, or assigned skill…" aria-controls="agent-list" dir="auto"></label><div class="catalog-filter-row"><label>Workflow<select id="role-workflow"><option value="">All workflows</option>{options}</select></label><label>Review assignment<select id="role-review"><option value="">All roles</option><option value="review">Assigned independent review</option><option value="other">No independent review stage</option></select></label><button id="reset-roles" type="button">Clear filters</button></div></div>
 <div class="catalog-results"><span id="role-count" role="status" aria-live="polite">{len(d['agents'])} of {len(d['agents'])} agents</span><span>Alphabetical · select a role to explore</span></div>
@@ -336,19 +347,22 @@ def skills_catalog(d, src):
         step_count = len(re.findall(r'^\d+\.', section(text, 'Method'), re.M))
         steps = ''.join('<li>' + inline(re.sub(r'^\d+\.\s*', '', line)) + '</li>' for line in section(text, 'Method').splitlines() if line.strip())
         tool = ('<div class="catalog-tool"><span class="catalog-label">LOCAL OPERATION</span><h3><code>' + e(op) + '</code></h3><p>' + inline(d['tools'][op][1]) + '</p><details><summary>Required tool input fields</summary><p>' + inline(d['tools'][op][0]) + '</p></details></div>') if op else '<div class="catalog-procedure"><span class="catalog-label">EXECUTION BOUNDARY</span><p>This skill provides a scientific procedure. No local computational operation is mapped in the registry; external tools may be needed.</p></div>'
-        rows.append(f'''<details class="catalog-entry" id="skill-{e(name)}" data-skill data-search="{e(name + ' ' + skill['description'])}" data-priority="{e(skill['priority'])}" data-operation="{'implemented' if op else 'procedural'}" data-agents="{e(' '.join(a['name'] for a in assigned))}">
+        searchable = ' '.join((name, skill['description'], section(text, 'Required inputs'), section(text, 'Expected outputs')))
+        rows.append(f'''<details class="catalog-entry" id="skill-{e(name)}" data-skill data-search="{e(searchable)}" data-priority="{e(skill['priority'])}" data-operation="{'implemented' if op else 'procedural'}" data-agents="{e(' '.join(a['name'] for a in assigned))}">
 <summary><span class="catalog-name"><strong>{e(skill_title(name))}</strong><span class="catalog-description" dir="auto">{e(skill['description'])}</span></span><span class="catalog-execution {'has-tool' if op else ''}"><span>{'Local tool + procedure' if op else 'Guided procedure'}</span><small>{'Operation: ' + e(op) if op else 'External tools may be required'}</small></span><span class="catalog-priority">{e(skill['priority'])}</span><span class="catalog-chevron" aria-hidden="true">+</span></summary>
 <div class="catalog-expanded"><div class="catalog-detail-main"><div class="catalog-invocation"><div><span class="catalog-label">INVOKE THIS SKILL</span><code id="invoke-{e(name)}" dir="ltr">${e(name)}</code></div><button type="button" data-copy="invoke-{e(name)}">Copy invocation</button></div>
 <div class="catalog-io"><section><h3>What to provide</h3><p dir="auto">{e(section(text, 'Required inputs'))}</p></section><section><h3>What you receive</h3><p dir="auto">{e(section(text, 'Expected outputs'))}</p></section></div>
 <details class="catalog-method"><summary>Method · {step_count} steps</summary><ol>{steps}</ol></details>
 <section class="catalog-limits"><h3>Scientific limitations</h3><p dir="auto">{e(section(text, 'Limitations'))}</p></section>
 <details class="catalog-method"><summary>Failure and escalation</summary><p>{e(section(text, 'Failure and escalation'))}</p></details>
+<p>{source_link(skill['path'], 'Read full skill instructions')}</p>
 <details class="catalog-provenance"><summary>Technical provenance</summary><dl><dt>Canonical source</dt><dd><code>{e(skill['path'])}</code></dd><dt>Version</dt><dd>{e(skill['version'])}</dd><dt>SHA-256</dt><dd><code>{e(skill['sha256'])}</code></dd><dt>Origin</dt><dd>{e(skill['provenance'])}</dd></dl></details></div>
 <aside class="catalog-detail-side">{tool}<section><h3>Assigned agents <span>{len(assigned)}</span></h3><p class="catalog-help">Select an agent to inspect its role and assigned skills.</p><div class="role-buttons">{role_buttons or '<p>No registry assignment.</p>'}</div></section><section><h3>Used in workflows <span>{len(flows)}</span></h3><ul class="catalog-workflows">{flow_links or '<li>No workflow assignment recorded.</li>'}</ul></section><p class="catalog-validation">{e(skill['validation'])}</p></aside></div></details>''')
     agent_options = ''.join(f'<option value="{e(a["name"])}">{e(human(a["name"]))}</option>' for a in d['agents'])
-    return f'''<div class="catalog-heading"><div><div class="eyebrow">CAPABILITY LIBRARY</div><h1>Find the right research skill.</h1><p class="lede">Choose a capability, check its requirements, and copy its invocation. <br>Every skill keeps its scientific scope and limitations visible.</p></div><span class="catalog-version">ARF {e(d['version'])}<br>Local catalog</span></div>
+    return f'''<div class="catalog-heading"><div><div class="eyebrow">CAPABILITY LIBRARY</div><h1>Find the right research skill.</h1><p class="lede">Use the library directly: search by task keywords, inspect the skill, and apply it with your assistant. No workflow or agent is required.</p></div><span class="catalog-version">ARF {e(d['version'])}<br>Local catalog</span></div>
 <div class="catalog-overview"><div><strong>{len(d['skills'])}</strong> skills</div><div><strong>{tool_count}</strong> with a local tool</div><div><strong>{len(d['skills']) - tool_count}</strong> guided procedures</div><div><strong>{len(d['agents'])}</strong> assigned agent roles</div></div>
-<div class="catalog-controls"><label class="catalog-search"><span>Search skills</span><input id="skill-search" type="search" placeholder="Try sequence, citation, or experimental design…" dir="auto" aria-controls="catalog-list"></label><div class="catalog-filter-row"><label>Priority<select id="priority"><option value="">All priorities</option>{''.join(f'<option value="{p}">{p}</option>' for p in priorities)}</select></label><label>Execution<select id="operation"><option value="">All capabilities</option><option value="implemented">Local tool + procedure</option><option value="procedural">Guided procedure</option></select></label><label>Assigned agent<select id="agent-filter"><option value="">All agents</option>{agent_options}</select></label><button id="reset-filters" type="button">Clear filters</button></div></div>
+<div class="catalog-controls"><label class="catalog-search"><span>Search skills</span><input id="skill-search" type="search" placeholder="Try citation, sample identifiers, or confidence intervals…" dir="auto" aria-controls="catalog-list"></label><div class="catalog-filter-row"><label>Priority<select id="priority"><option value="">All priorities</option>{''.join(f'<option value="{p}">{p}</option>' for p in priorities)}</select></label><label>Execution<select id="operation"><option value="">All capabilities</option><option value="implemented">Local tool + procedure</option><option value="procedural">Guided procedure</option></select></label><label>Assigned agent<select id="agent-filter"><option value="">All agents</option>{agent_options}</select></label><button id="reset-filters" type="button">Clear filters</button></div></div>
+<p class="small">Keyword search covers skill names, descriptions, inputs and outputs. For a natural-language question, ask your assistant to consult the skill index.</p>
 <div class="catalog-results"><span id="skill-count" role="status" aria-live="polite">{len(d['skills'])} of {len(d['skills'])} skills</span><span>Alphabetical · select a skill to explore</span></div>
 <div class="catalog-columns" aria-hidden="true"><span>SKILL &amp; PURPOSE</span><span>EXECUTION</span><span>PRIORITY</span><span></span></div>
 <div id="catalog-list">{''.join(rows)}</div><div id="no-results" class="catalog-empty" hidden><h2>No skills match these filters.</h2><p>Try a broader term or clear the filters above.</p></div>
@@ -440,7 +454,8 @@ def showcase(d, src):
         output[name+'.json'] = json.dumps(document, ensure_ascii=False, indent=2)
         output[name+'-input.json'] = raw
         links = ' · '.join(f'<a href="skills.html#skill-{e(skill)}">{e(human(skill))}</a>' for skill in case['skills'])
-        entries.append(f'''<article class="workflow-entry"><h2><a href="{name}.html">{e(case['title'])}</a></h2><p>{e(case['question'])}</p><p><strong>What you can inspect:</strong> supplied evidence, reasoning, a finished deliverable and next decisions.</p><p class="small">Authored educational walkthrough · no independent agent execution</p><p>{links}</p><p><a href="{name}-input.json">Input scenario</a> · <a href="{name}.json">Worked output and provenance</a></p></article>''')
+        prompt = "Use the supplied input scenario to answer the research question. Consult ARF and apply only the relevant skills. Return a concise result with evidence and limits; do not consult the worked answer first."
+        entries.append(f'''<article class="workflow-entry"><h2><a href="{name}.html">{e(case['title'])}</a></h2><p>{e(case['question'])}</p><p><strong>Relevant skills:</strong> {links}</p><p><a href="{name}-input.json">Input scenario</a> · <a href="{name}.json">Illustrative output and provenance</a></p><p class="small">Authored walkthrough · not a recorded skill or agent execution</p><details><summary>Try the task yourself</summary><p>Give the input scenario to your assistant, not the worked answer.</p><div class="command compact"><code id="try-{name}">{e(prompt)}</code><button type="button" data-copy="try-{name}">Copy request</button></div></details></article>''')
     # Retain old report URLs as focused detail views, while featuring one integrated case.
     computed = []
     for operation, fixture in [('fasta','fasta-ambiguous'),('variant','variant-synonymous'),('pcr','local-pcr')]:
@@ -475,7 +490,7 @@ def showcase(d, src):
     entries.append('<article class="workflow-entry"><h2><a href="demo-bioinformatics.html">Bioinformatics: sequence to a bounded variant interpretation</a></h2><p>Connect sample quality, reference-label consistency and codon consequences in one reviewable result.</p><p class="small">Three computations executed at build time · interpretation authored separately</p><p><a href="demo-bioinformatics-input.json">Input data</a> · <a href="demo-bioinformatics.json">Results and provenance</a></p></article>')
     for source in ('tools/arf.py','tools/report.py','tools/report_assets/report.css','tools/report_assets/report.js'):
         src.text(source)
-    content = '<h1>From a research question to a useful result</h1><p class="lede">Five worked examples show how evidence changes a summary, an experiment, a manuscript, a research plan and a sequence interpretation.</p><p class="review-note"><strong>All examples use synthetic teaching data.</strong> The first four are authored reasoning walkthroughs, not recorded agent runs. The bioinformatics example includes local computations executed during the build and a separately authored interpretation. None demonstrates real-world validation or superiority over a baseline model.</p><p>Open an example to inspect its inputs, reasoning, finished output, limitations and next actions. The dashboard does not execute agents or upload data.</p>' + ''.join(entries) + '<section class="closing-note"><strong>Reproduce and inspect</strong><p>Run <code>python tools/build_dashboard.py</code> to rebuild these examples. For an authored walkthrough, rebuilding reproduces its presentation, not an independent scientific review. To test reasoning, give only the input scenario to an assistant and evaluate the new response separately.</p></section>'
+    content = '<h1>From a research question to a useful result</h1><p class="lede">Five focused research tasks show where ARF skills can help. Start with the relevant skill rather than an entire workflow.</p><p class="review-note"><strong>All examples use synthetic teaching data.</strong> The first four are authored reasoning walkthroughs, not recorded agent runs. The bioinformatics example includes local computations executed during the build and a separately authored interpretation. None demonstrates real-world validation or superiority over a baseline model.</p><p>Open a worked example to inspect its inputs and an illustrative or computed output. To try a skill, use the input alone and ask your assistant to read the relevant ARF instructions. The dashboard does not execute agents or upload data.</p>' + ''.join(entries) + '<section class="closing-note"><strong>Reproduce and inspect</strong><p>Run <code>python tools/build_dashboard.py</code> to rebuild these examples. For an authored walkthrough, rebuilding reproduces its presentation, not an independent scientific review. To test reasoning, give only the input scenario to an assistant and evaluate the new response separately.</p></section>'
     output['showcase.html'] = shell('Demonstrations',content,d['version'],'showcase')
     return output
 
