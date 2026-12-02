@@ -2,17 +2,21 @@
 
 ## [Open the ARF Dashboard →](https://arielt-gur-lab.github.io/Academic-Research-Framework/)
 
-**Start here:** [worked research examples](https://arielt-gur-lab.github.io/Academic-Research-Framework/showcase.html) · [research workflows](https://arielt-gur-lab.github.io/Academic-Research-Framework/workflows.html) · [installation](#start-using-it).
+**Start here:** [find a skill](https://arielt-gur-lab.github.io/Academic-Research-Framework/skills.html) · [how to use ARF](#start-using-it) · [worked examples](https://arielt-gur-lab.github.io/Academic-Research-Framework/showcase.html).
 
-Version **0.3.0** · An offline-capable research guide with inspectable examples and reusable procedures.
+Version **0.3.0** · A reusable library of scientific and academic skills for AI assistants.
 
-ARF helps researchers check evidence, inspect sequence analyses, critique study designs,
-and prepare reviewable scientific outputs. It combines reusable instructions with bounded
-local Python tools. A researcher remains responsible for final scientific conclusions.
+ARF provides task-specific methods, required inputs, expected outputs, quality checks and
+scientific limitations. Its skills help an assistant perform research tasks more systematically.
+Some skills have bounded local Python tools; others provide guidance or require external engines.
+Agents and workflows are optional ways to organize work, not prerequisites for using a skill.
+ARF is not an autonomous research system or a scientific-discovery engine.
 
-Start with a question or one skill; use a coordinated workflow when the task needs multiple
-specialties or independent review. The dashboard is a documentation interface, not an analysis
-service: it does not run agents, install engines, or upload your data.
+**Ask your research question in ordinary language.** The assistant can consult `registry/skills.json`,
+select the smallest relevant set, read the canonical skill instructions, and apply them to the task.
+If no suitable skill exists, it should say so rather than force a match. Return the requested result,
+not a coordination package. A researcher remains responsible for final scientific conclusions.
+The dashboard is a browsable library, not a service that runs models or uploads data.
 
 ## What do you want to accomplish?
 
@@ -21,14 +25,16 @@ service: it does not run agents, install engines, or upload your data.
 | Check a claim against supplied evidence | `citation-verification` or `claim-evidence-mapping` |
 | Inspect sequence quality or a variant | `fasta-quality-control` or `nucleotide-variant-analysis` |
 | Critique an experiment or statistical inference | `experimental-design-review` or `statistical-assumption-validation` |
-| Review a manuscript or reproduce a study | [Research workflows](dashboard/workflows.html) |
+| Review a manuscript | `manuscript-review` or `scientific-peer-review` |
+| Check a data-analysis script | `research-code-review` or `reproducibility-audit` |
+| Present a substantial result | `scientific-visualization` or `interactive-scientific-reporting` |
 | Inspect sample scientific outputs | [Open worked demonstrations](dashboard/showcase.html) |
 
-[Start using ARF](#start-using-it) · [Research task explorer](dashboard/workflows.html) ·
-[Skills](dashboard/skills.html) · [Changelog](CHANGELOG.md)
+[Start using ARF](#start-using-it) · [Skill library](dashboard/skills.html) ·
+[Optional workflows](dashboard/workflows.html) · [Changelog](CHANGELOG.md)
 
-**Requirements:** Python 3.11+ for local utilities; an assistant with access to the supplied
-instructions for guided work. No Python packages are required for the core tools. External
+**Requirements:** an assistant with access to the skill instructions for guided work. Python 3.11+
+is needed only for local utilities and repository maintenance. No Python packages are required for the core tools. External
 aligners, BLAST and statistical engines are separate requirements, not bundled capabilities.
 Use authorized local data and review each operation's documented limits before execution.
 
@@ -36,9 +42,9 @@ Use authorized local data and review each operation's documented limits before e
 
 | Start here | What you will find |
 |---|---|
-| [Framework overview](dashboard/index.html) | Task entry points, setup and recorded validation evidence |
-| [Skill catalog](dashboard/skills.html) | Searchable scientific procedures and their scope |
-| [Agent catalog](dashboard/agents.html) | Searchable roles, workflow assignments and direct links to assigned skills |
+| [Skill library](dashboard/skills.html) | Searchable scientific procedures, inputs, outputs and limits |
+| [Framework overview](dashboard/index.html) | Skill-first onboarding, examples and recorded validation evidence |
+| [Agent catalog](dashboard/agents.html) | Optional role groupings and their assigned skills |
 | [Sequence, reference and variants](dashboard/sequence-reference-variants.html) | QC → reference → variants → audit → integration |
 | [Scientific HTML reports](documentation/scientific-reporting.md) | Interactive evidence tables and sequence views with JSON companions |
 | [Architecture](documentation/architecture.md) | How skills, roles, workflows and deterministic tools fit together |
@@ -53,15 +59,18 @@ The dashboard does not launch agents or execute analyses. To serve the self-cont
 
 ## Start using it
 
-Open **this directory**, `Academic-Research-Framework`, as your Codex project. The surrounding
-workspace is a different Git repository. Canonical skills are in `.agents/skills`; native agent
-definitions are generated in `.codex/agents`. Use `$fasta-quality-control`, `$citation-verification`,
-or another skill name. For example:
+In an assistant that can access this repository or a portable ARF snapshot, ask:
+
+> For my research question, check whether ARF has a relevant skill. Read the applicable skill instructions and use them to answer. Tell me briefly which skill you used and any important limitations. If none fits, answer normally and say so.
+
+No agent or workflow is required. For explicit invocation in Codex, open this repository root
+(`Academic-Research-Framework`) and use `$skill-name`. Canonical skills are in `.agents/skills`.
+For example:
 
 > Use $fasta-quality-control on my supplied sequences, preserve sample IDs, and write a QC report.
 
-> Delegate an original-evidence review to evidence_validator, then ask scientific_reviewer to
-> independently assess my claim. Record actual runs and any disagreement; do not simulate delegation.
+Use `evidence_validator` and `scientific_reviewer` only when independent review or a distinct role
+adds value, and only claim actual delegation when supported by the host.
 
 Host trust/settings can affect discovery. See `reports/host-discovery.json` for observed CLI checks
 and `reports/release-report.md` for what was actually run. If a role is unavailable, use its portable
@@ -97,9 +106,11 @@ python3 -m venv --without-pip .venv
 Use the [manual setup guide](documentation/chat-project-setup.md) and platform exports below.
 Uploading instructions provides guidance; local execution and independent agents depend on the host.
 
-## Choose the workflow
+## Optional agents and workflows
 
-Browse all inputs, stages and requirements in the [workflow explorer](dashboard/workflows.html).
+Most tasks need only one skill or a small combination. Use a role when its scope helps, and a workflow
+when ordered handoffs, multiple specialties or independent review are actually needed. Browse the
+[workflow explorer](dashboard/workflows.html) for defined inputs, stages and requirements.
 
 | Research task | Workflow definition |
 |---|---|
@@ -142,8 +153,8 @@ and may contain sensitive data: use a private run directory. No raw research dat
 2. Send this message:
 
 > Set up Academic Research Framework for this project using the repository or files I supplied.
-> Read README.md and the exports for this platform. Apply the project instructions and use the
-> relevant skills and roles for my research tasks. If you cannot save project instructions or
+> Read README.md and the exports for this platform. Apply the project instructions and select
+> relevant skills for my research tasks. Use roles or workflows only when they add value. If you cannot save project instructions or
 > knowledge yourself, give me the exact text and files to add. Confirm the version and files
 > you actually read, then ask what research task I want to work on.
 
