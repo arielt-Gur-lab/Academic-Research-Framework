@@ -65,7 +65,9 @@ Save supplied sections as JSON and pass them to the same `tools/report.py` comma
 
 The shared renderer provides searchable/sortable tables, evidence matrices, codon comparisons, a nucleotide substitution map, validated alignment views, predicted amplicon and recognition-site maps, descriptive observation plots, structured results and expandable provenance. It preserves other native results as field tables and complete structured data.
 
-It does not currently render decoded chromatograms, interactive phylogenetic trees, arbitrary external figures, experimental-design diagrams or diagnostic decision trees. Retain those artifacts in their native formats and describe their actual availability in a supplied section. A generic table containing their metadata is not a specialized viewer. Developing these viewers is a separate extension, dependent on suitable inputs and explicit verification.
+Optional `components` in `arf-report-section/1` add reusable validated tables, numeric/missingness matrices, scatter/line/interval plots, timelines, reference feature maps, proposed/executed layouts, decoded trace arrays and supplied rooted topology. See [component contracts and capability matrix](../references/scientific-reporting-components.md). No new analysis engines are included. Actual source AB1 and tree files remain native, and branch lengths are not used to scale topology. Arbitrary external images, geographic maps, decision trees and dedicated distribution viewers remain unsupported.
+
+Generate eight labeled examples with `python tools/report_component_examples.py --output-dir runs/report-components`. The directory must not already exist. This executes bounded native variant/PCR fixtures and renders authored synthetic component data; it is not an eight-domain scientific evaluation. The HTML and JSON are self-contained. Browser validation is a separate check.
 
 ## Report contents
 

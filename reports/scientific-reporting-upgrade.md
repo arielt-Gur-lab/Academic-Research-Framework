@@ -1,0 +1,7 @@
+# Scientific reporting upgrade — implementation record
+
+Scope: reporting research-task outputs, not framework dashboard design. The supplied partial contract file was completed and connected to the shared renderer. Existing native envelopes and CLI remain compatible. New components are selected through additive section and workflow contracts. No new scientific inference engine or agent was added; P1 remains appropriate because human HTML presentation is conditional, not a prerequisite for machine work.
+
+Initial feature-branch CI run 46973312403: Python 3.11 export, structural validation, 132 unit tests, deterministic benchmarks and eight synthetic report generation steps completed successfully. This establishes software execution of the initial component implementation, not independent scientific agent runs. Later role/workflow integration and browser verification require their own CI result.
+
+The component capability matrix, input contracts, limits and roles/workflows are in references/scientific-reporting-components.md. Native artifacts, source envelopes and all records stay preserved. Dedicated distribution/gel/geographic/decision-tree viewers, PNG export and independent scientific validation are deferred. No real AB1 decoding, phylogenetic inference or model fitting was performed. Browser/print inspection is NOT TESTED until actual evidence exists. Canonical host exports must be regenerated and checked before merging.
