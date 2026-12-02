@@ -143,11 +143,14 @@ def load(root):
 
 
 def overview(d):
-    stats = [(len(d['skills']), 'Registered skills', 'Reusable scientific procedures'),
-             (len(d['agents']), 'Agent definitions', 'Roles, boundaries & handoffs'),
-             (len(d['flows']), 'Research workflows', 'Explicit artifact contracts'),
-             (len(d['tools']), 'Local operations', 'Bounded deterministic utilities')]
-    strip = ''.join(f'<div><strong>{n:02}</strong><span>{label}</span><small>{hint}</small></div>' for n, label, hint in stats)
+    stats = [(len(d['skills']), 'Registered skills', 'Reusable scientific procedures', 'skills'),
+             (len(d['agents']), 'Agent definitions', 'Roles, boundaries & handoffs', 'agents'),
+             (len(d['flows']), 'Research workflows', 'Explicit artifact contracts', 'workflows'),
+             (len(d['tools']), 'Local operations', 'Bounded deterministic utilities', 'operations')]
+    strip = ''.join(
+        f'<div><strong>{n:02}<img class="arf-stat-icon" src="assets/{icon}.svg" width="24" height="24" alt="" aria-hidden="true"></strong>'
+        f'<span>{label}</span><small>{hint}</small></div>'
+        for n, label, hint, icon in stats)
     command = re.search(r'^> (Use \$fasta-quality-control.*)$', d['readme'], re.M).group(1)
     steps = ''.join(f'<li><span>{i:02}</span>{e(human(s["id"]))}</li>' for i, s in enumerate(d['flow']['stages'], 1))
     bench, behavior, release = d['benchmark'], d['behavior'], d['release']
@@ -167,7 +170,7 @@ def overview(d):
 <p class="lede">Move from a question to a reviewable result. Find the right capability,<br class="wide-only"> follow its handoffs, and keep uncertainty visible.</p>
 <div class="stats">{strip}</div>
 <div class="overview-grid"><section class="featured"><div class="section-kicker">EXPLORE A WORKFLOW <span>01 / {len(d['flows']):02}</span></div>
-<h2>Sequence, reference &amp; variants</h2><p>Follow the defined path from sequence quality control to interpretation and reproducibility review.</p>
+<div class="arf-feature-heading"><h2>Sequence, reference &amp; variants</h2><img class="arf-sequence-art" src="assets/sequence-alignment.svg" width="96" height="64" alt="" aria-hidden="true"></div><p>Follow the defined path from sequence quality control to interpretation and reproducibility review.</p>
 <ol class="mini-flow">{steps}</ol>
 <div class="inline-meta">{tag(str(sum(s['independent_review'] for s in d['flow']['stages'])) + ' independent review stages', 'agent')}{tag('Human review required', 'warning')}</div>
 <a class="button primary" href="sequence-reference-variants.html">Explore this workflow <span aria-hidden="true">→</span></a></section>
@@ -398,7 +401,8 @@ def render(root=ROOT):
     # Preserve existing bookmarks to the formerly generic registry view.
     output['read-' + hashlib.sha256(b'registry/skills.json').hexdigest()[:16] + '.html'] = output['skills.html']
     output['read-' + hashlib.sha256(b'registry/agents.json').hexdigest()[:16] + '.html'] = output['agents.html']
-    for name in ('dashboard.css', 'catalog.css', 'dashboard.js'):
+    for name in ('dashboard.css', 'catalog.css', 'dashboard.js', 'skills.svg', 'agents.svg',
+                 'workflows.svg', 'operations.svg', 'sequence-alignment.svg'):
         output['assets/' + name] = src.text((ASSETS / name).as_posix())
     src.text('tools/build_dashboard.py')
     output = {name: (body.rstrip() + '\n').encode('utf-8') for name, body in output.items()}

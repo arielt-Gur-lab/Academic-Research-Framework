@@ -73,6 +73,14 @@ class DashboardContract(unittest.TestCase):
         self.assertNotIn('<script>alert(1)</script>', new)
         self.assertNotEqual(new.encode(), self.output['skills.html'])
 
+    def test_overview_assets_are_local_and_generated_from_canonical_sources(self):
+        for name in ('skills', 'agents', 'workflows', 'operations', 'sequence-alignment'):
+            filename = 'assets/' + name + '.svg'
+            self.assertIn(filename, self.pages['index.html'].links)
+            self.assertEqual(self.output[filename], (ROOT / 'tools/dashboard_assets' / (name + '.svg')).read_bytes())
+        self.assertEqual(self.output['index.html'].count(b'class="arf-stat-icon"'), 4)
+        self.assertEqual(self.output['index.html'].count(b'class="arf-sequence-art"'), 1)
+
     def test_generation_is_byte_reproducible(self):
         self.assertEqual(self.output, dashboard.render())
 

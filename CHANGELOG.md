@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added five reusable local SVG assets to the Overview, with responsive placement and generation checks.
+
 - Simplified ChatGPT/Claude onboarding to a repository-or-files entry point and one setup prompt;
   moved manual project setup and persistence details to dedicated documentation.
 
