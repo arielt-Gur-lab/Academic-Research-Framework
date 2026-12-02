@@ -76,8 +76,8 @@ def main():
         page.locator('#reset').click()
         page.goto((args.reports/'statistics.html').resolve().as_uri())
         figure=page.locator('.component-figure').first
-        figure.locator('[data-zoom]').fill('200')
-        assert figure.locator('svg').evaluate("(svg)=>svg.style.width")=='200%'
+        figure.locator('[data-zoom]').press('End')
+        assert figure.locator('svg').evaluate("(svg)=>svg.style.width")=='400%'
         figure.locator('[data-zoom-reset]').click()
         assert figure.locator('svg').evaluate("(svg)=>svg.style.width")=='100%'
         with page.expect_download() as download:

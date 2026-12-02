@@ -32,7 +32,7 @@ jobs:
       - run: python benchmarks/run.py
       - run: python tools/report_component_examples.py --output-dir /tmp/arf-component-reports
       # Test-only dependency; never required by generated reports.
-      - run: python -m pip install playwright==1.51.1
+      - run: python -m pip install playwright==1.65.3
       - run: python tests/browser_reporting.py /tmp/arf-component-reports /tmp/arf-browser-checks
       - uses: actions/upload-artifact@v4
         if: always()
