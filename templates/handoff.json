@@ -1,0 +1,16 @@
+{
+  "task_id": "",
+  "agent_role": "",
+  "execution_mode": "actual_subagent_or_single_model",
+  "agent_run_id": null,
+  "framework_version": "0.1.0",
+  "original_evidence": [],
+  "input_hashes": {},
+  "parameters": {},
+  "findings": [],
+  "contradictions": [],
+  "artifacts": [],
+  "limitations": [],
+  "status": "NOT TESTED",
+  "human_review": "pending"
+}

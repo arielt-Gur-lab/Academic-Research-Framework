@@ -1,0 +1,89 @@
+{
+  "id": "published-study-replication",
+  "name": "Published study → computational replication → discrepancy analysis → reproducibility report",
+  "stages": [
+    {
+      "id": "source_check",
+      "agent": "evidence_validator",
+      "skills": [
+        "doi-validation",
+        "citation-verification",
+        "claim-evidence-mapping"
+      ],
+      "requires": [
+        "study_citation",
+        "study_source_materials",
+        "replication_scope"
+      ],
+      "produces": [
+        "study_source_audit",
+        "replication_targets"
+      ],
+      "independent_review": true
+    },
+    {
+      "id": "replicate",
+      "agent": "reproducibility_auditor",
+      "skills": [
+        "reproducibility-audit",
+        "research-code-review",
+        "data-integrity-validation"
+      ],
+      "requires": [
+        "study_source_materials",
+        "replication_scope",
+        "replication_targets",
+        "original_inputs",
+        "source_code_and_environment",
+        "execution_authorization"
+      ],
+      "produces": [
+        "replication_execution_log",
+        "replicated_outputs",
+        "provenance_audit"
+      ],
+      "independent_review": false
+    },
+    {
+      "id": "discrepancies",
+      "agent": "scientific_reviewer",
+      "skills": [
+        "scientific-peer-review",
+        "statistical-assumption-validation"
+      ],
+      "requires": [
+        "study_source_materials",
+        "original_inputs",
+        "replication_targets",
+        "replicated_outputs",
+        "replication_execution_log"
+      ],
+      "produces": [
+        "discrepancy_analysis"
+      ],
+      "independent_review": true
+    },
+    {
+      "id": "report",
+      "agent": "research_director",
+      "skills": [
+        "research-report-generation",
+        "reproducibility-audit"
+      ],
+      "requires": [
+        "study_source_audit",
+        "replication_scope",
+        "provenance_audit",
+        "replication_execution_log",
+        "discrepancy_analysis"
+      ],
+      "produces": [
+        "reproducibility_report",
+        "replication_limitations",
+        "follow_up_plan"
+      ],
+      "independent_review": false
+    }
+  ],
+  "human_review_required": true
+}

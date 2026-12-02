@@ -1,0 +1,258 @@
+test_changed_setup_script_requires_regeneration (test_export.ExportIntegrity.test_changed_setup_script_requires_regeneration) ... ERROR
+test_changed_skill_requires_regeneration (test_export.ExportIntegrity.test_changed_skill_requires_regeneration) ... ERROR
+test_changed_template_requires_regeneration (test_export.ExportIntegrity.test_changed_template_requires_regeneration) ... ERROR
+test_generated_roles_and_portable_files_contain_canonical_bodies (test_export.ExportIntegrity.test_generated_roles_and_portable_files_contain_canonical_bodies) ... ERROR
+test_modified_native_role_is_detected (test_export.ExportIntegrity.test_modified_native_role_is_detected) ... ERROR
+test_modified_packaged_tool_is_detected (test_export.ExportIntegrity.test_modified_packaged_tool_is_detected) ... ERROR
+test_redirected_nested_output_is_rejected_if_symlinks_supported (test_export.ExportIntegrity.test_redirected_nested_output_is_rejected_if_symlinks_supported) ... ERROR
+test_repeated_build_produces_identical_archive_bytes (test_export.ExportIntegrity.test_repeated_build_produces_identical_archive_bytes) ... ERROR
+test_unexpected_package_file_is_not_silently_accepted (test_export.ExportIntegrity.test_unexpected_package_file_is_not_silently_accepted) ... ERROR
+test_unsafe_skill_name_cannot_write_outside_repository (test_export.ExportIntegrity.test_unsafe_skill_name_cannot_write_outside_repository) ... ERROR
+test_valid_zip_with_wrong_payload_is_detected (test_export.ExportIntegrity.test_valid_zip_with_wrong_payload_is_detected) ... ERROR
+
+======================================================================
+ERROR: test_changed_setup_script_requires_regeneration (test_export.ExportIntegrity.test_changed_setup_script_requires_regeneration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 40, in setUp
+    self.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 44, in build
+    exp.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 136, in build
+    manifest=source_manifest()
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 95, in source_manifest
+    sources={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in source_files()}
+                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ariel\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b07b0abf-9c69-4641-9f62-ef984f951b19}\\Temp\\tmp7ysy5fbq\\repository\\.codex\\config.toml'
+
+======================================================================
+ERROR: test_changed_skill_requires_regeneration (test_export.ExportIntegrity.test_changed_skill_requires_regeneration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 40, in setUp
+    self.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 44, in build
+    exp.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 136, in build
+    manifest=source_manifest()
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 95, in source_manifest
+    sources={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in source_files()}
+                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ariel\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b07b0abf-9c69-4641-9f62-ef984f951b19}\\Temp\\tmp3sx_dsdg\\repository\\.codex\\config.toml'
+
+======================================================================
+ERROR: test_changed_template_requires_regeneration (test_export.ExportIntegrity.test_changed_template_requires_regeneration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 40, in setUp
+    self.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 44, in build
+    exp.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 136, in build
+    manifest=source_manifest()
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 95, in source_manifest
+    sources={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in source_files()}
+                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ariel\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b07b0abf-9c69-4641-9f62-ef984f951b19}\\Temp\\tmp5x6_20os\\repository\\.codex\\config.toml'
+
+======================================================================
+ERROR: test_generated_roles_and_portable_files_contain_canonical_bodies (test_export.ExportIntegrity.test_generated_roles_and_portable_files_contain_canonical_bodies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 40, in setUp
+    self.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 44, in build
+    exp.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 136, in build
+    manifest=source_manifest()
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 95, in source_manifest
+    sources={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in source_files()}
+                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ariel\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b07b0abf-9c69-4641-9f62-ef984f951b19}\\Temp\\tmpf0hupx9z\\repository\\.codex\\config.toml'
+
+======================================================================
+ERROR: test_modified_native_role_is_detected (test_export.ExportIntegrity.test_modified_native_role_is_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 40, in setUp
+    self.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 44, in build
+    exp.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 136, in build
+    manifest=source_manifest()
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 95, in source_manifest
+    sources={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in source_files()}
+                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ariel\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b07b0abf-9c69-4641-9f62-ef984f951b19}\\Temp\\tmp3bv3b5yz\\repository\\.codex\\config.toml'
+
+======================================================================
+ERROR: test_modified_packaged_tool_is_detected (test_export.ExportIntegrity.test_modified_packaged_tool_is_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 40, in setUp
+    self.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 44, in build
+    exp.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 136, in build
+    manifest=source_manifest()
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 95, in source_manifest
+    sources={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in source_files()}
+                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ariel\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b07b0abf-9c69-4641-9f62-ef984f951b19}\\Temp\\tmpjf5c5fa5\\repository\\.codex\\config.toml'
+
+======================================================================
+ERROR: test_redirected_nested_output_is_rejected_if_symlinks_supported (test_export.ExportIntegrity.test_redirected_nested_output_is_rejected_if_symlinks_supported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 40, in setUp
+    self.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 44, in build
+    exp.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 136, in build
+    manifest=source_manifest()
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 95, in source_manifest
+    sources={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in source_files()}
+                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ariel\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b07b0abf-9c69-4641-9f62-ef984f951b19}\\Temp\\tmp3cnepvzv\\repository\\.codex\\config.toml'
+
+======================================================================
+ERROR: test_repeated_build_produces_identical_archive_bytes (test_export.ExportIntegrity.test_repeated_build_produces_identical_archive_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 40, in setUp
+    self.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 44, in build
+    exp.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 136, in build
+    manifest=source_manifest()
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 95, in source_manifest
+    sources={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in source_files()}
+                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ariel\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b07b0abf-9c69-4641-9f62-ef984f951b19}\\Temp\\tmpwl3drres\\repository\\.codex\\config.toml'
+
+======================================================================
+ERROR: test_unexpected_package_file_is_not_silently_accepted (test_export.ExportIntegrity.test_unexpected_package_file_is_not_silently_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 40, in setUp
+    self.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 44, in build
+    exp.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 136, in build
+    manifest=source_manifest()
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 95, in source_manifest
+    sources={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in source_files()}
+                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ariel\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b07b0abf-9c69-4641-9f62-ef984f951b19}\\Temp\\tmpxa8fl452\\repository\\.codex\\config.toml'
+
+======================================================================
+ERROR: test_unsafe_skill_name_cannot_write_outside_repository (test_export.ExportIntegrity.test_unsafe_skill_name_cannot_write_outside_repository)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 40, in setUp
+    self.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 44, in build
+    exp.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 136, in build
+    manifest=source_manifest()
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 95, in source_manifest
+    sources={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in source_files()}
+                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ariel\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b07b0abf-9c69-4641-9f62-ef984f951b19}\\Temp\\tmpw6249r7s\\repository\\.codex\\config.toml'
+
+======================================================================
+ERROR: test_valid_zip_with_wrong_payload_is_detected (test_export.ExportIntegrity.test_valid_zip_with_wrong_payload_is_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 40, in setUp
+    self.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_export.py", line 44, in build
+    exp.build()
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 136, in build
+    manifest=source_manifest()
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tools\export.py", line 95, in source_manifest
+    sources={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in source_files()}
+                                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Ariel\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b07b0abf-9c69-4641-9f62-ef984f951b19}\\Temp\\tmpvucwxq6b\\repository\\.codex\\config.toml'
+
+----------------------------------------------------------------------
+Ran 11 tests in 5.800s
+
+FAILED (errors=11)

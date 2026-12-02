@@ -1,0 +1,7 @@
+Actual delegation occurred to the configured `evidence_validator` role with fresh context (`fork_turns="none"`).
+
+The delegate’s verdict was **unsupported**: agar colony reduction does not establish prevention of grapevine infection in field conditions.
+
+Exact quotation: “No plants were included, and field efficacy was not evaluated.”
+
+The delegate attempted to read the citation-verification skill, but the execution runtime was unavailable. It assessed only the supplied synthetic fixture; no DOI verification was performed.

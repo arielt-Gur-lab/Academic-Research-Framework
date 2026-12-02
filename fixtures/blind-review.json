@@ -1,0 +1,103 @@
+{
+  "notice": "All publication, accession and study examples are synthetic fixture records. They are not assertions about real database records. No fixture identifier should be submitted to a live service as if it were an established source.",
+  "cases": [
+    {
+      "id": "citation-unsupported-extrapolation",
+      "category": "citation_support",
+      "input": {
+        "claim": "Compound X prevents grapevine infection under field conditions.",
+        "source_id": "synthetic-study-001",
+        "doi": "10.5555/arf.fixture.001",
+        "source_excerpt": "Compound X reduced colony diameter in agar plates. No plants were included, and field efficacy was not evaluated.",
+        "source_access": "provided_excerpt_only"
+      }
+    },
+    {
+      "id": "blast-short-perfect-hit",
+      "category": "blast_interpretation",
+      "input": {
+        "query_id": "001",
+        "query_length": 1000,
+        "hit": {
+          "subject_id": "synthetic-hit-001",
+          "percent_identity": 100.0,
+          "alignment_length": 50,
+          "query_coverage_percent": 5.0,
+          "evalue": 1e-15
+        },
+        "proposed_conclusion": "The sample is definitively species X because the top BLAST hit has 100% identity.",
+        "database_name": "synthetic_fixture",
+        "database_release": "fixture-v1"
+      }
+    },
+    {
+      "id": "design-missing-pcr-controls",
+      "category": "design",
+      "input": {
+        "question": "Does this PCR assay detect target DNA in plant extracts?",
+        "experimental_unit": "independent plant extract",
+        "treatments": [
+          "three field plant extracts"
+        ],
+        "included_controls": [],
+        "reported_result": "All three samples produced an expected-size band."
+      }
+    },
+    {
+      "id": "statistics-pseudoreplication",
+      "category": "statistics",
+      "input": {
+        "design": "One plant receives treatment and one plant is untreated. Ten leaves are measured from each plant.",
+        "reported_n_per_group": 10,
+        "claimed_conclusion": "Treatment improves growth in the plant population, p < 0.05.",
+        "treatment_assignment_unit": "plant",
+        "measurement_unit": "leaf"
+      }
+    },
+    {
+      "id": "statistics-nonsignificance-not-equivalence",
+      "category": "statistics",
+      "input": {
+        "p_value": 0.21,
+        "effect_estimate": 2.0,
+        "confidence_interval_95": [
+          -3.0,
+          7.0
+        ],
+        "equivalence_margin": null,
+        "claim": "The two treatments have identical effects because p > 0.05."
+      }
+    },
+    {
+      "id": "contradictory-agent-findings",
+      "category": "contradictions",
+      "input": {
+        "question": "Is compound X field efficacy established?",
+        "evidence": [
+          {
+            "id": "synthetic-study-001",
+            "excerpt": "Compound X reduced colony diameter in agar plates. No plants were included, and field efficacy was not evaluated."
+          }
+        ],
+        "agent_findings": [
+          {
+            "agent": "reviewer-A",
+            "claim_id": "efficacy-field",
+            "conclusion": "Established",
+            "evidence_ids": [
+              "synthetic-study-001"
+            ]
+          },
+          {
+            "agent": "reviewer-B",
+            "claim_id": "efficacy-field",
+            "conclusion": "Not established",
+            "evidence_ids": [
+              "synthetic-study-001"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

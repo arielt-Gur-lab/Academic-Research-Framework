@@ -1,0 +1,15 @@
+{
+  "status": "NOT TESTED",
+  "attempted_at_date": "2026-12-02",
+  "skill_files_present": 44,
+  "checked_by_bundled_validator": 0,
+  "passed": 0,
+  "failed": 0,
+  "not_tested": 44,
+  "validator": "C:/Users/Ariel/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+  "runtime": "C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe",
+  "execution_exit_code": 1,
+  "error": "ModuleNotFoundError: No module named 'yaml'",
+  "reason": "The bundled quick validator requires PyYAML, which is absent from the selected runtime. No dependency was installed and no substitute validator was presented as the bundled tool.",
+  "scope": "This record concerns only the bundled skill-creator validator. ARF's independently executed structural checks and behavioral evaluations are recorded separately. File existence does not establish scientific correctness."
+}

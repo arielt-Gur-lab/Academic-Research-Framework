@@ -1,0 +1,39 @@
+{
+  "framework_version": "0.1.0",
+  "operation": "variant",
+  "input_sha256": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1",
+  "parameters": {
+    "reference_id": "synthetic-cds-001",
+    "reference_sequence": "ATGGCTTTT",
+    "sample_id": "001",
+    "position": 6,
+    "reference_allele": "T",
+    "alternate_allele": "C",
+    "cds_start": 1,
+    "strand": "+",
+    "genetic_code": 1
+  },
+  "result": {
+    "status": "VALID",
+    "findings": [],
+    "consequence": "synonymous",
+    "codon_number": 2,
+    "reference_codon": "GCT",
+    "alternate_codon": "GCC",
+    "reference_amino_acid": "A",
+    "alternate_amino_acid": "A",
+    "sample_id": "001",
+    "reference_id": "synthetic-cds-001",
+    "reference_sha256": "3a6cabb2b555a9afd6b098edf1b8d9cc33f2a12597d582b27bcd34d58dbae04d",
+    "position": 6,
+    "cds_start": 1,
+    "cds_end": 9,
+    "strand": "+",
+    "genetic_code": 1,
+    "coordinates": "1-based inclusive on supplied reference",
+    "limitation": "Consequence only; no phenotype, resistance or pathogenicity inference. Contiguous CDS and SNVs only."
+  },
+  "result_sha256": "19a7d133a4996d87950d440f0c25b25d3633eeeeaf10a47371a8702721d79ce0",
+  "human_review": "pending",
+  "raw_input_sha256": "ca747f089ca6a0620c991a1d52059015d82e82aec87e33990d9073ae8ffacd81"
+}

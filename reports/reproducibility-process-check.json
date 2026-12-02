@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "separate_cli_processes": 2,
+  "outputs_byte_identical": true,
+  "input_unchanged": true,
+  "input_sha256": "CA747F089CA6A0620C991A1D52059015D82E82AEC87E33990D9073AE8FFACD81",
+  "output_sha256": "D999A5FD5CA5B8D006BD5626044927903C37F6FDE91ACEC3A8AEECCE7D286B1E"
+}

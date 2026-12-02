@@ -1,0 +1,46 @@
+---
+name: research-progress-review
+description: "Assess current research progress against evidence-based milestones and produce a prioritized, feasible next-action plan."
+license: MIT
+metadata:
+  version: "0.1.0"
+  priority: "P2"
+  provenance: "original-arf"
+---
+
+# research-progress-review
+
+## Required inputs
+
+Project aims, dated milestones, completed artifacts/results, current tasks/resources, blockers and upcoming commitments.
+
+## Method
+
+1. Establish a dated baseline and distinguish planned, started, completed and independently verified work.
+2. Map each milestone to observable evidence and identify unresolved scientific, technical and operational dependencies.
+3. Evaluate whether new evidence changes the hypothesis or plan; retain failed/negative results and challenge unsupported progress claims.
+4. Prioritize a small set of next actions by information value, dependency, effort and deadline, assigning owners only when known.
+
+## Expected outputs
+
+Progress report with verified milestones, evidence links, blockers, revised priorities and concrete next acceptance criteria.
+
+## Verification and tools
+
+Check artifacts rather than treating status labels or agent summaries as proof of completion. Preserve the date and assumptions behind the plan.
+
+Use actual available tools and retain execution records. For supported offline operations, inspect `python tools/arf.py --help` and the documented input schema from the ARF repository root. Do not substitute an imagined calculation or tool run.
+
+## Failure and escalation
+
+Mark a milestone unverified if its acceptance evidence is missing; escalate decisions requiring unavailable resources or researcher input.
+
+## Limitations
+
+A plan is a forecast, not a promise. Do not invent collaborator commitments or silently close unresolved work. Scientific conclusions require human review.
+
+## Test cases
+
+Positive: a reproducible analysis artifact supports a completed computational milestone. Negative: a configuration file alone does not establish a validated assay or completed research result.
+
+These scenarios define acceptance behavior; consult executed test reports for validation status.

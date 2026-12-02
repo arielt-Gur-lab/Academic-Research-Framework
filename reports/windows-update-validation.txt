@@ -1,0 +1,39 @@
+{"skills": 44, "agents": 12, "version": "0.1.0", "canonical_sha256": "926d42b420f5351b79eab75ccf75dc1ea75800d6124daad3e8f735c3faa404b0"}
+{
+  "status": "PASS",
+  "skills": 44,
+  "agents": 12,
+  "workflows": 7,
+  "problems": [],
+  "scope": "Structural/source consistency only. Scientific execution is reported separately."
+}
+{
+  "suite_status": "PASS",
+  "counts": {
+    "test_methods": 81,
+    "PASS": 80,
+    "FAIL": 0,
+    "ERROR": 0,
+    "NOT TESTED": 1,
+    "expected_failures": 0,
+    "unexpected_successes": 0
+  },
+  "report": "reports/release-test-results.json"
+}
+{
+  "counts": {
+    "PASS": 14,
+    "FAIL": 0,
+    "PARTIAL": 0,
+    "NOT TESTED": 6
+  },
+  "report": "C:\\Users\\Ariel\\OneDrive\\\u05de\u05e1\u05de\u05db\u05d9\u05dd\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\benchmark-results.json"
+}
+{
+  "status": "PASS",
+  "skills": 44,
+  "agents": 12,
+  "workflows": 7,
+  "problems": [],
+  "scope": "Structural/source consistency only. Scientific execution is reported separately."
+}

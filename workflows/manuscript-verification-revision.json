@@ -1,0 +1,82 @@
+{
+  "id": "manuscript-verification-revision",
+  "name": "Manuscript preparation → citation verification → peer review → revision",
+  "stages": [
+    {
+      "id": "draft",
+      "agent": "scientific_writer",
+      "skills": [
+        "manuscript-writing",
+        "academic-writing-improvement"
+      ],
+      "requires": [
+        "study_question",
+        "original_evidence",
+        "methods_and_results",
+        "publication_requirements"
+      ],
+      "produces": [
+        "manuscript_draft",
+        "draft_claim_map"
+      ],
+      "independent_review": false
+    },
+    {
+      "id": "citations",
+      "agent": "evidence_validator",
+      "skills": [
+        "doi-validation",
+        "citation-verification",
+        "claim-evidence-mapping"
+      ],
+      "requires": [
+        "manuscript_draft",
+        "draft_claim_map",
+        "original_evidence"
+      ],
+      "produces": [
+        "manuscript_citation_audit"
+      ],
+      "independent_review": true
+    },
+    {
+      "id": "peer_review",
+      "agent": "scientific_reviewer",
+      "skills": [
+        "manuscript-review",
+        "scientific-peer-review"
+      ],
+      "requires": [
+        "study_question",
+        "manuscript_draft",
+        "original_evidence",
+        "methods_and_results"
+      ],
+      "produces": [
+        "independent_manuscript_review"
+      ],
+      "independent_review": true
+    },
+    {
+      "id": "revision",
+      "agent": "scientific_writer",
+      "skills": [
+        "manuscript-writing",
+        "manuscript-review"
+      ],
+      "requires": [
+        "manuscript_draft",
+        "manuscript_citation_audit",
+        "independent_manuscript_review",
+        "original_evidence"
+      ],
+      "produces": [
+        "revised_manuscript",
+        "revision_response",
+        "remaining_manuscript_issues"
+      ],
+      "independent_review": false
+    }
+  ],
+  "human_review_required": true
+}

@@ -1,0 +1,174 @@
+{
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1038%2F171737a0&format=json&resultType=core&pageSize=2&cursorMark=%2A",
+  "retrieved_at": "2026-12-02T13:02:10.915729+00:00",
+  "framework_version": "0.1.0",
+  "request_method": "GET",
+  "max_bytes": 8388608,
+  "status": "RETRIEVED",
+  "response_sha256": "a17ad50f7a8ad321190db0e5c9f46d0118bf987d226b0151e2502fe383cc6877",
+  "content_type": "application/json;charset=UTF-8",
+  "rate_limit_remaining": null,
+  "body": "{\"version\":\"6.9\",\"hitCount\":1,\"request\":{\"queryString\":\"DOI:10.1038/171737a0\",\"resultType\":\"core\",\"cursorMark\":\"*\",\"pageSize\":2,\"sort\":\"\",\"synonym\":false},\"resultList\":{\"result\":[{\"id\":\"13054692\",\"source\":\"MED\",\"pmid\":\"13054692\",\"doi\":\"10.1038/171737a0\",\"title\":\"Molecular structure of nucleic acids; a structure for deoxyribose nucleic acid.\",\"authorString\":\"WATSON JD, CRICK FH.\",\"authorList\":{\"author\":[{\"fullName\":\"WATSON JD\",\"lastName\":\"WATSON\",\"firstName\":\"J D\",\"initials\":\"JD\"},{\"fullName\":\"CRICK FH\",\"lastName\":\"CRICK\",\"firstName\":\"F H\",\"initials\":\"FH\"}]},\"authorIdList\":{\"authorId\":[{\"type\":\"ORCID\",\"value\":\"0000-0002-4998-5635\"},{\"type\":\"ORCID\",\"value\":\"0009-0000-7475-2545\"}]},\"dataLinksTagsList\":{\"dataLinkstag\":[\"altmetrics\",\"wikipedia\"]},\"journalInfo\":{\"issue\":\"4356\",\"volume\":\"171\",\"journalIssueId\":99179,\"dateOfPublication\":\"1953 Apr\",\"monthOfPublication\":4,\"yearOfPublication\":1953,\"journal\":{\"medlineAbbreviation\":\"Nature\",\"title\":\"Nature\",\"essn\":\"1476-4687\",\"issn\":\"0028-0836\",\"nlmid\":\"0410462\",\"isoabbreviation\":\"Nature\"},\"printPublicationDate\":\"1953-04-01\"},\"pubYear\":\"1953\",\"pageInfo\":\"737-738\",\"publicationStatus\":\"ppublish\",\"language\":\"eng\",\"pubModel\":\"Print\",\"pubTypeList\":{\"pubType\":[\"Journal Article\"]},\"meshHeadingList\":{\"meshHeading\":[{\"majorTopic_YN\":\"Y\",\"descriptorName\":\"Deoxyribose\"},{\"majorTopic_YN\":\"Y\",\"descriptorName\":\"Nucleic Acids\"},{\"majorTopic_YN\":\"N\",\"descriptorName\":\"Molecular Structure\"}]},\"keywordList\":{\"keyword\":[\"Nucleic acids\"]},\"chemicalList\":{\"chemical\":[{\"name\":\"Nucleic Acids\",\"registryNumber\":\"0\"},{\"name\":\"Deoxyribose\",\"registryNumber\":\"533-67-5\"}]},\"subsetList\":{\"subset\":[{\"code\":\"OM\",\"name\":\"pre-1966 citations\"}]},\"fullTextUrlList\":{\"fullTextUrl\":[{\"availability\":\"Subscription required\",\"availabilityCode\":\"S\",\"documentStyle\":\"doi\",\"site\":\"DOI\",\"url\":\"https://doi.org/10.1038/171737a0\"}]},\"commentCorrectionList\":{\"commentCorrection\":[{\"source\":\"MED\",\"id\":\"23619685\",\"reference\":\"Nature. 2013 Apr 25;496(7446):434. doi: 10.1038/496434b.\",\"type\":\"Comment in\",\"orderIn\":1}]},\"isOpenAccess\":\"N\",\"inEPMC\":\"N\",\"inPMC\":\"N\",\"citedByCount\":5060,\"hasReferences\":\"Y\",\"hasTextMinedTerms\":\"Y\",\"hasDbCrossReferences\":\"N\",\"hasPDF\":\"N\",\"hasBook\":\"N\",\"hasSuppl\":\"N\",\"hasLabsLinks\":\"Y\",\"hasData\":\"N\",\"authMan\":\"N\",\"epmcAuthMan\":\"N\",\"nihAuthMan\":\"N\",\"hasTMAccessionNumbers\":\"N\",\"dateOfCompletion\":\"2003-05-01\",\"dateOfCreation\":\"1953-04-25\",\"dateOfRevision\":\"2026-10-10\",\"firstPublicationDate\":\"1953-04-01\",\"firstIndexDate\":\"2008-01-29\",\"hasEvaluations\":\"N\"}]}}",
+  "records": [
+    {
+      "id": "13054692",
+      "source": "MED",
+      "pmid": "13054692",
+      "doi": "10.1038/171737a0",
+      "title": "Molecular structure of nucleic acids; a structure for deoxyribose nucleic acid.",
+      "authorString": "WATSON JD, CRICK FH.",
+      "authorList": {
+        "author": [
+          {
+            "fullName": "WATSON JD",
+            "lastName": "WATSON",
+            "firstName": "J D",
+            "initials": "JD"
+          },
+          {
+            "fullName": "CRICK FH",
+            "lastName": "CRICK",
+            "firstName": "F H",
+            "initials": "FH"
+          }
+        ]
+      },
+      "authorIdList": {
+        "authorId": [
+          {
+            "type": "ORCID",
+            "value": "0000-0002-4998-5635"
+          },
+          {
+            "type": "ORCID",
+            "value": "0009-0000-7475-2545"
+          }
+        ]
+      },
+      "dataLinksTagsList": {
+        "dataLinkstag": [
+          "altmetrics",
+          "wikipedia"
+        ]
+      },
+      "journalInfo": {
+        "issue": "4356",
+        "volume": "171",
+        "journalIssueId": 99179,
+        "dateOfPublication": "1953 Apr",
+        "monthOfPublication": 4,
+        "yearOfPublication": 1953,
+        "journal": {
+          "medlineAbbreviation": "Nature",
+          "title": "Nature",
+          "essn": "1476-4687",
+          "issn": "0028-0836",
+          "nlmid": "0410462",
+          "isoabbreviation": "Nature"
+        },
+        "printPublicationDate": "1953-04-01"
+      },
+      "pubYear": "1953",
+      "pageInfo": "737-738",
+      "publicationStatus": "ppublish",
+      "language": "eng",
+      "pubModel": "Print",
+      "pubTypeList": {
+        "pubType": [
+          "Journal Article"
+        ]
+      },
+      "meshHeadingList": {
+        "meshHeading": [
+          {
+            "majorTopic_YN": "Y",
+            "descriptorName": "Deoxyribose"
+          },
+          {
+            "majorTopic_YN": "Y",
+            "descriptorName": "Nucleic Acids"
+          },
+          {
+            "majorTopic_YN": "N",
+            "descriptorName": "Molecular Structure"
+          }
+        ]
+      },
+      "keywordList": {
+        "keyword": [
+          "Nucleic acids"
+        ]
+      },
+      "chemicalList": {
+        "chemical": [
+          {
+            "name": "Nucleic Acids",
+            "registryNumber": "0"
+          },
+          {
+            "name": "Deoxyribose",
+            "registryNumber": "533-67-5"
+          }
+        ]
+      },
+      "subsetList": {
+        "subset": [
+          {
+            "code": "OM",
+            "name": "pre-1966 citations"
+          }
+        ]
+      },
+      "fullTextUrlList": {
+        "fullTextUrl": [
+          {
+            "availability": "Subscription required",
+            "availabilityCode": "S",
+            "documentStyle": "doi",
+            "site": "DOI",
+            "url": "https://doi.org/10.1038/171737a0"
+          }
+        ]
+      },
+      "commentCorrectionList": {
+        "commentCorrection": [
+          {
+            "source": "MED",
+            "id": "23619685",
+            "reference": "Nature. 2013 Apr 25;496(7446):434. doi: 10.1038/496434b.",
+            "type": "Comment in",
+            "orderIn": 1
+          }
+        ]
+      },
+      "isOpenAccess": "N",
+      "inEPMC": "N",
+      "inPMC": "N",
+      "citedByCount": 5060,
+      "hasReferences": "Y",
+      "hasTextMinedTerms": "Y",
+      "hasDbCrossReferences": "N",
+      "hasPDF": "N",
+      "hasBook": "N",
+      "hasSuppl": "N",
+      "hasLabsLinks": "Y",
+      "hasData": "N",
+      "authMan": "N",
+      "epmcAuthMan": "N",
+      "nihAuthMan": "N",
+      "hasTMAccessionNumbers": "N",
+      "dateOfCompletion": "2003-05-01",
+      "dateOfCreation": "1953-04-25",
+      "dateOfRevision": "2026-10-10",
+      "firstPublicationDate": "1953-04-01",
+      "firstIndexDate": "2008-01-29",
+      "hasEvaluations": "N"
+    }
+  ],
+  "hit_count": 1,
+  "next_cursor": null,
+  "page_size": 2,
+  "single_page_only": true,
+  "query": "DOI:10.1038/171737a0",
+  "limitation": "One page, not exhaustive systematic-review retrieval; pass next cursor explicitly."
+}

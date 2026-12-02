@@ -1,0 +1,16 @@
+test_changed_setup_script_requires_regeneration (test_export.ExportIntegrity.test_changed_setup_script_requires_regeneration) ... ok
+test_changed_skill_requires_regeneration (test_export.ExportIntegrity.test_changed_skill_requires_regeneration) ... ok
+test_changed_template_requires_regeneration (test_export.ExportIntegrity.test_changed_template_requires_regeneration) ... ok
+test_generated_roles_and_portable_files_contain_canonical_bodies (test_export.ExportIntegrity.test_generated_roles_and_portable_files_contain_canonical_bodies) ... ok
+test_modified_native_role_is_detected (test_export.ExportIntegrity.test_modified_native_role_is_detected) ... ok
+test_modified_packaged_tool_is_detected (test_export.ExportIntegrity.test_modified_packaged_tool_is_detected) ... ok
+test_redirected_nested_output_is_rejected_if_symlinks_supported (test_export.ExportIntegrity.test_redirected_nested_output_is_rejected_if_symlinks_supported) ... skipped 'Host does not permit unprivileged directory symlink creation; path-redirection code review remains required'
+test_repeated_build_produces_identical_archive_bytes (test_export.ExportIntegrity.test_repeated_build_produces_identical_archive_bytes) ... ok
+test_unexpected_package_file_is_not_silently_accepted (test_export.ExportIntegrity.test_unexpected_package_file_is_not_silently_accepted) ... ok
+test_unsafe_skill_name_cannot_write_outside_repository (test_export.ExportIntegrity.test_unsafe_skill_name_cannot_write_outside_repository) ... ok
+test_valid_zip_with_wrong_payload_is_detected (test_export.ExportIntegrity.test_valid_zip_with_wrong_payload_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 30.781s
+
+OK (skipped=1)

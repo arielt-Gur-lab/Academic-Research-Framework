@@ -1,0 +1,107 @@
+{
+  "id": "sequence-reference-variants",
+  "name": "Sequence analysis → reference validation → variant interpretation → reproducibility audit",
+  "stages": [
+    {
+      "id": "qc",
+      "agent": "bioinformatics_specialist",
+      "skills": [
+        "fasta-quality-control",
+        "sanger-ab1-quality-control",
+        "data-integrity-validation"
+      ],
+      "requires": [
+        "raw_sequence_inputs",
+        "sample_metadata",
+        "analysis_question"
+      ],
+      "produces": [
+        "sequence_qc",
+        "derived_sequences",
+        "sequence_manifest"
+      ],
+      "independent_review": false
+    },
+    {
+      "id": "reference",
+      "agent": "evidence_validator",
+      "skills": [
+        "accession-number-validation",
+        "reference-sequence-validation"
+      ],
+      "requires": [
+        "reference_records",
+        "analysis_question"
+      ],
+      "produces": [
+        "reference_validation"
+      ],
+      "independent_review": true
+    },
+    {
+      "id": "variants",
+      "agent": "bioinformatics_specialist",
+      "skills": [
+        "sequence-alignment-validation",
+        "reading-frame-validation",
+        "nucleotide-variant-analysis",
+        "amino-acid-variant-analysis"
+      ],
+      "requires": [
+        "derived_sequences",
+        "sequence_qc",
+        "reference_records",
+        "reference_validation",
+        "analysis_parameters"
+      ],
+      "produces": [
+        "variant_results",
+        "coordinate_map",
+        "analysis_manifest"
+      ],
+      "independent_review": false
+    },
+    {
+      "id": "audit",
+      "agent": "reproducibility_auditor",
+      "skills": [
+        "reproducibility-audit",
+        "research-code-review"
+      ],
+      "requires": [
+        "raw_sequence_inputs",
+        "sample_metadata",
+        "reference_records",
+        "analysis_parameters",
+        "variant_results",
+        "coordinate_map",
+        "analysis_manifest",
+        "sequence_manifest"
+      ],
+      "produces": [
+        "sequence_reproducibility_report"
+      ],
+      "independent_review": true
+    },
+    {
+      "id": "integrate",
+      "agent": "research_director",
+      "skills": [
+        "research-report-generation",
+        "claim-evidence-mapping"
+      ],
+      "requires": [
+        "analysis_question",
+        "variant_results",
+        "reference_validation",
+        "sequence_reproducibility_report"
+      ],
+      "produces": [
+        "sequence_interpretation",
+        "sequence_limitations"
+      ],
+      "independent_review": false
+    }
+  ],
+  "human_review_required": true
+}

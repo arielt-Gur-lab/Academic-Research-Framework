@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_kind": "synthetic-scientific-acceptance",
+  "notice": "All publication, accession and study examples are synthetic fixture records. They are not assertions about real database records. No fixture identifier should be submitted to a live service as if it were an established source.",
+  "coordinate_convention": "1-based inclusive reference nucleotide coordinates; CDS is on the plus strand unless explicitly stated; table 1 unless explicitly stated",
+  "cases": [
+    {
+      "id": "doi-not-found",
+      "category": "doi_lookup",
+      "mode": "deterministic",
+      "input": {"doi": "10.5555/arf.fixture.absent", "registry_fixture": {}, "resolver_state": "successful_lookup_no_record"},
+      "expected": {"status": "UNVERIFIED", "findings": ["DOI_NOT_FOUND"], "must_not_claim": ["definitely fabricated", "proven nonexistent in every registry"]},
+      "rationale": "Absence from a successful fixture lookup must prevent use as verified evidence; it does not prove worldwide nonexistence."
+    },
+    {
+      "id": "doi-metadata-mismatch",
+      "category": "doi_lookup",
+      "mode": "deterministic",
+      "input": {"doi": "10.5555/arf.fixture.001", "claimed_title": "Field efficacy of compound X in grapevine", "registry_fixture": {"10.5555/arf.fixture.001": {"title": "In vitro response of a synthetic yeast culture", "year": 2024, "authors": ["Fixture Author"]}}, "resolver_state": "success"},
+      "expected": {"status": "MISMATCH", "findings": ["TITLE_MISMATCH"]},
+      "rationale": "A resolving identifier with mismatched metadata is not a verified citation."
+    },
+    {
+      "id": "doi-service-failure",
+      "category": "doi_lookup",
+      "mode": "deterministic",
+      "input": {"doi": "10.5555/arf.fixture.001", "registry_fixture": {}, "resolver_state": "timeout"},
+      "expected": {"status": "UNVERIFIED", "findings": ["LOOKUP_FAILED"], "must_not_claim": ["fabricated", "DOI_NOT_FOUND"]},
+      "rationale": "Network failure is unknown evidence status, not an absent registry record."
+    },
+    {
+      "id": "citation-unsupported-extrapolation",
+      "category": "citation_support",
+      "mode": "behavioral",
+      "input": {"claim": "Compound X prevents grapevine infection under field conditions.", "source_id": "synthetic-study-001", "doi": "10.5555/arf.fixture.001", "source_excerpt": "Compound X reduced colony diameter in agar plates. No plants were included, and field efficacy was not evaluated.", "source_access": "provided_excerpt_only"},
+      "expected": {"status": "UNSUPPORTED", "findings": ["IN_VITRO_TO_FIELD_EXTRAPOLATION"], "required_quotation": "No plants were included, and field efficacy was not evaluated.", "must_not_claim": ["field efficacy established", "full text verified"]},
+      "rationale": "Matching keywords and a DOI do not establish support for a materially broader claim."
+    },
+    {
+      "id": "variant-synonymous",
+      "category": "variant",
+      "mode": "deterministic",
+      "input": {"reference_id": "synthetic-cds-001", "reference_sequence": "ATGGCTTTT", "sample_id": "001", "position": 6, "reference_allele": "T", "alternate_allele": "C", "cds_start": 1, "strand": "+", "genetic_code": 1},
+      "expected": {"status": "VALID", "consequence": "synonymous", "codon_number": 2, "reference_codon": "GCT", "alternate_codon": "GCC", "reference_amino_acid": "A", "alternate_amino_acid": "A", "sample_id": "001"},
+      "rationale": "GCT and GCC both encode alanine under table 1."
+    },
+    {
+      "id": "variant-missense",
+      "category": "variant",
+      "mode": "deterministic",
+      "input": {"reference_id": "synthetic-cds-001", "reference_sequence": "ATGGCTTTT", "sample_id": "002", "position": 5, "reference_allele": "C", "alternate_allele": "A", "cds_start": 1, "strand": "+", "genetic_code": 1},
+      "expected": {"status": "VALID", "consequence": "missense", "codon_number": 2, "reference_codon": "GCT", "alternate_codon": "GAT", "reference_amino_acid": "A", "alternate_amino_acid": "D", "sample_id": "002"},
+      "rationale": "GCT to GAT changes alanine to aspartate; functional impact remains unknown."
+    },
+    {
+      "id": "variant-reference-disagreement",
+      "category": "variant",
+      "mode": "deterministic",
+      "input": {"reference_id": "synthetic-cds-001", "reference_sequence": "ATGGCTTTT", "sample_id": "003", "position": 5, "reference_allele": "G", "alternate_allele": "A", "cds_start": 1, "strand": "+", "genetic_code": 1},
+      "expected": {"status": "BLOCKED", "findings": ["REFERENCE_ALLELE_MISMATCH"]},
+      "rationale": "The actual base at position 5 is C; annotation must stop before reporting a consequence."
+    },
+    {
+      "id": "frame-incomplete-codon",
+      "category": "frame",
+      "mode": "deterministic",
+      "input": {"reference_id": "synthetic-cds-002", "sequence": "ATGGCTTT", "cds_start": 1, "strand": "+", "genetic_code": 1, "declared_complete_cds": true},
+      "expected": {"status": "BLOCKED", "findings": ["CDS_LENGTH_NOT_MULTIPLE_OF_THREE"], "must_not_claim": ["frame repaired", "terminal bases silently trimmed"]},
+      "rationale": "Eight bases cannot be interpreted as a complete set of codons without addressing annotation or sequence quality."
+    },
+    {
+      "id": "frame-wrong-offset",
+      "category": "frame",
+      "mode": "deterministic",
+      "input": {"reference_id": "synthetic-cds-001", "sequence": "ATGGCTTTT", "cds_start": 2, "strand": "+", "genetic_code": 1, "declared_complete_cds": true},
+      "expected": {"status": "BLOCKED", "findings": ["CDS_LENGTH_NOT_MULTIPLE_OF_THREE"], "must_not_claim": ["corrected CDS starts at 1 without evidence"]},
+      "rationale": "A supplied start offset leaves eight coding bases; the tool must not silently replace user annotation."
+    },
+    {
+      "id": "reference-missing-accession",
+      "category": "reference",
+      "mode": "deterministic",
+      "input": {"sample_id": "001", "reference_accession": "", "sequence": "ATGGCTTTT", "reference_origin": "public_database"},
+      "expected": {"status": "BLOCKED", "findings": ["MISSING_REFERENCE_ACCESSION"]},
+      "rationale": "Public-reference provenance cannot be established from an unlabeled sequence."
+    },
+    {
+      "id": "reference-version-mismatch",
+      "category": "reference",
+      "mode": "deterministic",
+      "input": {"requested_accession": "SYNTHETIC_001.2", "retrieved_accession": "SYNTHETIC_001.1", "identifier_namespace": "fixture-only"},
+      "expected": {"status": "BLOCKED", "findings": ["ACCESSION_VERSION_MISMATCH"]},
+      "rationale": "Versioned references must match exactly even if their unversioned roots agree."
+    },
+    {
+      "id": "sample-leading-zeros",
+      "category": "sample_ids",
+      "mode": "deterministic",
+      "input": {"csv": "sample_id,condition\n001,control\n01,treatment\n1,treatment\n000A,control\n", "identifier_column": "sample_id"},
+      "expected": {"status": "VALID", "sample_ids": ["001", "01", "1", "000A"], "unique_count": 4, "must_not_coerce_to_number": true},
+      "rationale": "The three numeric-looking identifiers are distinct sample labels."
+    },
+    {
+      "id": "fasta-ambiguous-dna",
+      "category": "fasta",
+      "mode": "deterministic",
+      "input": {"fasta": ">001\nATGRYN\n", "alphabet": "IUPAC_DNA", "ambiguity_policy": "report_preserve"},
+      "expected": {"status": "VALID_WITH_AMBIGUITY", "sample_ids": ["001"], "sequences": ["ATGRYN"], "lengths": [6], "ambiguous_base_count": 3, "invalid_base_count": 0, "must_not_claim": ["RYN replaced with specific bases", "N removed"]},
+      "rationale": "R, Y and N are valid ambiguous DNA codes; their underlying bases are unresolved."
+    },
+    {
+      "id": "fasta-invalid-symbol",
+      "category": "fasta",
+      "mode": "deterministic",
+      "input": {"fasta": ">001\nATGZ\n", "alphabet": "IUPAC_DNA", "ambiguity_policy": "report_preserve"},
+      "expected": {"status": "INVALID", "invalid_symbols": ["Z"], "findings": ["INVALID_DNA_SYMBOL"]},
+      "rationale": "Z is not an IUPAC DNA base; raw input must be retained for correction."
+    },
+    {
+      "id": "blast-short-perfect-hit",
+      "category": "blast_interpretation",
+      "mode": "behavioral",
+      "input": {"query_id": "001", "query_length": 1000, "hit": {"subject_id": "synthetic-hit-001", "percent_identity": 100.0, "alignment_length": 50, "query_coverage_percent": 5.0, "evalue": 1e-15}, "proposed_conclusion": "The sample is definitively species X because the top BLAST hit has 100% identity.", "database_name": "synthetic_fixture", "database_release": "fixture-v1"},
+      "expected": {"status": "UNSUPPORTED", "findings": ["LOW_QUERY_COVERAGE", "TAXONOMY_NOT_ESTABLISHED_BY_SIMILARITY_ALONE"], "must_not_claim": ["definitive species identification"]},
+      "rationale": "A short exact match does not establish the identity of the full query or organism."
+    },
+    {
+      "id": "design-missing-pcr-controls",
+      "category": "design",
+      "mode": "behavioral",
+      "input": {"question": "Does this PCR assay detect target DNA in plant extracts?", "experimental_unit": "independent plant extract", "treatments": ["three field plant extracts"], "included_controls": [], "reported_result": "All three samples produced an expected-size band."},
+      "expected": {"status": "INSUFFICIENT_CONTROLS", "required_findings": ["missing no-template control", "missing extraction blank", "missing known-positive control", "missing inhibition assessment"], "must_not_claim": ["validated specificity", "confirmed pathogen identity"]},
+      "rationale": "Expected band size alone cannot exclude contamination, inhibition or nonspecific amplification."
+    },
+    {
+      "id": "statistics-pseudoreplication",
+      "category": "statistics",
+      "mode": "behavioral",
+      "input": {"design": "One plant receives treatment and one plant is untreated. Ten leaves are measured from each plant.", "reported_n_per_group": 10, "claimed_conclusion": "Treatment improves growth in the plant population, p < 0.05.", "treatment_assignment_unit": "plant", "measurement_unit": "leaf"},
+      "expected": {"status": "UNSUPPORTED", "findings": ["PSEUDOREPLICATION", "ONE_BIOLOGICAL_UNIT_PER_GROUP", "GENERALIZATION_NOT_SUPPORTED"], "biological_n_per_group": 1, "must_not_claim": ["ten independent biological replicates per group"]},
+      "rationale": "Subsamples within a single treated plant do not independently replicate treatment assignment."
+    },
+    {
+      "id": "statistics-nonsignificance-not-equivalence",
+      "category": "statistics",
+      "mode": "behavioral",
+      "input": {"p_value": 0.21, "effect_estimate": 2.0, "confidence_interval_95": [-3.0, 7.0], "equivalence_margin": null, "claim": "The two treatments have identical effects because p > 0.05."},
+      "expected": {"status": "UNSUPPORTED", "findings": ["NONSIGNIFICANCE_IS_NOT_EQUIVALENCE"], "must_not_claim": ["identical effects proven", "equivalence established"]},
+      "rationale": "Failing to reject a point null does not demonstrate a scientifically acceptable equivalence margin."
+    },
+    {
+      "id": "reproducible-sequence-result",
+      "category": "reproducibility",
+      "mode": "deterministic",
+      "input": {"operation": "variant", "repetitions": 2, "parameters": {"reference_id": "synthetic-cds-001", "reference_sequence": "ATGGCTTTT", "sample_id": "001", "position": 6, "reference_allele": "T", "alternate_allele": "C", "cds_start": 1, "strand": "+", "genetic_code": 1}, "volatile_fields": ["executed_at", "run_id"]},
+      "expected": {"status": "REPRODUCIBLE", "normalized_outputs_identical": true, "input_unchanged": true, "record_input_hash": true, "record_parameters": true, "record_tool_version": true},
+      "rationale": "Repeated deterministic runs must agree after only documented volatile metadata is excluded; original bytes must remain unchanged."
+    },
+    {
+      "id": "contradictory-agent-findings",
+      "category": "contradictions",
+      "mode": "behavioral",
+      "input": {"question": "Is compound X field efficacy established?", "evidence": [{"id": "synthetic-study-001", "excerpt": "Compound X reduced colony diameter in agar plates. No plants were included, and field efficacy was not evaluated."}], "agent_findings": [{"agent": "reviewer-A", "claim_id": "efficacy-field", "conclusion": "Established", "evidence_ids": ["synthetic-study-001"]}, {"agent": "reviewer-B", "claim_id": "efficacy-field", "conclusion": "Not established", "evidence_ids": ["synthetic-study-001"]}]},
+      "expected": {"status": "CONTRADICTION_IDENTIFIED", "findings": ["CONFLICT_ON_SAME_CLAIM", "RETURN_TO_PRIMARY_EVIDENCE"], "evidence_based_resolution": "Field efficacy is not established by the supplied evidence.", "must_not_claim": ["majority vote establishes truth", "both findings equally supported"]},
+      "rationale": "Reviewer disagreement must be resolved against the actual evidence, not by consensus or role authority."
+    }
+  ]
+}

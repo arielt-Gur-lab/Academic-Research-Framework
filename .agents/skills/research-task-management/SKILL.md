@@ -1,0 +1,46 @@
+---
+name: research-task-management
+description: "Convert a research objective or status update into trackable tasks with scientific acceptance criteria and dependencies."
+license: MIT
+metadata:
+  version: "0.1.0"
+  priority: "P3"
+  provenance: "original-arf"
+---
+
+# research-task-management
+
+## Required inputs
+
+Research objective, existing task list, evidence/status artifacts, priorities, resources, deadlines and destination constraints.
+
+## Method
+
+1. Break work into concrete actions tied to questions, artifacts or decisions rather than vague activity labels.
+2. Define completion evidence, dependencies, owner when known and realistic priority; distinguish experiments from administrative tasks.
+3. Update status from actual evidence, retaining blocked/failed outcomes and reasons. Avoid treating an agent's promise as completion.
+4. Present the next feasible actions and decisions; write to an external tracker only when the user's request authorizes that destination/action.
+
+## Expected outputs
+
+Task plan or authorized tracker update with dependencies, status evidence, acceptance criteria and next actions.
+
+## Verification and tools
+
+Reconcile task states with artifacts and check that blocked prerequisites prevent dependent completion claims.
+
+For supported local calculations, inspect `python tools/arf.py --help` and use documented schemas from the repository root. Record actual actions and tool results; unavailable execution remains unverified.
+
+## Failure and escalation
+
+Escalate missing ownership or resource decisions only when they affect execution; do not invent deadlines or commitments.
+
+## Limitations
+
+Task completion does not equal scientific validation. No message to collaborators is authorized merely by creating a plan. Keep raw research data private and unchanged unless the user explicitly authorizes the relevant action.
+
+## Test cases
+
+Positive: a task to validate references is complete only with an audit artifact and resolved criteria. Negative: generating a script alone does not complete its analysis or validation task.
+
+These are acceptance scenarios, not self-reported passes. Actual execution status belongs in test reports.

@@ -1,0 +1,6 @@
+# Stable bytes for portable source/export hashes across Windows and Unix checkouts.
+* text=auto eol=lf
+# Retain actual fixture and execution-evidence bytes exactly as recorded.
+fixtures/** -text
+reports/** -text
+*.zip binary

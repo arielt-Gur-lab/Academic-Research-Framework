@@ -1,0 +1,46 @@
+---
+name: ncbi-database-search
+description: "Find and retrieve relevant public NCBI records for an explicitly defined organism, gene or accession question."
+license: MIT
+metadata:
+  version: "0.1.0"
+  priority: "P1"
+  provenance: "original-arf"
+---
+
+# ncbi-database-search
+
+## Required inputs
+
+Question, target database, organism/taxid when known, locus/identifier, search constraints and authorization to disclose the query.
+
+## Method
+
+1. Select the relevant Entrez database and distinguish broad discovery from exact accession retrieval. Record the literal query and filters.
+2. Use current official NCBI access guidance and a bounded client; preserve tool/contact settings without discovering private credentials. Do not substitute remote BLAST for record search.
+3. Inspect returned metadata for organism, molecule, locus, record version and annotation. Follow primary accession links rather than relying on search snippets.
+4. Save a provenance-rich candidate list and state result limits, ambiguity and incompleteness.
+
+## Expected outputs
+
+Search log, candidate records with accession.version and selection rationale, retrieved artifacts and unresolved record-identity questions.
+
+## Verification and tools
+
+Use the framework's documented opt-in NCBI retrieval interface if present; consult CLI help. Match requested and returned identifiers, and hash saved source records.
+
+When invoking a supported local operation, run `python tools/arf.py analyze OP input.json --output fresh.json` from the ARF root using the documented schema. Inspect help/fixtures before constructing input. Preserve raw inputs and write derived data separately. If execution is unavailable, report that limitation.
+
+## Failure and escalation
+
+Stop reference selection on conflicting species/locus metadata or missing versions; disclose service failures without inventing results.
+
+## Limitations
+
+Database annotation can be incomplete or erroneous. Public search terms may disclose private hypotheses. Retrieval does not establish reference suitability. Human review is required before treating conclusions as final.
+
+## Test cases
+
+Positive: an exact public accession request preserves its returned version and metadata. Negative: same gene names from different organisms are not silently treated as equivalent references.
+
+These acceptance scenarios are not execution claims; actual results belong in framework test reports.

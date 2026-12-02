@@ -1,0 +1,9 @@
+{
+  "url": "https://api.crossref.org/works/10.1038%2F171737a0",
+  "retrieved_at": "2026-12-02T12:57:59.783992+00:00",
+  "framework_version": "0.1.0",
+  "request_method": "GET",
+  "max_bytes": 8388608,
+  "status": "LOOKUP_FAILED",
+  "error_type": "URLError"
+}

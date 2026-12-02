@@ -1,0 +1,67 @@
+{
+  "id": "research-status-action-plan",
+  "name": "Research project status → gap identification → prioritized action plan",
+  "stages": [
+    {
+      "id": "status",
+      "agent": "research_data_manager",
+      "skills": [
+        "research-task-management",
+        "laboratory-record-management",
+        "sample-metadata-management"
+      ],
+      "requires": [
+        "project_records",
+        "current_objectives",
+        "available_resources"
+      ],
+      "produces": [
+        "project_status_inventory",
+        "traceability_gaps"
+      ],
+      "independent_review": false
+    },
+    {
+      "id": "gaps",
+      "agent": "academic_mentor",
+      "skills": [
+        "research-progress-review",
+        "research-gap-identification"
+      ],
+      "requires": [
+        "current_objectives",
+        "project_records",
+        "project_status_inventory",
+        "traceability_gaps"
+      ],
+      "produces": [
+        "research_gap_review",
+        "development_needs"
+      ],
+      "independent_review": false
+    },
+    {
+      "id": "plan",
+      "agent": "research_director",
+      "skills": [
+        "research-task-management",
+        "research-progress-review",
+        "research-report-generation"
+      ],
+      "requires": [
+        "current_objectives",
+        "available_resources",
+        "project_status_inventory",
+        "research_gap_review",
+        "development_needs"
+      ],
+      "produces": [
+        "prioritized_action_plan",
+        "decision_dependencies",
+        "success_criteria"
+      ],
+      "independent_review": false
+    }
+  ],
+  "human_review_required": true
+}

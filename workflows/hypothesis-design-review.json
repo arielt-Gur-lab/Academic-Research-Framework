@@ -1,0 +1,80 @@
+{
+  "id": "hypothesis-design-review",
+  "name": "Experimental hypothesis → design review → statistical review → independent scientific critique",
+  "stages": [
+    {
+      "id": "hypothesis",
+      "agent": "experimental_designer",
+      "skills": [
+        "hypothesis-development",
+        "experimental-design-review"
+      ],
+      "requires": [
+        "research_question",
+        "original_evidence",
+        "resource_constraints"
+      ],
+      "produces": [
+        "hypothesis_set",
+        "proposed_design"
+      ],
+      "independent_review": false
+    },
+    {
+      "id": "statistics",
+      "agent": "statistical_analyst",
+      "skills": [
+        "statistical-assumption-validation",
+        "statistical-analysis"
+      ],
+      "requires": [
+        "research_question",
+        "original_evidence",
+        "proposed_design",
+        "resource_constraints"
+      ],
+      "produces": [
+        "statistical_design_review"
+      ],
+      "independent_review": true
+    },
+    {
+      "id": "critique",
+      "agent": "scientific_reviewer",
+      "skills": [
+        "scientific-peer-review",
+        "experimental-design-review"
+      ],
+      "requires": [
+        "research_question",
+        "original_evidence",
+        "proposed_design",
+        "resource_constraints"
+      ],
+      "produces": [
+        "independent_design_critique"
+      ],
+      "independent_review": true
+    },
+    {
+      "id": "revise",
+      "agent": "experimental_designer",
+      "skills": [
+        "experimental-design-review",
+        "research-proposal-development"
+      ],
+      "requires": [
+        "hypothesis_set",
+        "proposed_design",
+        "statistical_design_review",
+        "independent_design_critique"
+      ],
+      "produces": [
+        "reviewed_design",
+        "design_decision_log"
+      ],
+      "independent_review": false
+    }
+  ],
+  "human_review_required": true
+}

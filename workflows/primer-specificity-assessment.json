@@ -1,0 +1,83 @@
+{
+  "id": "primer-specificity-assessment",
+  "name": "Primer assessment → database specificity analysis → assay limitations report",
+  "stages": [
+    {
+      "id": "primer_context",
+      "agent": "molecular_biology_specialist",
+      "skills": [
+        "primer-specificity-validation",
+        "pcr-troubleshooting"
+      ],
+      "requires": [
+        "primer_records",
+        "assay_context",
+        "reference_records"
+      ],
+      "produces": [
+        "primer_assessment",
+        "specificity_search_plan"
+      ],
+      "independent_review": false
+    },
+    {
+      "id": "specificity",
+      "agent": "bioinformatics_specialist",
+      "skills": [
+        "blast-search-and-interpretation",
+        "in-silico-pcr",
+        "reference-sequence-validation"
+      ],
+      "requires": [
+        "primer_records",
+        "reference_records",
+        "specificity_search_plan",
+        "database_snapshot_or_submission_authorization"
+      ],
+      "produces": [
+        "specificity_results",
+        "specificity_execution_manifest"
+      ],
+      "independent_review": false
+    },
+    {
+      "id": "independent_assay_review",
+      "agent": "scientific_reviewer",
+      "skills": [
+        "scientific-peer-review",
+        "experimental-design-review"
+      ],
+      "requires": [
+        "primer_records",
+        "assay_context",
+        "reference_records"
+      ],
+      "produces": [
+        "independent_assay_critique"
+      ],
+      "independent_review": true
+    },
+    {
+      "id": "limitations",
+      "agent": "molecular_biology_specialist",
+      "skills": [
+        "primer-specificity-validation",
+        "pcr-troubleshooting",
+        "research-report-generation"
+      ],
+      "requires": [
+        "primer_assessment",
+        "specificity_results",
+        "specificity_execution_manifest",
+        "independent_assay_critique",
+        "assay_context"
+      ],
+      "produces": [
+        "assay_limitations_report",
+        "experimental_validation_plan"
+      ],
+      "independent_review": false
+    }
+  ],
+  "human_review_required": true
+}

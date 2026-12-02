@@ -1,0 +1,90 @@
+{
+  "checked_at": "2026-12-02T13:06:14.020796+00:00",
+  "checks": [
+    {
+      "name": "version",
+      "exit_code": 0,
+      "warning_present": false,
+      "version": "codex-cli 0.171.0-alpha.13.2"
+    },
+    {
+      "name": "prompt_discovery",
+      "exit_code": 0,
+      "warning_present": false,
+      "skills_found": [
+        "academic-writing-improvement",
+        "accession-number-validation",
+        "amino-acid-variant-analysis",
+        "blast-search-and-interpretation",
+        "citation-verification",
+        "claim-evidence-mapping",
+        "critical-paper-reading",
+        "data-integrity-validation",
+        "doi-validation",
+        "experimental-design-review",
+        "fasta-quality-control",
+        "hypothesis-development",
+        "in-silico-pcr",
+        "laboratory-record-management",
+        "manuscript-review",
+        "manuscript-writing",
+        "microbial-taxonomy-interpretation",
+        "ncbi-database-search",
+        "nucleotide-variant-analysis",
+        "pcr-troubleshooting",
+        "phylogenetic-analysis",
+        "primer-specificity-validation",
+        "protein-functional-annotation",
+        "reading-frame-validation",
+        "reference-sequence-validation",
+        "reproducibility-audit",
+        "research-code-review",
+        "research-file-organization",
+        "research-gap-identification",
+        "research-progress-review",
+        "research-proposal-development",
+        "research-report-generation",
+        "research-task-management",
+        "restriction-enzyme-analysis",
+        "sample-metadata-management",
+        "sanger-ab1-quality-control",
+        "scientific-literature-search",
+        "scientific-peer-review",
+        "scientific-presentation",
+        "scientific-visualization",
+        "sequence-alignment-validation",
+        "statistical-analysis",
+        "statistical-assumption-validation",
+        "systematic-literature-review"
+      ],
+      "skills_missing": [],
+      "agents_found": [],
+      "agents_missing": [
+        "academic_mentor",
+        "bioinformatics_specialist",
+        "evidence_validator",
+        "experimental_designer",
+        "literature_researcher",
+        "molecular_biology_specialist",
+        "reproducibility_auditor",
+        "research_data_manager",
+        "research_director",
+        "scientific_reviewer",
+        "scientific_writer",
+        "statistical_analyst"
+      ],
+      "repository_guidance_found": true
+    },
+    {
+      "name": "marketplace_discovery",
+      "exit_code": 0,
+      "warning_present": false,
+      "arf_package_found": false,
+      "arf_marketplace_found": false
+    }
+  ],
+  "limitations": [
+    "Discovery is not scientific execution or authenticated ChatGPT installation.",
+    "Full model-visible prompt is inspected in memory and never persisted."
+  ]
+}

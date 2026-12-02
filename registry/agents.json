@@ -1,0 +1,171 @@
+{
+  "version": "0.1.0",
+  "agents": [
+    {
+      "name": "academic_mentor",
+      "source": "agents/portable-definitions/academic-mentor.md",
+      "skills": [
+        "critical-paper-reading",
+        "academic-writing-improvement",
+        "hypothesis-development",
+        "research-progress-review",
+        "research-gap-identification",
+        "scientific-presentation"
+      ],
+      "native_config": ".codex/agents/academic-mentor.toml",
+      "version": "0.1.0"
+    },
+    {
+      "name": "bioinformatics_specialist",
+      "source": "agents/portable-definitions/bioinformatics-specialist.md",
+      "skills": [
+        "ncbi-database-search",
+        "accession-number-validation",
+        "blast-search-and-interpretation",
+        "fasta-quality-control",
+        "sanger-ab1-quality-control",
+        "sequence-alignment-validation",
+        "nucleotide-variant-analysis",
+        "amino-acid-variant-analysis",
+        "reading-frame-validation",
+        "reference-sequence-validation",
+        "restriction-enzyme-analysis",
+        "microbial-taxonomy-interpretation",
+        "protein-functional-annotation",
+        "phylogenetic-analysis"
+      ],
+      "native_config": ".codex/agents/bioinformatics-specialist.toml",
+      "version": "0.1.0"
+    },
+    {
+      "name": "evidence_validator",
+      "source": "agents/portable-definitions/evidence-validator.md",
+      "skills": [
+        "doi-validation",
+        "citation-verification",
+        "claim-evidence-mapping",
+        "accession-number-validation",
+        "reference-sequence-validation"
+      ],
+      "native_config": ".codex/agents/evidence-validator.toml",
+      "version": "0.1.0"
+    },
+    {
+      "name": "experimental_designer",
+      "source": "agents/portable-definitions/experimental-designer.md",
+      "skills": [
+        "hypothesis-development",
+        "experimental-design-review",
+        "statistical-assumption-validation",
+        "research-proposal-development"
+      ],
+      "native_config": ".codex/agents/experimental-designer.toml",
+      "version": "0.1.0"
+    },
+    {
+      "name": "literature_researcher",
+      "source": "agents/portable-definitions/literature-researcher.md",
+      "skills": [
+        "scientific-literature-search",
+        "systematic-literature-review",
+        "critical-paper-reading",
+        "research-gap-identification",
+        "ncbi-database-search"
+      ],
+      "native_config": ".codex/agents/literature-researcher.toml",
+      "version": "0.1.0"
+    },
+    {
+      "name": "molecular_biology_specialist",
+      "source": "agents/portable-definitions/molecular-biology-specialist.md",
+      "skills": [
+        "primer-specificity-validation",
+        "in-silico-pcr",
+        "pcr-troubleshooting",
+        "restriction-enzyme-analysis",
+        "reference-sequence-validation",
+        "experimental-design-review"
+      ],
+      "native_config": ".codex/agents/molecular-biology-specialist.toml",
+      "version": "0.1.0"
+    },
+    {
+      "name": "reproducibility_auditor",
+      "source": "agents/portable-definitions/reproducibility-auditor.md",
+      "skills": [
+        "reproducibility-audit",
+        "research-code-review",
+        "reference-sequence-validation",
+        "data-integrity-validation"
+      ],
+      "native_config": ".codex/agents/reproducibility-auditor.toml",
+      "version": "0.1.0"
+    },
+    {
+      "name": "research_data_manager",
+      "source": "agents/portable-definitions/research-data-manager.md",
+      "skills": [
+        "laboratory-record-management",
+        "sample-metadata-management",
+        "research-file-organization",
+        "data-integrity-validation",
+        "research-task-management"
+      ],
+      "native_config": ".codex/agents/research-data-manager.toml",
+      "version": "0.1.0"
+    },
+    {
+      "name": "research_director",
+      "source": "agents/portable-definitions/research-director.md",
+      "skills": [
+        "research-task-management",
+        "research-progress-review",
+        "research-gap-identification",
+        "research-report-generation",
+        "claim-evidence-mapping"
+      ],
+      "native_config": ".codex/agents/research-director.toml",
+      "version": "0.1.0"
+    },
+    {
+      "name": "scientific_reviewer",
+      "source": "agents/portable-definitions/scientific-reviewer.md",
+      "skills": [
+        "scientific-peer-review",
+        "critical-paper-reading",
+        "manuscript-review",
+        "claim-evidence-mapping",
+        "experimental-design-review"
+      ],
+      "native_config": ".codex/agents/scientific-reviewer.toml",
+      "version": "0.1.0"
+    },
+    {
+      "name": "scientific_writer",
+      "source": "agents/portable-definitions/scientific-writer.md",
+      "skills": [
+        "manuscript-writing",
+        "manuscript-review",
+        "research-report-generation",
+        "research-proposal-development",
+        "scientific-presentation",
+        "academic-writing-improvement",
+        "citation-verification"
+      ],
+      "native_config": ".codex/agents/scientific-writer.toml",
+      "version": "0.1.0"
+    },
+    {
+      "name": "statistical_analyst",
+      "source": "agents/portable-definitions/statistical-analyst.md",
+      "skills": [
+        "statistical-assumption-validation",
+        "statistical-analysis",
+        "scientific-visualization",
+        "data-integrity-validation"
+      ],
+      "native_config": ".codex/agents/statistical-analyst.toml",
+      "version": "0.1.0"
+    }
+  ]
+}

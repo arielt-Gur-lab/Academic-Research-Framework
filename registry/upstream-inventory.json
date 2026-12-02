@@ -1,0 +1,3649 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-02",
+  "method": "GitHub connector GET main commit; complete recursive tree; fetch_file ref=<full SHA>. Executed upstream code: none.",
+  "repositories": [
+    {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "tree_sha": "efa936eea42e38e36cedb16ede423764c50a21f5",
+      "tree_truncated": false,
+      "tree_entry_count": 3497,
+      "skill_files": [
+        {
+          "path": "skills/13c-metabolic-flux/SKILL.md",
+          "git_blob_sha": "66081586c20b2e042496bee48a4921cf617e7716",
+          "bytes": 12711,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/adaptyv/SKILL.md",
+          "git_blob_sha": "da6ae7d3eb08602cf2c02535de7921b9cf790712",
+          "bytes": 13479,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/aeon/SKILL.md",
+          "git_blob_sha": "2a08747d404a77c7dd7d46ce3e3688d998f36882",
+          "bytes": 14898,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/alphagenome/SKILL.md",
+          "git_blob_sha": "87117aa6afef6ce92b08120bf7c928f8208d1c8b",
+          "bytes": 17428,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/analytical-method-validation/SKILL.md",
+          "git_blob_sha": "27f59e7e543d076b55c930c13f776a8612bd7cde",
+          "bytes": 19873,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/anndata/SKILL.md",
+          "git_blob_sha": "c07814b8785967d62a172692fb5d3a948c3bb12e",
+          "bytes": 15751,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/arbor/SKILL.md",
+          "git_blob_sha": "2625b4351b6380d6398a43752c280d70d560d0fe",
+          "bytes": 17075,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/arboreto/SKILL.md",
+          "git_blob_sha": "c4863e6fc542c2b21f22234a97ae74d801bd5375",
+          "bytes": 10661,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/astropy/SKILL.md",
+          "git_blob_sha": "4fea5000c63c3b2c4884c070a63f16eb85f13f66",
+          "bytes": 17045,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/autoskill/SKILL.md",
+          "git_blob_sha": "a9eb95dd53035439fa8ef91d90b8522b441f5baa",
+          "bytes": 16912,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/benchling-integration/SKILL.md",
+          "git_blob_sha": "fa9539266a9ea41d24bea882da1aeaad4efd0df1",
+          "bytes": 8533,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/bgpt-paper-search/SKILL.md",
+          "git_blob_sha": "a9c13151600fd910db786b79b08d4c2ebe4cab75",
+          "bytes": 7903,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/bids/SKILL.md",
+          "git_blob_sha": "0436279f5822fa8b5fec1a137eca4bbcdb6aec32",
+          "bytes": 14844,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/biopython/SKILL.md",
+          "git_blob_sha": "0394ffc8a5a03a06c32999ab5fbe3fdc5aa8c185",
+          "bytes": 17223,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/bioservices/SKILL.md",
+          "git_blob_sha": "f7e598612df1d81d665d54cfaf25007113ed95ee",
+          "bytes": 11946,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/bulk-rnaseq/SKILL.md",
+          "git_blob_sha": "6ff6d3c7c585dd3d1859166cefe5383d304941d6",
+          "bytes": 16890,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/cantera/SKILL.md",
+          "git_blob_sha": "8c004860ef2cdf04ed4e43d654a134a1ec57b68a",
+          "bytes": 8626,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/cellprofiler/SKILL.md",
+          "git_blob_sha": "e68a8b4e77871fa31887e90d5d16e4b2e775d971",
+          "bytes": 7707,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/cellxgene-census/SKILL.md",
+          "git_blob_sha": "e0caaab56be37dce020cf3c28a4b98061013e827",
+          "bytes": 13648,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/cirq/SKILL.md",
+          "git_blob_sha": "d83e8bfeb78ba10828f4327c629b41f357b573fc",
+          "bytes": 13874,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/citation-management/SKILL.md",
+          "git_blob_sha": "b63b589d4d423969a63e032e62c2b74969147c1c",
+          "bytes": 16630,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/clinical-decision-support/SKILL.md",
+          "git_blob_sha": "23622c2917d8a944af861687b068f55d1a09d27d",
+          "bytes": 14182,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/clinical-reports/SKILL.md",
+          "git_blob_sha": "0d8e48e786764da375823906c1ca34f13b660701",
+          "bytes": 15881,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/cobrapy/SKILL.md",
+          "git_blob_sha": "fe0f307cde6f81f4a263d5ed998265f60e94fe4c",
+          "bytes": 11690,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/consciousness-council/SKILL.md",
+          "git_blob_sha": "bbb11c23221ed1d65f3194e9d0ff2202967657e1",
+          "bytes": 13932,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/dask/SKILL.md",
+          "git_blob_sha": "db2f8e7b31a219cb40ea2af2d56cfa4e4f6b3072",
+          "bytes": 17483,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/database-lookup/SKILL.md",
+          "git_blob_sha": "f5f3d4921ed5a0a205f07e643fbaf48fc39521f6",
+          "bytes": 27582,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/datalad/SKILL.md",
+          "git_blob_sha": "7f54f85b7bedc05794a704c0ebc90683cc41b5f1",
+          "bytes": 17431,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/datamol/SKILL.md",
+          "git_blob_sha": "4dfa8686f63bdc9492dc94a56476ddd95a0c3da2",
+          "bytes": 10942,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/deepchem/SKILL.md",
+          "git_blob_sha": "be31f697f99831a587da25e892e21221ec654cad",
+          "bytes": 8967,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/deepspot-m/SKILL.md",
+          "git_blob_sha": "629487ca20bc9993aa83956d2e9b0f28090f8fc5",
+          "bytes": 9939,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/deeptools/SKILL.md",
+          "git_blob_sha": "6d5a7d7a527e3bdb4ab2b2335d2ffd4ec346cfa2",
+          "bytes": 18302,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/depmap/SKILL.md",
+          "git_blob_sha": "646ee21e9c87d217cf199a139e9851a5b176da19",
+          "bytes": 13887,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/dhdna-profiler/SKILL.md",
+          "git_blob_sha": "ef30a1b1527abb6f14512019db491e4aa166a06f",
+          "bytes": 11374,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/diffdock/SKILL.md",
+          "git_blob_sha": "a4c6e9c243878274345d234e189b91889812de03",
+          "bytes": 11830,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/dnanexus-integration/SKILL.md",
+          "git_blob_sha": "aa8ddd97235cbe11cea7554807a436f23676af9c",
+          "bytes": 12327,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/esm/SKILL.md",
+          "git_blob_sha": "378c008e0cee28ce8445cced64ded88e98679d0b",
+          "bytes": 10740,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/etetoolkit/SKILL.md",
+          "git_blob_sha": "b43a4a889808234612f52c3670fd7bdd8a7cce07",
+          "bytes": 13286,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/exa-search/SKILL.md",
+          "git_blob_sha": "3f9ba4d45b1281832e89236416be1c4da367d911",
+          "bytes": 6370,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/experimental-design/SKILL.md",
+          "git_blob_sha": "ee14f9ed795c791ac80e3ea946858d97d09c3e50",
+          "bytes": 16328,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/exploratory-data-analysis/SKILL.md",
+          "git_blob_sha": "c461f99dea057872298ce6f04e7c090a83d80d01",
+          "bytes": 14722,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/fictiv/SKILL.md",
+          "git_blob_sha": "5fc90aaaccaf6804578685bb5b131c46b09b84e0",
+          "bytes": 14260,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/flowio/SKILL.md",
+          "git_blob_sha": "6cbf727e8d05c422d94a07df7613149941b1dc86",
+          "bytes": 13532,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/flowkit/SKILL.md",
+          "git_blob_sha": "29d2f2488ea9ec16b3bb8919432d636c5bb4290a",
+          "bytes": 8749,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/fluidsim/SKILL.md",
+          "git_blob_sha": "28ae0813b2a35438612cb5e748a7860e21f4a51c",
+          "bytes": 14005,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/folklore-variant-evidence/SKILL.md",
+          "git_blob_sha": "84f3fd02fab81f0aea248b7f8fce4b74e606c609",
+          "bytes": 13542,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/generate-image/SKILL.md",
+          "git_blob_sha": "7389c55a049c9dd6ef62fccbe89f23786a3d11ef",
+          "bytes": 17865,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/geniml/SKILL.md",
+          "git_blob_sha": "ddfa31aaa72764cf6cc3c5dec62f927ef974bcbf",
+          "bytes": 16157,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/genomic-coordinates/SKILL.md",
+          "git_blob_sha": "582ef692616a7ac5c4765ea96b1504d80b91616f",
+          "bytes": 12764,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/genomic-intelligence/SKILL.md",
+          "git_blob_sha": "a895ee654c6fe5b4d99ef49e2e7b3da405a5a610",
+          "bytes": 24826,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/geomaster/SKILL.md",
+          "git_blob_sha": "aa91810c5b9be21e0d832d1358e7f700ae8ad635",
+          "bytes": 11289,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/geopandas/SKILL.md",
+          "git_blob_sha": "c8f1aa3a3912306b8df89805c6d63c697f27f827",
+          "bytes": 15374,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/get-available-resources/SKILL.md",
+          "git_blob_sha": "f81efbf4cd407dfe6a8aaa53eedc95c0bbefad86",
+          "bytes": 11697,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gget/SKILL.md",
+          "git_blob_sha": "c6a98857462d7df4f5e2fea1cf7e26c99a713464",
+          "bytes": 11253,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/ginkgo-cloud-lab/SKILL.md",
+          "git_blob_sha": "f80e48551f6d2ba683dc971e5159562c5ae2d559",
+          "bytes": 11256,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/glycoengineering/SKILL.md",
+          "git_blob_sha": "c9ad1e217d693ea0edf61ec4ac978d9122d0d5da",
+          "bytes": 11942,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gtars/SKILL.md",
+          "git_blob_sha": "a6514dff05372acf9fd56ce14ec40c7cdf11e01b",
+          "bytes": 15071,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/histolab/SKILL.md",
+          "git_blob_sha": "07ecf539e78c381b3633227f8e013f51cb8db6aa",
+          "bytes": 8788,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/hugging-science/SKILL.md",
+          "git_blob_sha": "9ca2c59dc856c511bb2ca72c7da0f06f4f74030e",
+          "bytes": 11816,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/hypogenic/SKILL.md",
+          "git_blob_sha": "cb9cff944a77f2ad5258e65c1cb9c0efe604287b",
+          "bytes": 14348,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/hypothesis-generation/SKILL.md",
+          "git_blob_sha": "cac00e1e0980402f14722af084e9305fdf965a57",
+          "bytes": 16622,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/imaging-data-commons/SKILL.md",
+          "git_blob_sha": "9eefc0f2c3bc5beeb0063fd8ddf612b0876d28b6",
+          "bytes": 31452,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/infographics/SKILL.md",
+          "git_blob_sha": "075153e7d61cefdae881364210c60cd57ebf9873",
+          "bytes": 15328,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/iso-standards-readiness/SKILL.md",
+          "git_blob_sha": "c9dffcff25a86111f243e2bcf6450e354748a540",
+          "bytes": 18299,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/lab-hardware-cad/SKILL.md",
+          "git_blob_sha": "1d925b978826579707c226ba3fff1e337f913443",
+          "bytes": 22830,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/labarchive-integration/SKILL.md",
+          "git_blob_sha": "cc0fb8ad0eb2d012d01c067116d666769fb5e7f3",
+          "bytes": 11741,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/lamindb/SKILL.md",
+          "git_blob_sha": "5ce539ad18332aa2a12e5a136d4cd921e1a3bab6",
+          "bytes": 8202,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/latchbio-integration/SKILL.md",
+          "git_blob_sha": "da04c33b2f9f7b3fd8539c828eabfa5035c31228",
+          "bytes": 10008,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/latex-posters/SKILL.md",
+          "git_blob_sha": "b4e21b6ef09013a494efbeb04c2bfdc1597a74a8",
+          "bytes": 10624,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/liteparse/SKILL.md",
+          "git_blob_sha": "fbc0e936973baf3ccf52a3df40e825a625288c26",
+          "bytes": 12382,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/literature-review/SKILL.md",
+          "git_blob_sha": "5178dce6419cee412155e7b9dd523d5b2ef703f5",
+          "bytes": 12869,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/mageck/SKILL.md",
+          "git_blob_sha": "ee44ab1545ed6d81bec2afd46b7b978817d47f49",
+          "bytes": 8610,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/marine-carbonate-chemistry/SKILL.md",
+          "git_blob_sha": "3b46a3b83644b09f58dc5377f18f5d26d1fcb0a2",
+          "bytes": 9548,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/markdown-mermaid-writing/SKILL.md",
+          "git_blob_sha": "b9ba161092e8dc26584d22111bdadbee2b8f5428",
+          "bytes": 16691,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/market-research-reports/SKILL.md",
+          "git_blob_sha": "b49b023b7a95b70d1c61e9cfa820d01ddb79ae83",
+          "bytes": 15349,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/markitdown/SKILL.md",
+          "git_blob_sha": "e59db02cb8ba0809b2d72f6a423898d38e9e48d1",
+          "bytes": 12202,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/matchms/SKILL.md",
+          "git_blob_sha": "8afbc206522754c9d4dc7663ae20f8109e759fd7",
+          "bytes": 12821,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/matlab/SKILL.md",
+          "git_blob_sha": "7d521444a2b94ff43e3fc32fcb78e023915c658e",
+          "bytes": 16551,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/matplotlib/SKILL.md",
+          "git_blob_sha": "d85bd0d9aab3f9be3240a0530100481cbaa194d6",
+          "bytes": 16615,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/medchem/SKILL.md",
+          "git_blob_sha": "fd722ce76900260947707428339841d8a10fcd08",
+          "bytes": 15732,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/modal/SKILL.md",
+          "git_blob_sha": "75474c9ebd8c4db8e5871fba8cb477130142216a",
+          "bytes": 18015,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/molecular-dynamics/SKILL.md",
+          "git_blob_sha": "e1a81a09291e33467dee3fda41c4581b8db7fe18",
+          "bytes": 18971,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/molfeat/SKILL.md",
+          "git_blob_sha": "8bb82b9f85afcc2343ebffc10b93cb51ce3cbf01",
+          "bytes": 9489,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/ncats-arax/SKILL.md",
+          "git_blob_sha": "eff884528e08e31d95fbaf29c0ce8b08576341bf",
+          "bytes": 9136,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/networkx/SKILL.md",
+          "git_blob_sha": "148367741e1b568eb9a8838931beb7786738e373",
+          "bytes": 16991,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/neurokit2/SKILL.md",
+          "git_blob_sha": "3aa8fe2cad25ded70b97b6ae98cbf6303e700fe2",
+          "bytes": 15528,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/neuropixels-analysis/SKILL.md",
+          "git_blob_sha": "d66b7b45838808a7ccb8ceaea355c612c77fa057",
+          "bytes": 20153,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/nextflow/SKILL.md",
+          "git_blob_sha": "984e3b0fc06fbad95168d363bcb87d57ca3da8d0",
+          "bytes": 14939,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/nmrglue/SKILL.md",
+          "git_blob_sha": "87c142a5b98e4fca3a82b75bdd08a4577382aa92",
+          "bytes": 8448,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/nwb-conversion/SKILL.md",
+          "git_blob_sha": "65d262c2ac32bfc2235ad8435adb8daba38281a9",
+          "bytes": 7581,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/omero-integration/SKILL.md",
+          "git_blob_sha": "62da1ebc27818607f7b07d77184969d6c59e6321",
+          "bytes": 11142,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/onekgpd/SKILL.md",
+          "git_blob_sha": "2045502f2be029cf9da32efbb284acde3a117925",
+          "bytes": 22564,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/ontology-term-resolution/SKILL.md",
+          "git_blob_sha": "1a8604e379bac2dd15c242025ddf3c1e5816b83d",
+          "bytes": 14593,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/open-notebook/SKILL.md",
+          "git_blob_sha": "42f99386cbbcea03f54a8bb0a83e9ebbb03df8ad",
+          "bytes": 11357,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/openpiv/SKILL.md",
+          "git_blob_sha": "a90338bcef844441101889530224d1d57ec61e8d",
+          "bytes": 19066,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/opentrons-integration/SKILL.md",
+          "git_blob_sha": "af09abc34db631ea2141942b8e2f7ca28108331e",
+          "bytes": 15207,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/optimize-for-gpu/SKILL.md",
+          "git_blob_sha": "e146e8190fcacc78b26a491a34a9028d0a78712b",
+          "bytes": 13786,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pacsomatic/SKILL.md",
+          "git_blob_sha": "c028aecd746a2afa5899815f64c1549409d311af",
+          "bytes": 6477,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/paper-lookup/SKILL.md",
+          "git_blob_sha": "d0b277b07be6f2688fcc2bacee1b58c971ece2f7",
+          "bytes": 26136,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/paperclip/SKILL.md",
+          "git_blob_sha": "0fec767a06a7e1a222467c855872ac7d8a6b3cbe",
+          "bytes": 12966,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/paperzilla/SKILL.md",
+          "git_blob_sha": "027f88dd90716c309591c45ab93d1c2743950761",
+          "bytes": 9302,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/parallel-web/SKILL.md",
+          "git_blob_sha": "4148a1750c4cca56779633362e510d382ed09f68",
+          "bytes": 8880,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pathml/SKILL.md",
+          "git_blob_sha": "b110c57d59bc9dcb89880f5d554bf8dd3b01e758",
+          "bytes": 13103,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pathogen-variant-surveillance/SKILL.md",
+          "git_blob_sha": "8a1b65361705fd70f96fd3680da858c6aab2c152",
+          "bytes": 10817,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pathway-enrichment/SKILL.md",
+          "git_blob_sha": "c9d3479b6edb958c17ab0c77f981bb6dfb546bc7",
+          "bytes": 16726,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/peer-review/SKILL.md",
+          "git_blob_sha": "d4f3c3e3b5c19fec2518d569ded7e37ac96a964b",
+          "bytes": 13853,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pennylane/SKILL.md",
+          "git_blob_sha": "75a26e2fbb3dab157069a211d8019f21487fa803",
+          "bytes": 7218,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/phylogenetics/SKILL.md",
+          "git_blob_sha": "c09caa7c1918a8049318ed145916f1bf342e7c4d",
+          "bytes": 9393,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pi-agent/SKILL.md",
+          "git_blob_sha": "00f81fdcd9ab784ab32e9b090c3074f39adab295",
+          "bytes": 8324,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pkpd-modeling/SKILL.md",
+          "git_blob_sha": "e38127b040b5a67187a876cbd443a3dffeec0687",
+          "bytes": 17574,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/polars-bio/SKILL.md",
+          "git_blob_sha": "53092285989b21e2457677df5e725eea73b5b797",
+          "bytes": 12878,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/polars/SKILL.md",
+          "git_blob_sha": "b72f1b0e334d889023f5524b99379ebe0f9821f1",
+          "bytes": 13139,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pptx-posters/SKILL.md",
+          "git_blob_sha": "04a323b515537dcbcbea248b6d4c23aba36aa4f3",
+          "bytes": 12459,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/primekg/SKILL.md",
+          "git_blob_sha": "f49ba0af63deca43653d1e6d3e0c4c39d965fa7c",
+          "bytes": 9659,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/primer-design/SKILL.md",
+          "git_blob_sha": "f5c795bd29b9918a7d17c3179075e8dab7fe3c4c",
+          "bytes": 16361,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/protocolsio-integration/SKILL.md",
+          "git_blob_sha": "3e1ed368f3ce734e5b48ea045a7b365a9e3917c1",
+          "bytes": 13519,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pufferlib/SKILL.md",
+          "git_blob_sha": "b3957bf3a8236e19924f88b88a71d363b65eb8e0",
+          "bytes": 15640,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pybamm/SKILL.md",
+          "git_blob_sha": "65a59a45863c4b44235430ee147de14b34320313",
+          "bytes": 7285,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pycalphad/SKILL.md",
+          "git_blob_sha": "c10c2098f3386a2a4bef08e728a2b8b8b41f2667",
+          "bytes": 8194,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pydeseq2/SKILL.md",
+          "git_blob_sha": "d9499e1f7a2e728dc44cba00b4e3081e917fc97d",
+          "bytes": 10507,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pydicom/SKILL.md",
+          "git_blob_sha": "0838076f751c64e4669a3d5e3ab5b94847e36e58",
+          "bytes": 19041,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pyhealth/SKILL.md",
+          "git_blob_sha": "5b9783f1eb09158c788af90a486544e74d720739",
+          "bytes": 8227,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pylabrobot/SKILL.md",
+          "git_blob_sha": "83647870dcf0e38f0260a5d4432818753f5b3b53",
+          "bytes": 11895,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pymatgen/SKILL.md",
+          "git_blob_sha": "1d08398cef5cab8950679deef6ea14783a36e317",
+          "bytes": 18295,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pymc/SKILL.md",
+          "git_blob_sha": "7fe1b3f1942fe27962162ab13193aa47dbce48b9",
+          "bytes": 10736,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pymoo/SKILL.md",
+          "git_blob_sha": "d9ed51c8b5f129393c43383b03ba993ec96ea2c4",
+          "bytes": 14159,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pyopenms/SKILL.md",
+          "git_blob_sha": "6040f5f40ae2fbe27a76c07275c89bf1d17fe7e7",
+          "bytes": 12447,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pysam/SKILL.md",
+          "git_blob_sha": "d3f6d6e5383890c3c43d8aabcd5074fcde4de087",
+          "bytes": 13610,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pytdc/SKILL.md",
+          "git_blob_sha": "702017b5bcb831349af598fb75c93450aa20bb74",
+          "bytes": 14674,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pytorch-lightning/SKILL.md",
+          "git_blob_sha": "c34088a4cf9d09210ee10cc4cf101bc11ae2252a",
+          "bytes": 10262,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pyzotero/SKILL.md",
+          "git_blob_sha": "aa3e5da33f1875505f842711d755bea27fa356d2",
+          "bytes": 8023,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/qiime2-amplicon/SKILL.md",
+          "git_blob_sha": "9b0847a056cf76f04f09c485ef244f02117f2fdb",
+          "bytes": 8648,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/qiskit/SKILL.md",
+          "git_blob_sha": "7784f0a19c9e04e5d2671a73be0d94ac7d5f8fdf",
+          "bytes": 13267,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/qutip/SKILL.md",
+          "git_blob_sha": "ae87536eb5e90c26d1e848cfad1f2b277c454c49",
+          "bytes": 14760,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/rdkit/SKILL.md",
+          "git_blob_sha": "c5cd692e59278038cc633b114ca41e5dacdc7d6b",
+          "bytes": 8887,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/relion/SKILL.md",
+          "git_blob_sha": "c1fde2308f0662dfd1e2e09c0f827ff44abeb5cd",
+          "bytes": 8095,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/relsa-severity-assessment/SKILL.md",
+          "git_blob_sha": "57e864f610026ece40bc6867e841e1beb1c664d2",
+          "bytes": 20981,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/research-grants/SKILL.md",
+          "git_blob_sha": "2c936ee59af1bf40481e073574e93636d857ba70",
+          "bytes": 17328,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/research-lookup/SKILL.md",
+          "git_blob_sha": "a337950e3425001a2edc93a531fc420d62b65db7",
+          "bytes": 17237,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/rowan/SKILL.md",
+          "git_blob_sha": "b4e30e57a1a5f22f4ea9ec2b90751afcf522207b",
+          "bytes": 17335,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scanpy/SKILL.md",
+          "git_blob_sha": "8c071306c10ebaf6b23da5d4fbacdaa597e5c8a8",
+          "bytes": 20277,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scholar-evaluation/SKILL.md",
+          "git_blob_sha": "900bc621e6165f7ec27ba29095774fa464c4d368",
+          "bytes": 12418,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scientific-brainstorming/SKILL.md",
+          "git_blob_sha": "487a1a0e31c6bf270b3e80818798bab9b4ebc0b9",
+          "bytes": 14658,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scientific-critical-thinking/SKILL.md",
+          "git_blob_sha": "2a2fc151b5b13e4e11ece7410f21a14d5b25e30d",
+          "bytes": 13146,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scientific-schematics/SKILL.md",
+          "git_blob_sha": "5f2ff1b3f73818b05c649438e71f50961d01f2eb",
+          "bytes": 20304,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scientific-slides/SKILL.md",
+          "git_blob_sha": "54587177e2de11324f23f5985ff9d152fb998e03",
+          "bytes": 21522,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scientific-visualization/SKILL.md",
+          "git_blob_sha": "44ea38c24fb5015535254bfd9b5ae9a856195408",
+          "bytes": 15478,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scientific-writing/SKILL.md",
+          "git_blob_sha": "446993fcd4716ae54ab74bc2a91e3bc5af5235c7",
+          "bytes": 14897,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scikit-bio/SKILL.md",
+          "git_blob_sha": "31046cbe62ba3a7210f1abdd8880acb27d6b34bb",
+          "bytes": 23908,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scikit-learn/SKILL.md",
+          "git_blob_sha": "9e26cff8bd282c523b645719c817c1415e0ddb3f",
+          "bytes": 13255,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scikit-survival/SKILL.md",
+          "git_blob_sha": "e736ab76c0188ee3f24814ab10d209d1aa7d5f1e",
+          "bytes": 16483,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scvelo/SKILL.md",
+          "git_blob_sha": "c9c905d10529ff69fb547a0302c00cb16453e140",
+          "bytes": 12486,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scvi-tools/SKILL.md",
+          "git_blob_sha": "9866ed884a40f643a8f2813d8b072520789aba64",
+          "bytes": 10233,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/seaborn/SKILL.md",
+          "git_blob_sha": "89aafe0b2b051e017f7340b76c57e37b1d39de0a",
+          "bytes": 13464,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/shap/SKILL.md",
+          "git_blob_sha": "b04b316bc8871705dbbaef72f5f3f88c2972df1f",
+          "bytes": 16530,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/simpy/SKILL.md",
+          "git_blob_sha": "951601caa5bc475d2e3eadc3f2c11e2eaf59ed0c",
+          "bytes": 14395,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/stable-baselines3/SKILL.md",
+          "git_blob_sha": "51a6e672466b1bc7837f361a065bf9e0e6d7dc2b",
+          "bytes": 14862,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/statistical-analysis/SKILL.md",
+          "git_blob_sha": "4ea7453a12e63f0dbc31d7a47ed41fe3ff4c4c1a",
+          "bytes": 23585,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/statistical-power/SKILL.md",
+          "git_blob_sha": "012cc67f7794ac280ad39383add39afda7ac719a",
+          "bytes": 17834,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/statsmodels/SKILL.md",
+          "git_blob_sha": "0af65089389b2602e857d503c7874154c6c9de4c",
+          "bytes": 12681,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/sympy/SKILL.md",
+          "git_blob_sha": "6eb0e837c3cf88c0b1a8107cfba3cbd18557d9e6",
+          "bytes": 13293,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/tamarind/SKILL.md",
+          "git_blob_sha": "86aa865aaa2aaec784a6fcf92f1ceb9c185e7b45",
+          "bytes": 13759,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/tellurium/SKILL.md",
+          "git_blob_sha": "833a8d96d580c5c354ba270a96c260383d185c41",
+          "bytes": 8100,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/tiledbvcf/SKILL.md",
+          "git_blob_sha": "3900052a467fdb7d0a06aa48641f6f5422cf636e",
+          "bytes": 13900,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/timesfm-forecasting/SKILL.md",
+          "git_blob_sha": "dd484e3f3d9096fedf927995fe5f62e87d04da31",
+          "bytes": 9521,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/torch-geometric/SKILL.md",
+          "git_blob_sha": "49a32f3936ad133d4dd76dcd98f2eb43dec70204",
+          "bytes": 22474,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/torchdrug/SKILL.md",
+          "git_blob_sha": "46a50e09ea4a835ac8d3c32aea6faf24bcbc08cd",
+          "bytes": 12210,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/transformers/SKILL.md",
+          "git_blob_sha": "96348190164b67fbe2f565d48f2bb5942deb587a",
+          "bytes": 11232,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/treatment-plans/SKILL.md",
+          "git_blob_sha": "2ebb9995e3702ffca7cc92bbfbf016bdd0386d08",
+          "bytes": 12581,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/umap-learn/SKILL.md",
+          "git_blob_sha": "1c93bb08bf860d2eb891143942ae1c36c6f8d5e8",
+          "bytes": 21534,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/uncertainty-and-units/SKILL.md",
+          "git_blob_sha": "28bcc333961e29f41681a7b7afdd01f402d54646",
+          "bytes": 21731,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/usfiscaldata/SKILL.md",
+          "git_blob_sha": "a92c6cd02dc7e4bba3a57cea0653fb9c828d70da",
+          "bytes": 9626,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/vaex/SKILL.md",
+          "git_blob_sha": "58cccd31b9a162b204528a711f92efa3a5c4b796",
+          "bytes": 7722,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/venue-templates/SKILL.md",
+          "git_blob_sha": "74e9d03ff7d3cc4029cbafadf9ab93a27cb66712",
+          "bytes": 13335,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/waypoint-bio/SKILL.md",
+          "git_blob_sha": "6aa6a18feea3097049fbd00c30b09968f9f1b821",
+          "bytes": 16666,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/what-if-oracle/SKILL.md",
+          "git_blob_sha": "dc6b38f8dd501155017f5d23099bdc0513fe5ab9",
+          "bytes": 11817,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/zarr-python/SKILL.md",
+          "git_blob_sha": "780de6f9a4284409d68d91b548dace2815c8dd1c",
+          "bytes": 8954,
+          "type": "blob",
+          "mode": "100644"
+        }
+      ],
+      "root_paths": [
+        {
+          "path": ".github",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": ".gitignore",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "AGENTS.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CITATION.cff",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CODE_OF_CONDUCT.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "SECURITY.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "docs",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "plugin.json",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "pyproject.toml",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "scan_pr_skills.py",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "scan_skills.py",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "scripts",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "skills",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "tests",
+          "type": "tree",
+          "mode": "040000"
+        }
+      ],
+      "script_count": 776,
+      "test_file_count": 373,
+      "hook_paths": [],
+      "retrieved_files": [
+        {
+          "path": "README.md",
+          "git_blob_sha": "3fcebf5c0e49e39dc87e5b577d0368d313124862",
+          "review_depth": "metadata and relevant sections",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/README.md"
+        },
+        {
+          "path": "LICENSE.md",
+          "git_blob_sha": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "review_depth": "license identification",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/LICENSE.md"
+        },
+        {
+          "path": "skills/biopython/SKILL.md",
+          "git_blob_sha": "0394ffc8a5a03a06c32999ab5fbe3fdc5aa8c185",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/biopython/SKILL.md"
+        },
+        {
+          "path": "skills/citation-management/scripts/doi_to_bibtex.py",
+          "git_blob_sha": "f6412724860834f68bcc600a342a4a8ab27b9e34",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/citation-management/scripts/doi_to_bibtex.py"
+        },
+        {
+          "path": "skills/citation-management/scripts/_common.py",
+          "git_blob_sha": "645d6beed8601c63a46f6148f1ad4f035a1cdf5f",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/citation-management/scripts/_common.py"
+        },
+        {
+          "path": "pyproject.toml",
+          "git_blob_sha": "5f733044e8e8e35754275e19e6b9a39418f56f50",
+          "review_depth": "manifest",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/pyproject.toml"
+        },
+        {
+          "path": "plugin.json",
+          "git_blob_sha": "678961cd3e191f4dec11f3f46e4bc3c69330e172",
+          "review_depth": "manifest",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/plugin.json"
+        },
+        {
+          "path": ".github/workflows/skill-tests.yml",
+          "git_blob_sha": "6a0a9cdd3f8684159a35aa85e0e6bc9382b2ab72",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/.github/workflows/skill-tests.yml"
+        }
+      ]
+    },
+    {
+      "repo": "ClawBio/ClawBio",
+      "commit": "cdd7cbc3fd90f4f3c91273a81e3297b5c9545cb5",
+      "tree_sha": "f1b149b5b4a98ac94b752730f3fb611889cfc27f",
+      "tree_truncated": false,
+      "tree_entry_count": 2319,
+      "skill_files": [
+        {
+          "path": "skills/affinity-proteomics/SKILL.md",
+          "git_blob_sha": "5efcd6a1f3b51cb40fe8f5578cb771ded0b17789",
+          "bytes": 7345,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/analyze-fasta/SKILL.md",
+          "git_blob_sha": "0bc75c06db896eae8db75a9f9c711ebef3d5486a",
+          "bytes": 13654,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/ancestry-risk-profiler/SKILL.md",
+          "git_blob_sha": "b9a59b60a565fe10c9625f0598ec1b23c8cfc6ef",
+          "bytes": 23383,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/archaic-introgression/SKILL.md",
+          "git_blob_sha": "523784eac378b8573d74a2073ac46350e034a54b",
+          "bytes": 7892,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/arrayexpress-fetch/SKILL.md",
+          "git_blob_sha": "1021f1d1d7bae0a9fbd24f405cfca58fa08744ca",
+          "bytes": 23064,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/article-data-fetcher/SKILL.md",
+          "git_blob_sha": "a5dc0d1822ddccf412263c02a7c005295a38ae27",
+          "bytes": 15759,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/bgpt-mcp/SKILL.md",
+          "git_blob_sha": "664b44ca1198550be9375b6f283a6d37ad5d78a1",
+          "bytes": 12691,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/bigquery-public/SKILL.md",
+          "git_blob_sha": "47abcb04d38b5014b9ea54c07492452495a15123",
+          "bytes": 6300,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/bio-orchestrator/SKILL.md",
+          "git_blob_sha": "1bc3691e4d77c852490bcc45b955fe01fee9912d",
+          "bytes": 10474,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/bioconductor-bridge/SKILL.md",
+          "git_blob_sha": "940249fb9711b1b8cb2ca143ed790e74da0c48a4",
+          "bytes": 10163,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/bioqc-mcp/SKILL.md",
+          "git_blob_sha": "ae2b5ba812fe538ff255e97d290430955f2039b9",
+          "bytes": 8973,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/biostudies-fetch/SKILL.md",
+          "git_blob_sha": "10b5c988bc1d06cf19481ebef58b54aa74895488",
+          "bytes": 17087,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/busco-assessor/SKILL.md",
+          "git_blob_sha": "08a3a66c53678111917d6359815680d71ab03bd2",
+          "bytes": 19794,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/cell-detection/SKILL.md",
+          "git_blob_sha": "fecb8360cf627e6be19ff32d40ea8863841fe65d",
+          "bytes": 8455,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/celltype-specificity-profiler/SKILL.md",
+          "git_blob_sha": "ab4abb193dd626700cb19bc2e3ef9af428ac9b45",
+          "bytes": 17336,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/claw-amplicon-qc/SKILL.md",
+          "git_blob_sha": "e4c05492cda79ff8f4576dec570502320e480887",
+          "bytes": 25634,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/claw-ancestry-pca/SKILL.md",
+          "git_blob_sha": "012020567701efe5fb04bc222e76a0395ac3ac4e",
+          "bytes": 5481,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/claw-metagenomics/SKILL.md",
+          "git_blob_sha": "0a64ddbc19a621b460134cdfc17639ccf2251b39",
+          "bytes": 10138,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/claw-methylation-cycle/SKILL.md",
+          "git_blob_sha": "63d4e250b26e4e03d3cc3e6097a94cf13e51f4c6",
+          "bytes": 17951,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/claw-semantic-sim/SKILL.md",
+          "git_blob_sha": "b79adeceebb521fac46d069efb507664e21db83b",
+          "bytes": 5643,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/clawpathy-autoresearch/SKILL.md",
+          "git_blob_sha": "ab5b0fdebfbc4510aa642c0e0aaa6b87f47d6b36",
+          "bytes": 5516,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/clawpathy-autoresearch/examples/demo_task/skill/SKILL.md",
+          "git_blob_sha": "dd8b84efdd63ae24acd734a1bdd73cf00df9fa91",
+          "bytes": 331,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/clinical-trial-finder/SKILL.md",
+          "git_blob_sha": "506fde7a67bffff0611720347320d4d7b8ce8620",
+          "bytes": 13053,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/clinical-variant-prioritizer/SKILL.md",
+          "git_blob_sha": "abeade07052af0b37a68113d8cc2e9a0b4e04d51",
+          "bytes": 3848,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/clinical-variant-reporter/SKILL.md",
+          "git_blob_sha": "4d7d7e09221bc9f4d5cc4c796cec57d7292985da",
+          "bytes": 16594,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/clinpgx/SKILL.md",
+          "git_blob_sha": "27118e5ef6ba799da3d61b97f95c8d90c58afbf2",
+          "bytes": 4212,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/cnv-acmg-classifier/SKILL.md",
+          "git_blob_sha": "64858c24b2a8c724dec3befa91f9294dbcc7cfe9",
+          "bytes": 15517,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/crispr-screen-triage/SKILL.md",
+          "git_blob_sha": "c847a01405c99a4c845daf54cf37bf9d38601210",
+          "bytes": 7006,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/data-extractor/SKILL.md",
+          "git_blob_sha": "4e43bceae51193f158152254da0a29ae946ebb49",
+          "bytes": 3310,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/de-summary/SKILL.md",
+          "git_blob_sha": "c7bc45255d7b363f11f7728ede623ebdb67ff73a",
+          "bytes": 8036,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/deepspot-m/SKILL.md",
+          "git_blob_sha": "39a2a73731e1bd8b9f6d3cf6718a78cb5c44e83d",
+          "bytes": 26900,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/diff-visualizer/SKILL.md",
+          "git_blob_sha": "7f50903f30860b41de982695b345950ab536c936",
+          "bytes": 6486,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/dnasp/SKILL.md",
+          "git_blob_sha": "dc5453336045314ec8d09af7215737389715f5ba",
+          "bytes": 20388,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/drug-photo/SKILL.md",
+          "git_blob_sha": "015ac97f38170cda89743aaecdc347ec5e3b8cd6",
+          "bytes": 5530,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/drug-repurposing-screen/SKILL.md",
+          "git_blob_sha": "ba15ef06be78bd7e955e1f2bfff91c45bf588baf",
+          "bytes": 19874,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/ena-fetch/SKILL.md",
+          "git_blob_sha": "4963b036e3e61eb374642e9d34a4ed48c9c6ba53",
+          "bytes": 19790,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/eqtl-catalogue-region-fetch/SKILL.md",
+          "git_blob_sha": "ac729af7d4e7385ed3d92e734fcc938d55440b12",
+          "bytes": 22134,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/equity-scorer/SKILL.md",
+          "git_blob_sha": "12af6772ad08d2ddd2e30cda462cadd725a28096",
+          "bytes": 7061,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/fastreer/SKILL.md",
+          "git_blob_sha": "4bf12f60082c0d8f73f7f243d9228a8270e38b6f",
+          "bytes": 14446,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/fine-mapping/SKILL.md",
+          "git_blob_sha": "b990f529692b41abf09588ba8ea14a4c93ac17cb",
+          "bytes": 15961,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/flow-bio/SKILL.md",
+          "git_blob_sha": "ffe1d7b3af607dd808aecb0b18bf104eeaed6183",
+          "bytes": 9309,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/galaxy-bridge/SKILL.md",
+          "git_blob_sha": "0f6da13e0bbf292078f708efc2028bca250d7177",
+          "bytes": 9922,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/genome-compare/SKILL.md",
+          "git_blob_sha": "9978a82313cbea07a4c4500f126527c268488c08",
+          "bytes": 5146,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/genome-match/SKILL.md",
+          "git_blob_sha": "690dac88be3cc171da3659099493e7c1581cf767",
+          "bytes": 2614,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/geo-fetch/SKILL.md",
+          "git_blob_sha": "2684cdca36e4f97cf08cb5af85a45215c3a00ae6",
+          "bytes": 19123,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gi-annotation/SKILL.md",
+          "git_blob_sha": "3f6f009af65e215e3823227cf19c8bee22b67094",
+          "bytes": 8445,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gi-chromatin/SKILL.md",
+          "git_blob_sha": "7c974fecbcdd2126a1152782c5b10feee5db3913",
+          "bytes": 7293,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gi-enhancer/SKILL.md",
+          "git_blob_sha": "76d374821e7251299fe4216ce842b106b588851a",
+          "bytes": 7446,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gi-expression/SKILL.md",
+          "git_blob_sha": "d79655d64db41f68278706ae6bd842e134f4a3bd",
+          "bytes": 14714,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gi-promoter/SKILL.md",
+          "git_blob_sha": "8eff6b9089b06b822e064da845e1eaa14636fd2d",
+          "bytes": 10492,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gi-splice/SKILL.md",
+          "git_blob_sha": "df01caf534215d70ff5e3c43e7707c86567cb8a6",
+          "bytes": 8991,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gwas-catalog-region-fetch/SKILL.md",
+          "git_blob_sha": "d1b5388d8940190c5bfe9c9724d531ae77287ea9",
+          "bytes": 15199,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gwas-lookup/SKILL.md",
+          "git_blob_sha": "083cc3636727263afa7705cdf36d8070211cb9d0",
+          "bytes": 4535,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gwas-pipeline/SKILL.md",
+          "git_blob_sha": "4b348f5999f3567055d4e498e2e9394373cc7539",
+          "bytes": 5696,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gwas-prs/SKILL.md",
+          "git_blob_sha": "1d6142278826bf456eadfe469b0311c57bb5eedf",
+          "bytes": 14965,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gwas-sumstats-harmonize/SKILL.md",
+          "git_blob_sha": "8353b8ee506e932c8026507cd41923052361476a",
+          "bytes": 16935,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/hla-typing/SKILL.md",
+          "git_blob_sha": "ae2a68cdec7276af88bafedeef7581e3cce35cf8",
+          "bytes": 7174,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/igv-validator/SKILL.md",
+          "git_blob_sha": "3c15c5001cf9acfef172afe412dd9722bf966555",
+          "bytes": 29387,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/illumina-bridge/SKILL.md",
+          "git_blob_sha": "5ea5e85d69b80540936a3d66920eb2acdd6df83e",
+          "bytes": 12977,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/just-prs-mcp/SKILL.md",
+          "git_blob_sha": "0fd11ef997690c221e051bf02db7f789a5cf25dc",
+          "bytes": 14144,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/labstep/SKILL.md",
+          "git_blob_sha": "b8ad024fc54d5c1d78ae371bb70430e4389e8fb4",
+          "bytes": 9277,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/ld-1000g-region-compute/SKILL.md",
+          "git_blob_sha": "77c3f9f2a7e1bcf474566e49bf1340ca800e0be5",
+          "bytes": 16106,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/lit-synthesizer/SKILL.md",
+          "git_blob_sha": "dc4f135616d6ea12cbe58e690cb475a8cdcbf3c3",
+          "bytes": 10801,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/locuscompare-region-render/SKILL.md",
+          "git_blob_sha": "854db09a2791bc482a4eb0bbd8a2c4421f3b44ab",
+          "bytes": 29705,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/marker-dominance-mapper/SKILL.md",
+          "git_blob_sha": "ffda7cb2d9e60ac9a000f25e596ff1ceb9a45c7b",
+          "bytes": 6566,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/mendelian-randomisation/SKILL.md",
+          "git_blob_sha": "c5ffe859639a9262e1dbb915066a987a62b72c68",
+          "bytes": 18234,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/methylation-clock/SKILL.md",
+          "git_blob_sha": "60bf926b9fc2a01193a5840b78ad2476839ae923",
+          "bytes": 8197,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/multiqc-reporter/SKILL.md",
+          "git_blob_sha": "1d6d28e3d2b3349811e9b82e45532fed62fde3b9",
+          "bytes": 9717,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/ncbi-datasets/SKILL.md",
+          "git_blob_sha": "bb8574b67403cf6b219e41376271b9f488030090",
+          "bytes": 12419,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/nfcore-rnaseq-wrapper/SKILL.md",
+          "git_blob_sha": "089196f90bc555471dfc86457557736bd30e8f4a",
+          "bytes": 36010,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/nfcore-rnastructurome-wrapper/SKILL.md",
+          "git_blob_sha": "523c2b540905641aac50593886c84bfe1778f6cf",
+          "bytes": 26639,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/nfcore-sarek-wrapper/SKILL.md",
+          "git_blob_sha": "cac49d08104cdc8b6bd31d8f57694a396c7977ca",
+          "bytes": 42381,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/nfcore-scrnaseq-wrapper/SKILL.md",
+          "git_blob_sha": "530b7703ec60d76110a47d8046d50387185bc61a",
+          "bytes": 54549,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/nutrigx/SKILL.md",
+          "git_blob_sha": "b0ba37b2905e98fa512937bc2517329c0f490471",
+          "bytes": 15454,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/omics-target-evidence-mapper/SKILL.md",
+          "git_blob_sha": "7c007547316640b98e60b8ebed7deb2d5105390f",
+          "bytes": 3101,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/organ-aging-studio/SKILL.md",
+          "git_blob_sha": "e5ede2a3b40d2607143e7d4c5fa5a7021626bd8d",
+          "bytes": 9083,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pathway-enricher/SKILL.md",
+          "git_blob_sha": "866d07fb59a94f28639fd811465db01a0420e069",
+          "bytes": 8309,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pharmgx-reporter/SKILL.md",
+          "git_blob_sha": "e489e123436c5be40ade1fa75ae7fd6ba32ba032",
+          "bytes": 7066,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/phylogenetics-builder/SKILL.md",
+          "git_blob_sha": "6b56763bae7d3e24d7f14dee39f571df6e17936f",
+          "bytes": 18057,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/polars-bio/SKILL.md",
+          "git_blob_sha": "179159456fb9ef54eb6899a50f7868a098d09576",
+          "bytes": 13554,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pride-fetch/SKILL.md",
+          "git_blob_sha": "c33f6e24944305a2ae7897a596a7c96aa923e980",
+          "bytes": 17135,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/profile-report/SKILL.md",
+          "git_blob_sha": "533e289bac05e92caf549886dc3ecca34da4a5b4",
+          "bytes": 8530,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/proteomics-clock/SKILL.md",
+          "git_blob_sha": "044d2d9c791ebf4dc001cc39a128437bd9e09ac7",
+          "bytes": 12547,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/proteomics-de/SKILL.md",
+          "git_blob_sha": "7dead87ae8ab35c7d590f6307fbe7672da3294ef",
+          "bytes": 6731,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/protocols-io/SKILL.md",
+          "git_blob_sha": "baf15ef02ed3aae7dd91c5e60f4c614d264ca35a",
+          "bytes": 7572,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/prs-abstain/SKILL.md",
+          "git_blob_sha": "cbda88b2a25923add8923b53a05642630eec58f0",
+          "bytes": 26081,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/prs-applicability-gate/SKILL.md",
+          "git_blob_sha": "a9ab061fb7f9882b1d063cdf8e495131f407b9c6",
+          "bytes": 24824,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pubmed-summariser/SKILL.md",
+          "git_blob_sha": "935377108a5fdd978f8211981015313797b0d4c6",
+          "bytes": 13520,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/rare-disease-rnaseq/SKILL.md",
+          "git_blob_sha": "8d55b3d354f8f6c7eb4fe3af457def0ea14b7778",
+          "bytes": 5306,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/rare-high-impact-variants/SKILL.md",
+          "git_blob_sha": "f79f695011ea752facaa7ace25b84c290e58c328",
+          "bytes": 10259,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/recombinator/SKILL.md",
+          "git_blob_sha": "85134a1ea3a26da223f1905a53b20745d0318af4",
+          "bytes": 2607,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/repro-enforcer/SKILL.md",
+          "git_blob_sha": "45ef0c7362e9538cd8e391f68a874f2bccb33859",
+          "bytes": 1656,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/rnaseq-de/SKILL.md",
+          "git_blob_sha": "b149f0b616f6fa06a1a2ba43ee2a56f55ff7c82c",
+          "bytes": 2360,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/sample-qc-triage/SKILL.md",
+          "git_blob_sha": "c4928e972cbd33b9a9f82147eb43250a0433a90d",
+          "bytes": 6872,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scrna-embedding-audit/SKILL.md",
+          "git_blob_sha": "4a8970d7cc77e537c76eb603c6242a08d23eb907",
+          "bytes": 22223,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scrna-embedding/SKILL.md",
+          "git_blob_sha": "3454296a5030a6c37e56ce4e87d20c06af7833a8",
+          "bytes": 8137,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/scrna-orchestrator/SKILL.md",
+          "git_blob_sha": "2c350cd37b171a4be4ae41d6ef05316cf890c0e1",
+          "bytes": 11703,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/seq-wrangler/SKILL.md",
+          "git_blob_sha": "d82459da8c8f0be9ffcd9f1843885e48abfdb66f",
+          "bytes": 11313,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/seqtk-downsample/SKILL.md",
+          "git_blob_sha": "7b9578453166904d99c8e8d907cbd89c54878649",
+          "bytes": 10912,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/skill-builder/SKILL.md",
+          "git_blob_sha": "7b06bd5ca789ad1375cf6a196bfc5f883cc3bdad",
+          "bytes": 8460,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/snp-phewas/SKILL.md",
+          "git_blob_sha": "4001b72395dcd7c5025b1d7b6028a547006bd32a",
+          "bytes": 37444,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/spatial-transcriptomics/SKILL.md",
+          "git_blob_sha": "1c91b51b81d6bcc60570671a66df967ab4995295",
+          "bytes": 17454,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/struct-predictor/SKILL.md",
+          "git_blob_sha": "eceed79e4b8a556e1bdc934f2393738b24a36290",
+          "bytes": 7495,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/target-validation-scorer/SKILL.md",
+          "git_blob_sha": "c9f135b472fea3153ca7fdc62aeadaf22eea09ee",
+          "bytes": 9524,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/turingdb-graph/SKILL.md",
+          "git_blob_sha": "9a44feb66ad82a5d6b44e8d7448db70dd420021b",
+          "bytes": 16963,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/ukb-navigator/SKILL.md",
+          "git_blob_sha": "a7f4bd963a22b00784c1745d362984013caf9dba",
+          "bytes": 4172,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/ukb-ppp-region-fetch/SKILL.md",
+          "git_blob_sha": "e87ad1ba3d9b142d4f2af3d30329a337e71c8ab6",
+          "bytes": 20590,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/variant-annotation/SKILL.md",
+          "git_blob_sha": "c632e6add96e262cfc0f9f7b368383d6c024ddf9",
+          "bytes": 11686,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/vcf-annotator/SKILL.md",
+          "git_blob_sha": "1917f40cf79beacc7c46206f18e51f966d72a76d",
+          "bytes": 10487,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/wes-clinical-report-en/SKILL.md",
+          "git_blob_sha": "965b4e3ef53c8801e80412d9fe60e2a59263781f",
+          "bytes": 7903,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/wes-clinical-report-es/SKILL.md",
+          "git_blob_sha": "7cc850dc9638b613a0c47c6112b00e8aeb22c398",
+          "bytes": 8429,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/wgs-prs/SKILL.md",
+          "git_blob_sha": "e98080f1fc772c09558e6bad3000393553bca095",
+          "bytes": 13059,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/xena-tcga-gene-query/SKILL.md",
+          "git_blob_sha": "45e3ad43771f7d5fd33a8a2b0069d5c6783ec273",
+          "bytes": 19561,
+          "type": "blob",
+          "mode": "100644"
+        }
+      ],
+      "root_paths": [
+        {
+          "path": ".claude-plugin",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": ".env.example",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": ".github",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": ".gitignore",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": ".nojekyll",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": ".zenodo.json",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "AGENTS.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CITATION.cff",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CNAME",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "GENOMEBOOK",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "GOVERNANCE.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "MAINTAINERS.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "MODIFIER",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "Makefile",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "REMEDIATION-PLAN.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "RETIRED.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "SECURITY-AUDIT.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "SECURITY.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "bench_baseline.json",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "bench_runs",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "benchmarks.html",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "clawbio.py",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "clawbio",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "commands",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "conftest.py",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "corpas-30x",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "definitions",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "demo",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "docs",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "examples",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "hatch_build.py",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "img",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "index.html",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "integrations",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "join",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "llms.txt",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "marketplace.html",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "pyproject.toml",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "pytest.ini",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "releases",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "scripts",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "skills.html",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "slides",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "templates",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "tests",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "uv.lock",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "web",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "workshop-30x-wgs.html",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "workshop-gwas-slides.html",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "workshop-slides.html",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "workshop-variant-interpretation.html",
+          "type": "blob",
+          "mode": "100644"
+        }
+      ],
+      "script_count": 737,
+      "test_file_count": 482,
+      "hook_paths": [],
+      "retrieved_files": [
+        {
+          "path": "README.md",
+          "git_blob_sha": "c4e83b5a5a2550e7ba044bd5f2fbfbf1f099d02e",
+          "review_depth": "metadata and relevant sections",
+          "url": "https://github.com/ClawBio/ClawBio/blob/cdd7cbc3fd90f4f3c91273a81e3297b5c9545cb5/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "e62ffe0245ee80a595286c0562372452f5fc9263",
+          "review_depth": "license identification",
+          "url": "https://github.com/ClawBio/ClawBio/blob/cdd7cbc3fd90f4f3c91273a81e3297b5c9545cb5/LICENSE"
+        },
+        {
+          "path": "skills/analyze-fasta/SKILL.md",
+          "git_blob_sha": "0bc75c06db896eae8db75a9f9c711ebef3d5486a",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/ClawBio/ClawBio/blob/cdd7cbc3fd90f4f3c91273a81e3297b5c9545cb5/skills/analyze-fasta/SKILL.md"
+        },
+        {
+          "path": "skills/analyze-fasta/analyze_fasta.py",
+          "git_blob_sha": "4100051efa16f42e8300fcaaeef1192aa1b84a56",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/ClawBio/ClawBio/blob/cdd7cbc3fd90f4f3c91273a81e3297b5c9545cb5/skills/analyze-fasta/analyze_fasta.py"
+        },
+        {
+          "path": "skills/repro-enforcer/SKILL.md",
+          "git_blob_sha": "45ef0c7362e9538cd8e391f68a874f2bccb33859",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/ClawBio/ClawBio/blob/cdd7cbc3fd90f4f3c91273a81e3297b5c9545cb5/skills/repro-enforcer/SKILL.md"
+        },
+        {
+          "path": "pyproject.toml",
+          "git_blob_sha": "6caf74ea91387d8d30e37ce62d59cdf50fc23dab",
+          "review_depth": "manifest",
+          "url": "https://github.com/ClawBio/ClawBio/blob/cdd7cbc3fd90f4f3c91273a81e3297b5c9545cb5/pyproject.toml"
+        },
+        {
+          "path": "docs/data-handling.md",
+          "git_blob_sha": "f7b33d5b221ccb72b9854e543006a81a0c94d1ed",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/ClawBio/ClawBio/blob/cdd7cbc3fd90f4f3c91273a81e3297b5c9545cb5/docs/data-handling.md"
+        },
+        {
+          "path": ".claude-plugin/plugin.json",
+          "git_blob_sha": "295805011aea054ed0736a6f29a8cdb7ff2703b3",
+          "review_depth": "manifest",
+          "url": "https://github.com/ClawBio/ClawBio/blob/cdd7cbc3fd90f4f3c91273a81e3297b5c9545cb5/.claude-plugin/plugin.json"
+        }
+      ]
+    },
+    {
+      "repo": "GoekeLab/awesome-genomic-skills",
+      "commit": "281f0b83d0063538f69b954180a8628681989573",
+      "tree_sha": "3fe3aad6f26fcfb019b901079378d62256c970b0",
+      "tree_truncated": false,
+      "tree_entry_count": 3,
+      "skill_files": [],
+      "root_paths": [
+        {
+          "path": "CONTRIBUTING.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "type": "blob",
+          "mode": "100644"
+        }
+      ],
+      "script_count": 0,
+      "test_file_count": 0,
+      "hook_paths": [],
+      "retrieved_files": [
+        {
+          "path": "README.md",
+          "git_blob_sha": "c2d47e1cb3e207e1441fd980c3805bce20b724bc",
+          "review_depth": "metadata and relevant sections",
+          "url": "https://github.com/GoekeLab/awesome-genomic-skills/blob/281f0b83d0063538f69b954180a8628681989573/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+          "review_depth": "license identification",
+          "url": "https://github.com/GoekeLab/awesome-genomic-skills/blob/281f0b83d0063538f69b954180a8628681989573/LICENSE"
+        }
+      ]
+    },
+    {
+      "repo": "Imbad0202/academic-research-skills-codex",
+      "commit": "d300ddcccb3d0de6ea76c27b41b1c3da775e3d4b",
+      "tree_sha": "eb749b8883b13636743675811930e7fb00ae9a84",
+      "tree_truncated": false,
+      "tree_entry_count": 6390,
+      "skill_files": [
+        {
+          "path": "plugins/ars-codex/skills/academic-research-suite/SKILL.md",
+          "git_blob_sha": "a400028fa3c4671275f53252217df4d5320d4b9c",
+          "bytes": 56444,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/academic-research-suite/SKILL.md",
+          "git_blob_sha": "a400028fa3c4671275f53252217df4d5320d4b9c",
+          "bytes": 56444,
+          "type": "blob",
+          "mode": "100644"
+        }
+      ],
+      "root_paths": [
+        {
+          "path": ".agents",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": ".codex",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": ".github",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": ".gitignore",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CITATION.cff",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CODEX_FULL_RUNTIME_ADAPTER.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README_JA.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README_ZH-CN.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README_ZH-TW.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "SECURITY.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "VERSION",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "docs",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "examples",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "plugins",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "security_best_practices_report.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "skills",
+          "type": "tree",
+          "mode": "040000"
+        }
+      ],
+      "script_count": 1050,
+      "test_file_count": 2910,
+      "hook_paths": [
+        "plugins/ars-codex/skills/academic-research-suite/ars/hooks/hooks.json",
+        "plugins/ars-codex/skills/academic-research-suite/ars/hooks/run_guard.sh",
+        "plugins/ars-codex/skills/academic-research-suite/codex/hooks/README.md",
+        "plugins/ars-codex/skills/academic-research-suite/codex/hooks/hooks.json",
+        "skills/academic-research-suite/ars/hooks/hooks.json",
+        "skills/academic-research-suite/ars/hooks/run_guard.sh",
+        "skills/academic-research-suite/codex/hooks/README.md",
+        "skills/academic-research-suite/codex/hooks/hooks.json"
+      ],
+      "retrieved_files": [
+        {
+          "path": "README.md",
+          "git_blob_sha": "222cf667e7a3d4887dd2b34d9dd28153fa4eb5af",
+          "review_depth": "metadata and relevant sections",
+          "url": "https://github.com/Imbad0202/academic-research-skills-codex/blob/d300ddcccb3d0de6ea76c27b41b1c3da775e3d4b/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "dedfb8b7880e51fe623fa5ea7e27c118eed4e2b9",
+          "review_depth": "license identification",
+          "url": "https://github.com/Imbad0202/academic-research-skills-codex/blob/d300ddcccb3d0de6ea76c27b41b1c3da775e3d4b/LICENSE"
+        },
+        {
+          "path": ".agents/plugins/marketplace.json",
+          "git_blob_sha": "5f96b72e4bff0f81142e6f4ac98063a442f15dc5",
+          "review_depth": "manifest",
+          "url": "https://github.com/Imbad0202/academic-research-skills-codex/blob/d300ddcccb3d0de6ea76c27b41b1c3da775e3d4b/.agents/plugins/marketplace.json"
+        },
+        {
+          "path": "plugins/ars-codex/.codex-plugin/plugin.json",
+          "git_blob_sha": "3ae5e0ea716ac6156d6ff98caf050290b553b3a0",
+          "review_depth": "manifest",
+          "url": "https://github.com/Imbad0202/academic-research-skills-codex/blob/d300ddcccb3d0de6ea76c27b41b1c3da775e3d4b/plugins/ars-codex/.codex-plugin/plugin.json"
+        },
+        {
+          "path": "skills/academic-research-suite/codex/hooks/hooks.json",
+          "git_blob_sha": "27c955a7dee0a9cf820556d567af290493340f24",
+          "review_depth": "manifest",
+          "url": "https://github.com/Imbad0202/academic-research-skills-codex/blob/d300ddcccb3d0de6ea76c27b41b1c3da775e3d4b/skills/academic-research-suite/codex/hooks/hooks.json"
+        }
+      ]
+    },
+    {
+      "repo": "Imbad0202/academic-research-skills",
+      "commit": "2adf26d3dd86e79daee0cf2df49b85bb8e5ae7dc",
+      "tree_sha": "6b71c16d729e59cac0a659b9dba8e922a350406b",
+      "tree_truncated": false,
+      "tree_entry_count": 3355,
+      "skill_files": [
+        {
+          "path": "academic-paper-reviewer/SKILL.md",
+          "git_blob_sha": "e8d00409fe93303eeb5d402dbd8f8efe5ce11b64",
+          "bytes": 55732,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "academic-paper/SKILL.md",
+          "git_blob_sha": "ab9335e411eaf9e8d51cbd4eca0ab3810210cca9",
+          "bytes": 71403,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "academic-pipeline/SKILL.md",
+          "git_blob_sha": "8d215ec1579d91de29d89902fec88b603208d992",
+          "bytes": 60053,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "deep-research/SKILL.md",
+          "git_blob_sha": "ad51b69a475a101eb734bceb0db236bd4b525deb",
+          "bytes": 52540,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "sr-screener/SKILL.md",
+          "git_blob_sha": "f60df5a21c15dcc879865a8f1dbbb9ceb975be4b",
+          "bytes": 33893,
+          "type": "blob",
+          "mode": "100644"
+        }
+      ],
+      "root_paths": [
+        {
+          "path": ".claude-plugin",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": ".claude",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": ".command-invariants.toml",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": ".gitattributes",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": ".github",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": ".gitignore",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": ".gitleaks.toml",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": ".gitleaksignore",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CITATION.cff",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "GOVERNANCE.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "MODE_REGISTRY.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "POSITIONING.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "QUICKSTART.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.es-ES.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.ja-JP.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.ko-KR.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.pt-BR.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.zh-CN.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.zh-TW.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "SECURITY.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "THIRD_PARTY.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "academic-paper-reviewer",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "academic-paper",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "academic-pipeline",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "agents",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "audits",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "commands",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "deep-research",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "docs",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "evals",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "examples",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "hooks",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "package.json",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "pi",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "plugin-evals-citation-check",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "plugin-evals-citation-locale",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "plugin-evals",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "pyproject.toml",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "requirements-dev.txt",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "requirements-pdf-content-classifier.txt",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "scripts",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "shared",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "sr-screener",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "tests",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "tools",
+          "type": "tree",
+          "mode": "040000"
+        }
+      ],
+      "script_count": 510,
+      "test_file_count": 1745,
+      "hook_paths": [
+        "hooks/hooks.json",
+        "hooks/run_guard.sh"
+      ],
+      "retrieved_files": [
+        {
+          "path": "README.md",
+          "git_blob_sha": "c9b7b106563890f48425f8990493decf8d7e44b6",
+          "review_depth": "metadata and relevant sections",
+          "url": "https://github.com/Imbad0202/academic-research-skills/blob/2adf26d3dd86e79daee0cf2df49b85bb8e5ae7dc/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "dedfb8b7880e51fe623fa5ea7e27c118eed4e2b9",
+          "review_depth": "license identification",
+          "url": "https://github.com/Imbad0202/academic-research-skills/blob/2adf26d3dd86e79daee0cf2df49b85bb8e5ae7dc/LICENSE"
+        },
+        {
+          "path": "hooks/hooks.json",
+          "git_blob_sha": "6a5a316547e1323091455cb2877883b00a49be7d",
+          "review_depth": "manifest",
+          "url": "https://github.com/Imbad0202/academic-research-skills/blob/2adf26d3dd86e79daee0cf2df49b85bb8e5ae7dc/hooks/hooks.json"
+        },
+        {
+          "path": "docs/DATA_FLOWS.md",
+          "git_blob_sha": "447677265985f6ede3da13dbdeea4d0d23eb389e",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/Imbad0202/academic-research-skills/blob/2adf26d3dd86e79daee0cf2df49b85bb8e5ae7dc/docs/DATA_FLOWS.md"
+        },
+        {
+          "path": "package.json",
+          "git_blob_sha": "6ee7014d00ec8485cc02e46a33e21d51933fcc5a",
+          "review_depth": "manifest",
+          "url": "https://github.com/Imbad0202/academic-research-skills/blob/2adf26d3dd86e79daee0cf2df49b85bb8e5ae7dc/package.json"
+        }
+      ]
+    },
+    {
+      "repo": "lcrawfurd/claude-skills",
+      "commit": "5d4bcbbec7e8702d550ebbea9d9df01860e3b9c6",
+      "tree_sha": "4538043f3efbb80a0b8369aac352ffb77439e4e2",
+      "tree_truncated": false,
+      "tree_entry_count": 9,
+      "skill_files": [],
+      "root_paths": [
+        {
+          "path": "README.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "_config.yml",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "backmanreview.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "code-review.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "index.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "openaireview.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "paper-review.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "referee2.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "tufte-viz.md",
+          "type": "blob",
+          "mode": "100644"
+        }
+      ],
+      "script_count": 0,
+      "test_file_count": 0,
+      "hook_paths": [],
+      "retrieved_files": [
+        {
+          "path": "README.md",
+          "git_blob_sha": "1c5ba99b5053f56f98ab7f7ff6c22c473c6bc03a",
+          "review_depth": "metadata and relevant sections",
+          "url": "https://github.com/lcrawfurd/claude-skills/blob/5d4bcbbec7e8702d550ebbea9d9df01860e3b9c6/README.md"
+        },
+        {
+          "path": "code-review.md",
+          "git_blob_sha": "e435eb56ff7fe1f516e589a8f63baacdb41690b1",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/lcrawfurd/claude-skills/blob/5d4bcbbec7e8702d550ebbea9d9df01860e3b9c6/code-review.md"
+        },
+        {
+          "path": "referee2.md",
+          "git_blob_sha": "d828049043df415f7dd57308e8422ecdb316103b",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/lcrawfurd/claude-skills/blob/5d4bcbbec7e8702d550ebbea9d9df01860e3b9c6/referee2.md"
+        }
+      ]
+    },
+    {
+      "repo": "chgagne/claude-skills-research",
+      "commit": "dcec1ae0c9184adc04ce040013b90f78364f527a",
+      "tree_sha": "101adb3c082e6213c60c33e3c659a3ea87ae0718",
+      "tree_truncated": false,
+      "tree_entry_count": 683,
+      "skill_files": [
+        {
+          "path": "_evals/surveying-literature/self-skill/SKILL.md",
+          "git_blob_sha": "5cfafda6920b93dd0ad93bb603ff77b62afbc0bd",
+          "bytes": 17158,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "_evals/verifying-bibliography/self-skill/SKILL.md",
+          "git_blob_sha": "2d2f68614dd1d698c6112c1395b7cb661d1b564f",
+          "bytes": 13524,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "collaborating-on-research/SKILL.md",
+          "git_blob_sha": "08eafa319bde96d7dadab994459a46f206c272fd",
+          "bytes": 16225,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "comparing-papers/SKILL.md",
+          "git_blob_sha": "ab359c0182ff80f3201ffc15c898e38ac3e64689",
+          "bytes": 7231,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "explaining-derivations/SKILL.md",
+          "git_blob_sha": "da3bf0ba06ef9f1dcab70e5fd98e13c78559b6f7",
+          "bytes": 9380,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "proofreading-paper-writing/SKILL.md",
+          "git_blob_sha": "e9df54423c7c0776b441a91176331e23590a9c90",
+          "bytes": 12003,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "reviewing-paper-sources/SKILL.md",
+          "git_blob_sha": "b0a61d40c3d180474781ec411951a7642ec223c4",
+          "bytes": 12427,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "running-cluster-experiments/SKILL.md",
+          "git_blob_sha": "eea1c4e7bde23d421affc4a2cb6e17c2ecebc498",
+          "bytes": 16744,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "surveying-literature/SKILL.md",
+          "git_blob_sha": "e5057f0699f15e0ecddcb89bbc535cb8905afc5c",
+          "bytes": 7519,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "using-drac-clusters/SKILL.md",
+          "git_blob_sha": "7bef12324fa19c513e5b67705549400d8de41124",
+          "bytes": 12234,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "verifying-bibliography/SKILL.md",
+          "git_blob_sha": "0021b209841281daf67e55136a2b5a6259cbb3b6",
+          "bytes": 5236,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "verifying-proofs/SKILL.md",
+          "git_blob_sha": "c50abf047824f7c06078e09826e5127f58c67d34",
+          "bytes": 8213,
+          "type": "blob",
+          "mode": "100644"
+        }
+      ],
+      "root_paths": [
+        {
+          "path": ".gitignore",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CALIBRATION.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "_evals",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "_shared",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "collaborating-on-research",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "comparing-papers",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "explaining-derivations",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "proofreading-paper-writing",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "reviewing-paper-sources",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "running-cluster-experiments",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "surveying-literature",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "using-drac-clusters",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "verifying-bibliography",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "verifying-proofs",
+          "type": "tree",
+          "mode": "040000"
+        }
+      ],
+      "script_count": 243,
+      "test_file_count": 389,
+      "hook_paths": [],
+      "retrieved_files": [
+        {
+          "path": "README.md",
+          "git_blob_sha": "5ebd5a01fa9dd1a0e4e3dc09c89790753197df64",
+          "review_depth": "metadata and relevant sections",
+          "url": "https://github.com/chgagne/claude-skills-research/blob/dcec1ae0c9184adc04ce040013b90f78364f527a/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "17f0888dfc903989f87889aab23eda249c529914",
+          "review_depth": "license identification",
+          "url": "https://github.com/chgagne/claude-skills-research/blob/dcec1ae0c9184adc04ce040013b90f78364f527a/LICENSE"
+        },
+        {
+          "path": "verifying-bibliography/SKILL.md",
+          "git_blob_sha": "0021b209841281daf67e55136a2b5a6259cbb3b6",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/chgagne/claude-skills-research/blob/dcec1ae0c9184adc04ce040013b90f78364f527a/verifying-bibliography/SKILL.md"
+        },
+        {
+          "path": "verifying-bibliography/assets/run-bibcheck.py",
+          "git_blob_sha": "876844823eda543770b5a2cd303c7d42e29749f9",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/chgagne/claude-skills-research/blob/dcec1ae0c9184adc04ce040013b90f78364f527a/verifying-bibliography/assets/run-bibcheck.py"
+        },
+        {
+          "path": "_shared/scholarly/retrieval.py",
+          "git_blob_sha": "6c81f9772cf8efc98ccea9bf9e25bb105b27a40a",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/chgagne/claude-skills-research/blob/dcec1ae0c9184adc04ce040013b90f78364f527a/_shared/scholarly/retrieval.py"
+        },
+        {
+          "path": "verifying-bibliography/assets/bibcheck/compare.py",
+          "git_blob_sha": "2092cdb77b28f3fa5ab00fb28a0c05efd6d17649",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/chgagne/claude-skills-research/blob/dcec1ae0c9184adc04ce040013b90f78364f527a/verifying-bibliography/assets/bibcheck/compare.py"
+        },
+        {
+          "path": "verifying-bibliography/assets/tests/test_stdlib_only.py",
+          "git_blob_sha": "76a16325d6b9bcfe86991a9040665558e8ed70b8",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/chgagne/claude-skills-research/blob/dcec1ae0c9184adc04ce040013b90f78364f527a/verifying-bibliography/assets/tests/test_stdlib_only.py"
+        },
+        {
+          "path": "CALIBRATION.md",
+          "git_blob_sha": "9b9a516b783e0b7f7b137f1def8ea0bdeada3ff9",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/chgagne/claude-skills-research/blob/dcec1ae0c9184adc04ce040013b90f78364f527a/CALIBRATION.md"
+        }
+      ]
+    },
+    {
+      "repo": "voidful/academic-skills",
+      "commit": "71e9c42c60636602e87985f4306d134a3b63809e",
+      "tree_sha": "1ce6a081659b8925787606185d6bc3974f52ccea",
+      "tree_truncated": false,
+      "tree_entry_count": 79,
+      "skill_files": [
+        {
+          "path": "SKILL.md",
+          "git_blob_sha": "f219965e1d66e908818a698eecad396592891e43",
+          "bytes": 4617,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "experiment-design/SKILL.md",
+          "git_blob_sha": "06d21ce81e76dcf3e457f287fe32b7e6d99e9bc2",
+          "bytes": 9369,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "idea-generation/SKILL.md",
+          "git_blob_sha": "f90169d076175ae1a08f4bffe3a482b99c0aadbf",
+          "bytes": 12397,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "paper-reading/SKILL.md",
+          "git_blob_sha": "61947258c3322f93443feeecff2dc3143970c0d3",
+          "bytes": 12687,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "paper-review/SKILL.md",
+          "git_blob_sha": "201959d65ec56620bb0b04c2eee3d9b841dd84be",
+          "bytes": 14480,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "paper-writing/SKILL.md",
+          "git_blob_sha": "f516eee3bb368f4ebcd0343ca065cffa616a93f2",
+          "bytes": 12135,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "professor-fit-analyser/SKILL.md",
+          "git_blob_sha": "d9ed77b05f2401080eb4552c41229f0cd21e07bc",
+          "bytes": 51936,
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "proof-writer/SKILL.md",
+          "git_blob_sha": "e21f448df759150d2084769069b201316631a627",
+          "bytes": 13323,
+          "type": "blob",
+          "mode": "100644"
+        }
+      ],
+      "root_paths": [
+        {
+          "path": "CLAUDE.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "SKILL.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "experiment-design",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "idea-generation",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "paper-reading",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "paper-review",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "paper-writing",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "professor-fit-analyser",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "proof-writer",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "shared",
+          "type": "tree",
+          "mode": "040000"
+        }
+      ],
+      "script_count": 0,
+      "test_file_count": 0,
+      "hook_paths": [],
+      "retrieved_files": [
+        {
+          "path": "README.md",
+          "git_blob_sha": "601c2816c252a0936d90766c4af90d1740ae97ab",
+          "review_depth": "metadata and relevant sections",
+          "url": "https://github.com/voidful/academic-skills/blob/71e9c42c60636602e87985f4306d134a3b63809e/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "14fac913ccf80234b1848540089a3bbcb6e5283d",
+          "review_depth": "license identification",
+          "url": "https://github.com/voidful/academic-skills/blob/71e9c42c60636602e87985f4306d134a3b63809e/LICENSE"
+        },
+        {
+          "path": "experiment-design/SKILL.md",
+          "git_blob_sha": "06d21ce81e76dcf3e457f287fe32b7e6d99e9bc2",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/voidful/academic-skills/blob/71e9c42c60636602e87985f4306d134a3b63809e/experiment-design/SKILL.md"
+        },
+        {
+          "path": "experiment-design/references/reproducibility-checklist.md",
+          "git_blob_sha": "48faebfc497d8c41e64566ae7472e1175dd282d0",
+          "review_depth": "selected sections; not full transitive review",
+          "url": "https://github.com/voidful/academic-skills/blob/71e9c42c60636602e87985f4306d134a3b63809e/experiment-design/references/reproducibility-checklist.md"
+        }
+      ]
+    },
+    {
+      "repo": "O0000-code/awesome-academic-skills",
+      "commit": "5975c4ee37f01a8e20362d83a2ab3e92198c59ab",
+      "tree_sha": "0639ebb2ce50ea6bd39d64a6228855305114ef4a",
+      "tree_truncated": false,
+      "tree_entry_count": 292,
+      "skill_files": [],
+      "root_paths": [
+        {
+          "path": ".github",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": ".gitignore",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CODE_OF_CONDUCT.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "Makefile",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "README.zh-CN.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "SECURITY.md",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "assets",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "config.yaml",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "data",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "framework",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "lychee.toml",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "package.json",
+          "type": "blob",
+          "mode": "100644"
+        },
+        {
+          "path": "schema",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "scripts",
+          "type": "tree",
+          "mode": "040000"
+        },
+        {
+          "path": "templates",
+          "type": "tree",
+          "mode": "040000"
+        }
+      ],
+      "script_count": 9,
+      "test_file_count": 0,
+      "hook_paths": [],
+      "retrieved_files": [
+        {
+          "path": "README.md",
+          "git_blob_sha": "c0fe0dd3ce8194179bb1ed0c7282e7c5e005b5c1",
+          "review_depth": "metadata and relevant sections",
+          "url": "https://github.com/O0000-code/awesome-academic-skills/blob/5975c4ee37f01a8e20362d83a2ab3e92198c59ab/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "2973c0c5bcbe674d056bd82872f4ddd7245b741c",
+          "review_depth": "license identification",
+          "url": "https://github.com/O0000-code/awesome-academic-skills/blob/5975c4ee37f01a8e20362d83a2ab3e92198c59ab/LICENSE"
+        }
+      ]
+    }
+  ]
+}

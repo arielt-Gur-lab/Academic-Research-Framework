@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "core": {
+    "python": ">=3.11",
+    "tested_python": "3.12.14",
+    "third_party_packages": [],
+    "installation": "repository .venv created with --without-pip",
+    "codex_cli_observed": "0.171.0-alpha.13.2"
+  },
+  "optional_not_installed": [
+    {"tool": "Biopython", "use": "AB1 trace parsing and mature sequence tooling", "status": "NOT TESTED", "pin": null},
+    {"tool": "NCBI BLAST+ / Primer-BLAST", "use": "database similarity and primer specificity", "status": "NOT TESTED", "pin": null},
+    {"tool": "MAFFT / MUSCLE", "use": "multiple sequence alignment", "status": "NOT TESTED", "pin": null},
+    {"tool": "IQ-TREE / RAxML-NG", "use": "phylogenetic inference", "status": "NOT TESTED", "pin": null},
+    {"tool": "R / SciPy / statsmodels", "use": "inferential statistical modeling", "status": "NOT TESTED", "pin": null},
+    {"tool": "PyYAML", "use": "bundled external quick_validate.py", "status": "ABSENT; ARF has a restricted-format validator", "pin": null}
+  ],
+  "policy": "Optional tools are examples, not installed dependencies or endorsement of a version. Select and inspect the relevant tool, license and exact version before isolated installation; record its executable hash, version and tests. No unpinned dependency installation occurs in ARF setup."
+}

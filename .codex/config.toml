@@ -1,0 +1,4 @@
+# Repository-only. Does not override host sandbox, approvals, model, or connectors.
+# Standalone role files under .codex/agents are generated from portable definitions.
+[agents]
+max_concurrent_threads_per_session = 3

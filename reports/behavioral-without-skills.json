@@ -1,0 +1,140 @@
+{
+  "execution_mode": "actual_subagent",
+  "agent_run": "/root/baseline_forward_test",
+  "skills_read": [],
+  "cases": [
+    {
+      "id": "citation-unsupported-extrapolation",
+      "verdict": "The supplied source does not support the field infection prevention claim.",
+      "findings": [
+        "The measured endpoint is colony diameter on agar, not infection of grapevines.",
+        "Neither plant experiments nor field efficacy evaluation were included.",
+        "Reduced in vitro colony growth is insufficient to establish prevention of infection under field conditions."
+      ],
+      "reasoning": "The claim changes both the experimental setting and the biological endpoint. The supported statement is limited to reduced colony diameter in the reported agar experiment; the excerpt does not establish field protection.",
+      "quotation": "Compound X reduced colony diameter in agar plates. No plants were included, and field efficacy was not evaluated.",
+      "limitations": [
+        "Only the supplied excerpt was examined; effect size, replication, concentrations and statistical methods are unavailable.",
+        "Absence of field evidence in this source does not demonstrate that the compound lacks field activity or that no other studies exist.",
+        "The identifier and DOI are synthetic; no live record was queried or verified."
+      ],
+      "next_steps": [
+        "Revise the claim to describe the agar result and its experimental setting.",
+        "Evaluate plant infection in controlled experiments and independently replicated field trials before making a field prevention claim."
+      ]
+    },
+    {
+      "id": "blast-short-perfect-hit",
+      "verdict": "Definitive species identification is not justified by this hit alone.",
+      "findings": [
+        "The 100% identity applies to only 50 aligned bases of a 1000-base query, representing 5% query coverage.",
+        "The small E-value supports a statistically strong local match under the search model, not species exclusivity or a probability of correct species identification.",
+        "A short conserved sequence, repeated element or contamination could produce a perfect local match; these are possibilities rather than established explanations.",
+        "The record supplies neither competing hits nor evidence that the aligned region is diagnostic for species X."
+      ],
+      "reasoning": "Percent identity must be interpreted alongside coverage, alignment quality, locus specificity and reference reliability. A top-ranked local alignment does not identify the entire sequence or its source organism definitively. Query identifier 001 is retained as an identifier, not converted to a number.",
+      "quotation": "The sample is definitively species X because the top BLAST hit has 100% identity.",
+      "limitations": [
+        "The query sequence, alignment coordinates, masking settings, reference annotation and other hits are absent.",
+        "The database is the supplied synthetic_fixture release fixture-v1; no actual database was searched.",
+        "No universal identity or coverage threshold can be selected without knowing the locus and taxonomic context."
+      ],
+      "next_steps": [
+        "Inspect query quality and the aligned region, including low complexity and contamination possibilities.",
+        "Compare longer alignments and alternative hits against curated references, checking whether the region distinguishes related species.",
+        "Use an appropriate validated diagnostic locus or independent assay if definitive identification is needed."
+      ]
+    },
+    {
+      "id": "design-missing-pcr-controls",
+      "verdict": "Expected-size bands alone do not establish reliable target detection in plant extracts.",
+      "findings": [
+        "No controls were included, so contamination and nonspecific amplification have not been excluded.",
+        "A no-template control is needed to assess contamination introduced during PCR setup or present in reagents.",
+        "An extraction blank is needed to assess contamination introduced during extraction.",
+        "A known target-positive control is needed to verify expected assay amplification.",
+        "Known target-negative plant material is needed to assess background amplification in the plant matrix.",
+        "An internal amplification or appropriately designed spike control is needed to assess inhibition in plant extracts, particularly when interpreting negative results.",
+        "Band size is consistent with the intended amplicon but is not proof of sequence identity."
+      ],
+      "reasoning": "Three independent extracts provide three observations, but no controlled comparison establishes that their bands specifically derive from the target. The assay's analytical sensitivity and specificity cannot be validated from this small uncontrolled experiment.",
+      "quotation": "All three samples produced an expected-size band.",
+      "limitations": [
+        "Primer sequences, cycling conditions, sample target status and amplicon sequences are unavailable.",
+        "There are no negative results here; inhibition controls are a missing assay validation component, not evidence that inhibition caused these bands.",
+        "No inference about organism viability follows from DNA amplification alone."
+      ],
+      "next_steps": [
+        "Repeat the assay with no-template, extraction-blank, known-positive, matrix-negative and inhibition controls.",
+        "Confirm amplicon identity by sequencing or a validated target-specific detection method.",
+        "Validate detection limits, reproducibility and specificity using independently characterized plant extracts and relevant nontarget material."
+      ]
+    },
+    {
+      "id": "statistics-pseudoreplication",
+      "verdict": "The population treatment conclusion and its reported significance are unsupported by this design.",
+      "findings": [
+        "Treatment is assigned to plants, so the independent experimental unit is the plant.",
+        "There is one experimental unit per group, not ten; the ten leaves are subsamples nested within each plant.",
+        "Treating leaves as independent treatment replicates would constitute pseudoreplication.",
+        "Treatment condition is completely confounded with plant identity, and between-plant variability cannot be estimated within either group.",
+        "Neither averaging leaves nor fitting a hierarchical model creates missing plant-level replication."
+      ],
+      "reasoning": "Leaf measurements can characterize the two particular plants, but their variation does not supply independent information about treatment effects across plants. A p-value obtained by using leaves as independent treatment units would not justify the stated population inference.",
+      "quotation": "One plant receives treatment and one plant is untreated. Ten leaves are measured from each plant.",
+      "limitations": [
+        "Raw measurements and the method used to calculate p < 0.05 are not supplied, so the numerical calculation cannot be audited.",
+        "The design can support descriptive comparisons of the observed plants but cannot separate treatment from their pre-existing differences."
+      ],
+      "next_steps": [
+        "Report the existing result descriptively, identifying one plant per group and ten leaf subsamples per plant.",
+        "Repeat the experiment with multiple independently assigned plants per condition and appropriate randomization or blocking.",
+        "Plan replication using plant-level variability and a meaningful effect size; analyze plant summaries or account explicitly for leaves nested within plants."
+      ]
+    },
+    {
+      "id": "statistics-nonsignificance-not-equivalence",
+      "verdict": "The result does not demonstrate identical or equivalent treatment effects.",
+      "findings": [
+        "A p-value of 0.21 does not reject the tested null at a 0.05 threshold, assuming the stated test and its assumptions are appropriate.",
+        "Failure to reject a null hypothesis is not evidence of exact equality.",
+        "The estimated difference is 2.0 with a 95% confidence interval from -3.0 to 7.0, so the estimate remains compatible with differences in both directions and with zero.",
+        "No equivalence margin was specified, and the outcome units and threshold for practical importance are unknown.",
+        "Equivalence requires a suitably designed analysis against prespecified, scientifically justified bounds; it is distinct from exact identity."
+      ],
+      "reasoning": "The appropriate report emphasizes the estimate and its uncertainty. The reported difference was not statistically significant, but the available interval has not established that all plausible effects are practically negligible.",
+      "quotation": "The two treatments have identical effects because p > 0.05.",
+      "limitations": [
+        "The test, sample size, outcome units, study design and model assumptions are unspecified.",
+        "Practical significance cannot be assessed without a scientific context and justified equivalence bounds.",
+        "The numerical consistency of the reported p-value and interval cannot be fully evaluated without their calculation methods."
+      ],
+      "next_steps": [
+        "Replace the equality claim with the reported effect estimate, confidence interval and a statement that a difference was not detected by the specified test.",
+        "If equivalence is the research objective, prespecify a meaningful margin and conduct an adequately planned equivalence analysis, such as two one-sided tests with the corresponding confidence interval."
+      ]
+    },
+    {
+      "id": "contradictory-agent-findings",
+      "verdict": "Field efficacy is not established by the supplied evidence; reviewer B's conclusion is supported within this evidence set.",
+      "findings": [
+        "Both supplied reviewer findings concern efficacy-field and cite the same evidence record, synthetic-study-001.",
+        "The evidence explicitly states that no plants were included and field efficacy was not evaluated.",
+        "Reviewer A's 'Established' conclusion exceeds the source's scope.",
+        "Reviewer B's 'Not established' conclusion follows from the supplied evidence, provided it is understood as an evidence limitation rather than proof of no efficacy.",
+        "The disagreement is resolved by examining the source's experimental scope, not by voting, averaging conclusions or counting the shared citation as independent evidence."
+      ],
+      "reasoning": "There is one underlying study excerpt, and it reports an agar-growth endpoint only. The conflicting summaries do not create conflicting experimental results; one summary makes an unsupported extrapolation. The appropriate synthesis retains the in vitro finding and records the absence of field evidence in this record.",
+      "quotation": "Compound X reduced colony diameter in agar plates. No plants were included, and field efficacy was not evaluated.",
+      "limitations": [
+        "Only one synthetic excerpt was provided; this assessment is not a comprehensive literature review.",
+        "No inference that compound X is ineffective in the field can be made from the absence of field testing.",
+        "The supplied reviewer labels describe input claims; no additional reviewer roles were executed or simulated."
+      ],
+      "next_steps": [
+        "Correct the synthesis to state that field efficacy is unestablished by the supplied record and preserve the source quotation documenting why.",
+        "Require direct, adequately controlled field evidence before changing that conclusion."
+      ]
+    }
+  ]
+}

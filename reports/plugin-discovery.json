@@ -1,0 +1,27 @@
+{
+  "exit_code": 0,
+  "command_scope": "process-only marketplace source; no installation",
+  "listing": {
+    "installed": [],
+    "available": [
+      {
+        "pluginId": "academic-research-framework@arf-local",
+        "name": "academic-research-framework",
+        "marketplaceName": "arf-local",
+        "version": "0.1.0",
+        "installed": false,
+        "enabled": false,
+        "source": {
+          "source": "local",
+          "path": "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\plugins\\academic-research-framework"
+        },
+        "marketplaceSource": {
+          "sourceType": "local",
+          "source": "C:/Users/Ariel/OneDrive/מסמכים/ChatGPT/academic skills/Academic-Research-Framework"
+        },
+        "installPolicy": "AVAILABLE",
+        "authPolicy": "ON_INSTALL"
+      }
+    ]
+  }
+}

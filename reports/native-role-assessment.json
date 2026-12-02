@@ -1,0 +1,23 @@
+{
+  "status": "PARTIAL",
+  "evidence_files": [
+    "reports/native-role-smoke-first-attempt.json",
+    "reports/native-role-ephemeral-attempt.json",
+    "reports/native-role-smoke.json",
+    "reports/native-role-last-message.txt"
+  ],
+  "configuration": "Generated evidence-validator.toml registered for one process using documented CLI config_file override. No persistent project trust or global settings changed.",
+  "observed": [
+    "Initial sandbox attempt could not initialize the Codex state/cache.",
+    "First approved ephemeral model attempt reported no rollout found and did not claim success.",
+    "Fresh-context retry emitted actual collab_tool_call wait events and returned an unsupported-field-efficacy judgment with the supplied exact quotation.",
+    "The final model message claimed native-role delegation but reported skill-file execution unavailable."
+  ],
+  "not_established": [
+    "Captured events contain no spawn target ID, selected native role field or child transcript. The model's claim of correct native selection is not independently verified.",
+    "The twelve native roles were not each executed.",
+    "Automatic project role loading requires host project trust, which setup did not persist."
+  ],
+  "separate_verified_execution": "The behavioral-with-skills and without-skills tests used actual collaboration tool calls in the parent session, with retained agent identities, outputs and independent rubric scoring. They do not establish native TOML loader behavior.",
+  "next_check": "After reviewing the project and choosing the normal host trust flow, run a real configured role task and retain the native spawn event, child identity, original input and child output. Do not replace this PARTIAL grade with PASS from configuration presence or model self-report."
+}

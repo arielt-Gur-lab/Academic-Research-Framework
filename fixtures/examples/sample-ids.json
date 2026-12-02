@@ -1,0 +1,4 @@
+{
+  "csv": "sample_id,condition\n001,control\n01,treatment\n1,treatment\n000A,control\n",
+  "identifier_column": "sample_id"
+}

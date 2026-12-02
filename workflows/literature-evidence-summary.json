@@ -1,0 +1,80 @@
+{
+  "id": "literature-evidence-summary",
+  "name": "Literature search → evidence validation → critical review → scientific summary",
+  "stages": [
+    {
+      "id": "search",
+      "agent": "literature_researcher",
+      "skills": [
+        "scientific-literature-search",
+        "systematic-literature-review"
+      ],
+      "requires": [
+        "research_question",
+        "search_scope"
+      ],
+      "produces": [
+        "search_log",
+        "candidate_sources",
+        "source_evidence"
+      ],
+      "independent_review": false
+    },
+    {
+      "id": "verify",
+      "agent": "evidence_validator",
+      "skills": [
+        "doi-validation",
+        "citation-verification",
+        "claim-evidence-mapping"
+      ],
+      "requires": [
+        "research_question",
+        "candidate_sources",
+        "source_evidence"
+      ],
+      "produces": [
+        "verified_evidence_map"
+      ],
+      "independent_review": true
+    },
+    {
+      "id": "critique",
+      "agent": "scientific_reviewer",
+      "skills": [
+        "critical-paper-reading",
+        "scientific-peer-review"
+      ],
+      "requires": [
+        "research_question",
+        "search_scope",
+        "candidate_sources",
+        "source_evidence"
+      ],
+      "produces": [
+        "independent_literature_critique"
+      ],
+      "independent_review": true
+    },
+    {
+      "id": "summarize",
+      "agent": "scientific_writer",
+      "skills": [
+        "research-report-generation",
+        "claim-evidence-mapping"
+      ],
+      "requires": [
+        "research_question",
+        "search_log",
+        "verified_evidence_map",
+        "independent_literature_critique"
+      ],
+      "produces": [
+        "scientific_summary",
+        "unresolved_claims"
+      ],
+      "independent_review": false
+    }
+  ],
+  "human_review_required": true
+}

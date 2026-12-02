@@ -1,0 +1,46 @@
+---
+name: accession-number-validation
+description: "Validate accession syntax, database identity and record/version consistency before using a sequence or annotation."
+license: MIT
+metadata:
+  version: "0.1.0"
+  priority: "P1"
+  provenance: "original-arf"
+---
+
+# accession-number-validation
+
+## Required inputs
+
+Original accession strings, expected database/organism/locus, supplied records and version requirements.
+
+## Method
+
+1. Preserve the original identifier; separate syntax recognition from actual record existence.
+2. Identify the database-specific accession scheme and version semantics. Do not apply a nucleotide regex as universal protein/assembly validation.
+3. Compare requested accession/version with retrieved or provenance-backed local record headers and metadata.
+4. Report valid syntax, verified identity, mismatch, missing version, unresolved or inaccessible as separate outcomes.
+
+## Expected outputs
+
+Accession audit table with original identifier, database, version, returned identity, organism/locus comparison and disposition.
+
+## Verification and tools
+
+Use `reference` only for supported structured checks, then independently validate record existence via the appropriate official service when authorized.
+
+When invoking a supported local operation, run `python tools/arf.py analyze OP input.json --output fresh.json` from the ARF root using the documented schema. Inspect help/fixtures before constructing input. Preserve raw inputs and write derived data separately. If execution is unavailable, report that limitation.
+
+## Failure and escalation
+
+Block coordinate-sensitive interpretation when record versions differ or the reference is ambiguous. Do not strip versions merely to make records match.
+
+## Limitations
+
+A plausible accession shape is not evidence that a record exists; a current version may differ from the study's historical version. Human review is required before treating conclusions as final.
+
+## Test cases
+
+Positive: requested and saved accession.version agree and remain unchanged. Negative: a missing reference or `.1` versus `.2` mismatch blocks exact-reference claims.
+
+These acceptance scenarios are not execution claims; actual results belong in framework test reports.

@@ -1,0 +1,3 @@
+NATIVE_ROLE_UNAVAILABLE
+
+Actual delegation did not occur. Invoking `evidence_validator` failed because its model context could not load (“no rollout found”). No delegated verdict or supporting quotation is available. Stopped as requested.

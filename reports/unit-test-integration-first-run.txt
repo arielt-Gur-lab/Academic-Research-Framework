@@ -1,0 +1,84 @@
+test_cli_cannot_overwrite_input (test_core.CommandLineIntegrity.test_cli_cannot_overwrite_input) ... ok
+test_cli_records_raw_hash_and_refuses_overwrite (test_core.CommandLineIntegrity.test_cli_records_raw_hash_and_refuses_overwrite) ... ok
+test_duplicate_json_keys_are_not_silently_lost (test_core.CommandLineIntegrity.test_duplicate_json_keys_are_not_silently_lost) ... ok
+test_nonobject_json_returns_structured_error (test_core.CommandLineIntegrity.test_nonobject_json_returns_structured_error) ... ok
+test_alignment_insertion_has_no_reference_coordinate (test_core.InputIntegrity.test_alignment_insertion_has_no_reference_coordinate) ... ok
+test_duplicate_and_whitespace_ids_are_not_fixed (test_core.InputIntegrity.test_duplicate_and_whitespace_ids_are_not_fixed) ... ok
+test_duplicate_fasta_ids_block (test_core.InputIntegrity.test_duplicate_fasta_ids_block) ... ok
+test_empty_ungapped_reference_blocks (test_core.InputIntegrity.test_empty_ungapped_reference_blocks) ... ok
+test_fasta_ambiguity_and_full_header_preserved (test_core.InputIntegrity.test_fasta_ambiguity_and_full_header_preserved) ... ok
+test_invalid_fasta_is_not_cleaned (test_core.InputIntegrity.test_invalid_fasta_is_not_cleaned) ... ok
+test_ragged_csv_rejected (test_core.InputIntegrity.test_ragged_csv_rejected) ... ok
+test_reference_version_and_hash_mismatch_block (test_core.InputIntegrity.test_reference_version_and_hash_mismatch_block) ... ok
+test_sample_ids_remain_distinct_strings (test_core.InputIntegrity.test_sample_ids_remain_distinct_strings) ... ok
+test_blast_perfect_identity_is_not_taxonomy (test_core.ScientificGuardBoundaries.test_blast_perfect_identity_is_not_taxonomy) ... ok
+test_doi_timeout_is_not_missing_record (test_core.ScientificGuardBoundaries.test_doi_timeout_is_not_missing_record) ... ok
+test_found_doi_is_not_a_metadata_comparison (test_core.ScientificGuardBoundaries.test_found_doi_is_not_a_metadata_comparison) ... ok
+test_invented_quote_is_detected (test_core.ScientificGuardBoundaries.test_invented_quote_is_detected) ... ok
+test_matching_identifier_cannot_hide_wrong_title (test_core.ScientificGuardBoundaries.test_matching_identifier_cannot_hide_wrong_title) ... ok
+test_nonsignificance_alone_does_not_establish_equivalence (test_core.ScientificGuardBoundaries.test_nonsignificance_alone_does_not_establish_equivalence) ... ok
+test_pcr_requires_inward_facing_pair (test_core.ScientificGuardBoundaries.test_pcr_requires_inward_facing_pair) ... ok
+test_quotation_fidelity_does_not_prove_entailment (test_core.ScientificGuardBoundaries.test_quotation_fidelity_does_not_prove_entailment) ... ok
+test_reproducible_and_input_unchanged (test_core.ScientificGuardBoundaries.test_reproducible_and_input_unchanged) ... ok
+test_restriction_palindrome_not_double_counted (test_core.ScientificGuardBoundaries.test_restriction_palindrome_not_double_counted) ... ok
+test_structured_pseudoreplication_guard (test_core.ScientificGuardBoundaries.test_structured_pseudoreplication_guard) ... ok
+test_ambiguous_variant_codon_is_unresolved (test_core.SequenceConsequences.test_ambiguous_variant_codon_is_unresolved) ... ok
+test_boolean_is_not_a_genetic_code (test_core.SequenceConsequences.test_boolean_is_not_a_genetic_code) ... ok
+test_cds_offset_preserves_reference_coordinates (test_core.SequenceConsequences.test_cds_offset_preserves_reference_coordinates) ... ok
+test_indels_are_not_silently_substituted (test_core.SequenceConsequences.test_indels_are_not_silently_substituted) ... ok
+test_internal_reference_stop_blocks (test_core.SequenceConsequences.test_internal_reference_stop_blocks) ... ok
+test_invalid_positions_rejected (test_core.SequenceConsequences.test_invalid_positions_rejected) ... ok
+test_missense_is_not_phenotype (test_core.SequenceConsequences.test_missense_is_not_phenotype) ... ok
+test_no_change_is_not_missense (test_core.SequenceConsequences.test_no_change_is_not_missense) ... ok
+test_outside_cds_and_outside_reference_are_distinct (test_core.SequenceConsequences.test_outside_cds_and_outside_reference_are_distinct) ... ok
+test_partial_codon_blocks (test_core.SequenceConsequences.test_partial_codon_blocks) ... ok
+test_stop_gained (test_core.SequenceConsequences.test_stop_gained) ... ok
+test_stop_lost (test_core.SequenceConsequences.test_stop_lost) ... ok
+test_synonymous_alanine_and_leading_zero_id (test_core.SequenceConsequences.test_synonymous_alanine_and_leading_zero_id) ... ok
+test_unsupported_strand_and_code_rejected (test_core.SequenceConsequences.test_unsupported_strand_and_code_rejected) ... ok
+test_wrong_reference_allele_blocks (test_core.SequenceConsequences.test_wrong_reference_allele_blocks) ... ok
+test_accession_requires_explicit_contact (test_integrations.PublicApiBoundaries.test_accession_requires_explicit_contact) ... ok
+test_accession_version_mismatch_blocks_verified_retrieval (test_integrations.PublicApiBoundaries.test_accession_version_mismatch_blocks_verified_retrieval) ... ok
+test_contact_details_redacted_only_from_provenance (test_integrations.PublicApiBoundaries.test_contact_details_redacted_only_from_provenance) ... ok
+test_crossref_malformed_json_is_invalid_response (test_integrations.PublicApiBoundaries.test_crossref_malformed_json_is_invalid_response) ... ok
+test_crossref_returned_identifier_must_match_requested (test_integrations.PublicApiBoundaries.test_crossref_returned_identifier_must_match_requested) ... ok
+test_exact_accession_match_still_has_suitability_limitation (test_integrations.PublicApiBoundaries.test_exact_accession_match_still_has_suitability_limitation) ... ok
+test_http_404_429_and_503_remain_distinct_without_retries (test_integrations.PublicApiBoundaries.test_http_404_429_and_503_remain_distinct_without_retries) ... ok
+test_initial_endpoint_allowlist_rejects_unsafe_urls (test_integrations.PublicApiBoundaries.test_initial_endpoint_allowlist_rejects_unsafe_urls) ... ok
+test_invalid_utf8_is_unverified (test_integrations.PublicApiBoundaries.test_invalid_utf8_is_unverified) ... ok
+test_literature_malformed_records_are_not_accepted (test_integrations.PublicApiBoundaries.test_literature_malformed_records_are_not_accepted) ... FAIL
+test_literature_preserves_pagination_limit (test_integrations.PublicApiBoundaries.test_literature_preserves_pagination_limit) ... ok
+test_network_disabled_without_opt_in (test_integrations.PublicApiBoundaries.test_network_disabled_without_opt_in) ... ok
+test_process_local_request_pacing (test_integrations.PublicApiBoundaries.test_process_local_request_pacing) ... ok
+test_public_api_cli_refuses_existing_output_before_client_creation (test_integrations.PublicApiBoundaries.test_public_api_cli_refuses_existing_output_before_client_creation) ... ok
+test_redirects_apply_equivalent_endpoint_restrictions (test_integrations.PublicApiBoundaries.test_redirects_apply_equivalent_endpoint_restrictions) ... ok
+test_response_size_is_bounded (test_integrations.PublicApiBoundaries.test_response_size_is_bounded) ... ok
+test_timeout_is_not_record_absence (test_integrations.PublicApiBoundaries.test_timeout_is_not_record_absence) ... ok
+test_all_seven_workflows_reach_human_gate_only (test_integrations.WorkflowGates.test_all_seven_workflows_reach_human_gate_only) ... ok
+test_changed_embedded_workflow_is_detected (test_integrations.WorkflowGates.test_changed_embedded_workflow_is_detected) ... ok
+test_changed_original_artifact_blocks (test_integrations.WorkflowGates.test_changed_original_artifact_blocks) ... ok
+test_independent_review_requires_separate_run (test_integrations.WorkflowGates.test_independent_review_requires_separate_run) ... ok
+test_input_path_cannot_be_reused_as_output (test_integrations.WorkflowGates.test_input_path_cannot_be_reused_as_output) ... ok
+test_missing_initial_artifact_blocks (test_integrations.WorkflowGates.test_missing_initial_artifact_blocks) ... ok
+test_missing_output_blocks_and_does_not_mutate_state (test_integrations.WorkflowGates.test_missing_output_blocks_and_does_not_mutate_state) ... ok
+test_new_ledger_never_overwrites_old_state (test_integrations.WorkflowGates.test_new_ledger_never_overwrites_old_state) ... ok
+test_partial_status_does_not_advance (test_integrations.WorkflowGates.test_partial_status_does_not_advance) ... ok
+test_primary_evidence_attestation_must_be_literal_true (test_integrations.WorkflowGates.test_primary_evidence_attestation_must_be_literal_true) ... ok
+test_single_model_review_is_explicitly_not_independent (test_integrations.WorkflowGates.test_single_model_review_is_explicitly_not_independent) ... ok
+test_stages_cannot_be_skipped (test_integrations.WorkflowGates.test_stages_cannot_be_skipped) ... ok
+
+======================================================================
+FAIL: test_literature_malformed_records_are_not_accepted (test_integrations.PublicApiBoundaries.test_literature_malformed_records_are_not_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Ariel\OneDrive\\u05de\u05e1\u05de\u05db\u05d9\u05dd\ChatGPT\academic skills\Academic-Research-Framework\tests\test_integrations.py", line 167, in test_literature_malformed_records_are_not_accepted
+    self.assertEqual(api.retrieve(c, "literature", "public query")["status"], "INVALID_RESPONSE")
+AssertionError: 'RETRIEVED' != 'INVALID_RESPONSE'
+- RETRIEVED
++ INVALID_RESPONSE
+
+
+----------------------------------------------------------------------
+Ran 68 tests in 6.348s
+
+FAILED (failures=1)
