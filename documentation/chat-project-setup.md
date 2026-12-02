@@ -19,8 +19,8 @@ files below when archive access is unavailable.
 1. Create a ChatGPT Project named Academic Research Framework.
 2. Paste `exports/chatgpt/CHATGPT_PROJECT_INSTRUCTIONS.md` into Project settings → Instructions.
 3. Upload the other five `CHATGPT_*.md` files from `exports/chatgpt/`.
-4. Ask: “Read the ARF version and canonical hash, then use the citation-verification skill.”
-5. Supply the evidence you want analyzed. Require actual source/tool access to be disclosed.
+4. Ask: “Check whether ARF has a relevant skill for my question. Read and apply it if appropriate; otherwise tell me no skill fits.” Alternatively, request a skill by name.
+5. Supply the evidence you want analyzed. Require actual source/tool access to be disclosed. Agents and workflows are optional; check version/hash at setup or after updating, not on every ordinary question.
 
 The core file contains all 52 full skill instructions and shared references; the agent registry contains all 13 roles.
 This works as portable context and does not require access to your Codex filesystem. It does not
