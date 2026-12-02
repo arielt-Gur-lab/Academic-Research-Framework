@@ -468,6 +468,26 @@ def showcase(d, src):
         output[name+'.html'] = page.replace('<main>', '<main><nav><a href="showcase.html">Back to demonstrations</a></nav>',1)
         output[name+'.json'] = json.dumps(document,ensure_ascii=False,indent=2)
         output[name+'-input.json'] = raw
+    # A standalone skill's bounded local check, without a role or workflow.
+    name = 'demo-identifiers'
+    title = 'Survey research: check participant IDs before merging records'
+    inputs = {'identifier_column': 'participant_id',
+              'csv': 'participant_id,site,score\\n001,A,18\\n01,A,21\\n002,B,19\\n007,B,16\\n007,C,22\\n,C,17\\n009 ,C,20\\n010,A,23\\n'.replace('\\n', '\n')}
+    raw = json.dumps(inputs, ensure_ascii=False, indent=2) + '\n'
+    envelope = analyze('sample-ids', inputs)
+    section = {'schema':'arf-report-section/1', 'title':'Interpretation and next decision',
+        'status':'HUMAN_REVIEW_PENDING', 'kind':'interpretation',
+        'provenance':{'execution':'Interpretation authored for the example; preceding identifier check computed at build time.',
+                      'relevant_skills':['sample-metadata-management']},
+        'notes':['Question: can a one-row-per-participant survey export be joined to follow-up records?',
+                 'Preserve 001 and 01 as distinct strings. Repeated 007, a blank ID and a trailing space must be investigated against original records before joining. Do not silently deduplicate, trim or infer a replacement ID.'],
+        'limitations':['Synthetic survey records. The operation checks identifier integrity; it cannot establish which person a record belongs to, correct IDs or verify a real join.']}
+    page, document = build_report([envelope, section], title=title, synthetic=True,
+        sources=[{'file':name+'-input.json','sha256':hashlib.sha256(raw.encode()).hexdigest()}])
+    output[name+'.html'] = page.replace('<main>', '<main><nav><a href="showcase.html">Back to demonstrations</a></nav>', 1)
+    output[name+'.json'] = json.dumps(document, ensure_ascii=False, indent=2)
+    output[name+'-input.json'] = raw
+    entries.insert(0, '<article class="workflow-entry"><h2><a href="demo-identifiers.html">Survey research: check participant IDs before merging records</a></h2><p>Find missing, repeated and malformed identifiers while preserving leading zeros.</p><p><strong>Relevant skill:</strong> <a href="skills.html#skill-sample-metadata-management">Sample metadata management</a></p><p class="small">One local operation executed at build time · interpretation authored separately · no workflow required</p><p><a href="demo-identifiers-input.json">Input data</a> · <a href="demo-identifiers.json">Results and provenance</a></p></article>')
     # One coherent reference/sample pair for the combined bioinformatics demonstration.
     inputs = {'fasta':{'fasta':'>001 synthetic sample\nATGGCCTTT\n'},
               'reference':{'requested_accession':'synthetic-cds-001','retrieved_accession':'synthetic-cds-001'},
@@ -490,7 +510,7 @@ def showcase(d, src):
     entries.append('<article class="workflow-entry"><h2><a href="demo-bioinformatics.html">Bioinformatics: sequence to a bounded variant interpretation</a></h2><p>Connect sample quality, reference-label consistency and codon consequences in one reviewable result.</p><p class="small">Three computations executed at build time · interpretation authored separately</p><p><a href="demo-bioinformatics-input.json">Input data</a> · <a href="demo-bioinformatics.json">Results and provenance</a></p></article>')
     for source in ('tools/arf.py','tools/report.py','tools/report_assets/report.css','tools/report_assets/report.js'):
         src.text(source)
-    content = '<h1>From a research question to a useful result</h1><p class="lede">Five focused research tasks show where ARF skills can help. Start with the relevant skill rather than an entire workflow.</p><p class="review-note"><strong>All examples use synthetic teaching data.</strong> The first four are authored reasoning walkthroughs, not recorded agent runs. The bioinformatics example includes local computations executed during the build and a separately authored interpretation. None demonstrates real-world validation or superiority over a baseline model.</p><p>Open a worked example to inspect its inputs and an illustrative or computed output. To try a skill, use the input alone and ask your assistant to read the relevant ARF instructions. The dashboard does not execute agents or upload data.</p>' + ''.join(entries) + '<section class="closing-note"><strong>Reproduce and inspect</strong><p>Run <code>python tools/build_dashboard.py</code> to rebuild these examples. For an authored walkthrough, rebuilding reproduces its presentation, not an independent scientific review. To test reasoning, give only the input scenario to an assistant and evaluate the new response separately.</p></section>'
+    content = '<h1>From a research question to a useful result</h1><p class="lede">Focused research tasks show where ARF skills can help. Start with the relevant skill rather than an entire workflow.</p><p class="review-note"><strong>All examples use synthetic teaching data.</strong> Four examples are authored reasoning walkthroughs, not recorded model or agent runs. The identifier and bioinformatics examples include local computations executed during the build and separately authored interpretations. None demonstrates real-world validation or superiority over a baseline model.</p><p>Open a worked example to inspect its inputs and an illustrative or computed output. To try a skill, use the input alone and ask your assistant to read the relevant ARF instructions. The dashboard does not execute agents or upload data.</p>' + ''.join(entries) + '<section class="closing-note"><strong>Reproduce and inspect</strong><p>Run <code>python tools/build_dashboard.py</code> to rebuild these examples. For an authored walkthrough, rebuilding reproduces its presentation, not an independent scientific review. To test reasoning, give only the input scenario to an assistant and evaluate the new response separately.</p></section>'
     output['showcase.html'] = shell('Demonstrations',content,d['version'],'showcase')
     return output
 
