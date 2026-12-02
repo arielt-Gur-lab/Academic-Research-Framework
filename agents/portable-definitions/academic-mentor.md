@@ -27,6 +27,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+For substantial progress review, contribute a timeline of supplied milestones and a table of observable learning checkpoints; record actual feedback and evidence, not invented competence scores. Keep ordinary mentoring in prose.
+
 Apply the format choices of the assigned skills. Keep concise mentoring, editable data, codebooks and organization plans native; add an HTML contribution only for substantial comparative findings. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
@@ -37,6 +39,8 @@ Apply the format choices of the assigned skills. Keep concise mentoring, editabl
 - research-progress-review
 - research-gap-identification
 - scientific-presentation
+
+- interactive-scientific-reporting
 
 ## Tool permissions
 
