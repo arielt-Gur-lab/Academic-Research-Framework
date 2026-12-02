@@ -174,7 +174,7 @@ def overview(d):
     evidence = ''.join(f'<tr><th scope="row">{e(name)}</th><td><strong>{e(result)}</strong><p>{e(note)}</p></td><td>{source_link(path, "Evidence")}</td></tr>' for name, result, note, path in rows)
     return f'''<div class="eyebrow">RESEARCH, WITH TRACEABLE EVIDENCE</div><h1>Choose your next research task.</h1>
 <p class="lede">Move from a question to a reviewable result. Find the right capability,<br class="wide-only"> follow its handoffs, and keep uncertainty visible.</p>
-<p><a class="button primary" href="workflows.html">Browse all research tasks</a> · <a href="showcase.html">See example results</a></p><details><summary>Framework inventory</summary><div class="stats">{strip}</div></details>
+<p><a class="button primary" href="workflows.html">Browse all research tasks</a> · <a href="showcase.html">See example results</a></p><section aria-labelledby="framework-inventory"><h2 id="framework-inventory">Framework inventory</h2><div class="stats">{strip}</div></section>
 <div class="overview-grid"><section class="featured"><div class="section-kicker">EXPLORE A WORKFLOW <span>01 / {len(d['flows']):02}</span></div>
 <div class="arf-feature-heading"><h2>Sequence, reference &amp; variants</h2><img class="arf-sequence-art" src="assets/sequence-alignment.svg" width="96" height="64" alt="" aria-hidden="true"></div><p>Follow the defined path from sequence quality control to interpretation and reproducibility review.</p>
 <ol class="mini-flow">{steps}</ol>
