@@ -10,7 +10,8 @@
         "hypothesis-development",
         "research-progress-review",
         "research-gap-identification",
-        "scientific-presentation"
+        "scientific-presentation",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/academic-mentor.toml",
       "version": "0.3.0",
@@ -147,7 +148,8 @@
         "sample-metadata-management",
         "research-file-organization",
         "data-integrity-validation",
-        "research-task-management"
+        "research-task-management",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/research-data-manager.toml",
       "version": "0.3.0",

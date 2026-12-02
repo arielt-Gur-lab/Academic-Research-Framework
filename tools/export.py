@@ -320,7 +320,7 @@ UNVERIFIED/NOT TESTED rather than inventing results.
                   "Portable roles in agents/portable-definitions are instructions; this package does not install Codex native roles.\n"
                   "Use original evidence, preserve IDs/coordinates, distinguish predictions from validation, and require human scientific review.\n"
                   "Do not edit this generated distribution as a separate source; update the canonical repository and regenerate.\n")
-    for name in ("arf.py","public_api.py","workflow.py","report.py","content_contract.py"):
+    for name in ("arf.py","public_api.py","workflow.py","report.py","report_contracts.py","report_components.py","content_contract.py"):
         package_write(Path("tools")/name,read(ROOT/"tools"/name))
     for path in sorted((ROOT/"tools/report_assets").glob("*")):
         if path.suffix in {".css",".js"}:

@@ -1,6 +1,6 @@
 ---
 name: interactive-scientific-reporting
-description: "Present executed research results and evidence in an offline interactive HTML report when comparisons, coordinate inspection or evidence navigation add practical value."
+description: "Compose reusable, evidence-linked scientific reports from validated native results and supplied presentation components; choose HTML only when inspection and comparison add value."
 license: MIT
 metadata:
   version: "0.3.0"
@@ -12,19 +12,19 @@ metadata:
 
 ## Required inputs
 
-Research question and audience; executed analysis results with parameters and provenance; native scientific artifacts; evidence status and limitations; requested output language and format. A result envelope is not proof of the scientific correctness of its analysis.
+Research question, intended audience, actual analysis results and source artifacts, exact identifiers/units/coordinate conventions, provenance, evidence state and unresolved limitations.
 
 ## Method
 
-1. Choose HTML for substantive record comparison, sequence/coordinate inspection or navigable evidence. Keep short answers in Markdown, editable manuscripts in DOCX/Markdown, presentations in their requested format and datasets in CSV/Excel or native scientific formats. Do not build a framework dashboard.
-2. Combine relevant skills into one research-task report; create separate reports only for independently useful deliverables. Lead with findings and limitations, then evidence and methods. Keep observations, predictions, interpretations and unresolved questions distinct.
-3. Render existing structured results with the shared renderer; do not recompute scientific conclusions in presentation code. Use tables for records and claim-source matrices; use coordinate diagrams only with explicit mapping. Preserve sample IDs, accession versions, strands, reading frames and units. Distinguish original calls from proposed corrections, predicted specificity from experimental validation, and recognition sites from verified cleavage.
-4. Use actual trace channels for chromatograms, an executed tree for phylogeny and actual model output for statistical figures. Missing inputs or unsupported viewers stay UNAVAILABLE/NOT TESTED. Never reconstruct traces from FASTA, infer a tree for decoration or invent values to fill a component.
-5. Keep raw artifacts and machine-readable results beside the report. Use restrained scientific styling, readable tables, expandable methods, print-friendly layout and RTL when requested. Default to concise scientific English. Reports must work offline without a web server, CDN or telemetry.
+1. Choose the format for the consumer. Use HTML for substantial comparison, inspection or navigation; short explanations remain Markdown, editable manuscripts DOCX/Markdown, presentations PPTX, and scientific datasets/native artifacts remain native. No framework dashboard.
+2. Assemble one task report from specialist-owned results and interpretations. Lead with findings, evidence state and limitations. Use the relevant workflow component profile, not every available visualization.
+3. Preserve native ARF envelopes and use optional validated components inside supplied `arf-report-section/1` sections for other evidence. Select tables, matrices, scatter/line/interval plots, timelines, feature maps, layouts, supplied decoded traces or supplied rooted topology only when the required data exist. Read `references/scientific-reporting-components.md` for contracts, profiles, interactions and limits.
+4. Never infer or repair scientific data in presentation code. Keep predictions, observations, proposals and interpretations separate; retain original/proposed calls, reference version, strand, frame, quality and units. Link selections only through an explicit shared namespace and exact string IDs.
+5. Render, check against source records, and retain the HTML/JSON companions, native files and verification record. Disclose unavailable viewers, sources, engines and unperformed checks.
 
 ## Expected outputs
 
-An actual HTML research report when supported, its JSON companion preserving source result envelopes, unchanged native scientific artifacts, and a verification record distinguishing executed checks from unavailable checks. No standalone report is required for every contributing skill.
+Human-facing integrated report when justified, same-stem JSON retaining full supplied/native inputs, original native artifacts and actual verification record. Machine-only handoffs use their existing typed domain contracts without a report.
 
 ## Content audience
 
@@ -39,24 +39,18 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 
-From the ARF root, run `python tools/report.py result1.json result2.json --output fresh.html --title "Research findings"` to combine supported `arf.analyze` envelopes, existing report companions or supplied `arf-report-section/1` records. The renderer writes a same-stem JSON companion and refuses existing destinations. For a supported calculation, `python tools/arf.py analyze OP input.json --output fresh-result.json --html fresh-report.html` generates the result and report together. Inspect `--help` and the input schema before execution. Both commands accept `--synthetic` for labeled synthetic demonstration data; the report command accepts `--lang he` for RTL layout (it does not translate English interface labels).
+Run `python tools/report.py result.json section.json --output fresh.html --title "Research findings"` from the repository root; `--lang he` requests RTL and `--synthetic` labels fixtures. Use `python tools/arf.py analyze OP input.json --output fresh-result.json --html fresh-report.html` for existing native operations. Inspect help and contracts before execution. Check exact source values, IDs, missingness, coordinate mapping, original/proposed calls, and source evidence. Exercise browser filters, linked selections, export, zoom and print where applicable, recording unperformed checks as NOT TESTED. A hash verifies consistency, not scientific validity.
 
-For literature, design, progress or review material not produced by `arf.analyze`, supply an `arf-report-section/1` JSON object with `title`, `status`, `kind` (`observations`, `predictions`, `interpretation` or `unresolved`) and nonempty `provenance`. Optional `notes` and `limitations` are string arrays; `tables` contains objects with `caption`, optional `columns` and `rows` of field/value objects. Missing values may be `null` and remain unresolved. Preserve source locators, evidence status and uncertainty as table columns. Do not fabricate native result hashes or imply that supplied provenance is independently authenticated. See `documentation/scientific-reporting.md` for the complete supported presentation boundary.
-
-Compare displayed results with structured values, exact identifiers, coordinates and evidence statuses. Open the actual file in a browser, inspect screenshots, exercise filtering/sorting, check offline behavior and inspect print layout. Record unperformed checks as NOT TESTED. A valid file or matching hash does not prove scientific validity.
-
-In portable ChatGPT, use the same selection and integrity rules. Local commands are examples, not available tools. If the environment cannot create or inspect HTML, return the available Markdown/native results and explicitly state which generation or verification step could not be performed.
+In a portable host without the renderer, preserve available structured/native data and provide readable Markdown or other supported output. Disclose unavailable generation or browser verification rather than claim it ran.
 
 ## Failure and escalation
 
-Stop affected rendering on malformed results or inconsistent hashes/mapping; preserve the error and original input. Do not silently overwrite prior results. Missing engines, source access or original traces must remain visible and must not be relabeled as passed checks. A renderer error does not invalidate an otherwise preserved analysis result.
+Reject malformed component data or inconsistent native hashes/mapping before writing results. Use a native artifact or table when the viewer is unsupported. Display budgets preserve the complete data in JSON and explicitly state when a visualization is unavailable; never silently truncate. Do not overwrite existing outputs.
 
 ## Limitations
 
-This skill presents evidence; it does not run BLAST, decode AB1, infer phylogenies, fit statistical models or certify experimental outcomes. The current renderer does not render external chromatograms, tree viewers, arbitrary figures or decision-tree diagrams. Keep those external artifacts native and describe their availability in a supplied section; do not call them rendered. Scientific conclusions remain subject to human review.
+The renderer does not run BLAST, decode AB1, infer phylogeny, estimate intervals, fit models, generate observed gels or validate scientific claims. Trace and tree components require decoded measurements and supplied topology; topology is not branch-length scaled. Specialized statistical distributions, geographic maps and decision-tree diagrams remain deferred; use documented existing primitives or native evidence. Human review remains required.
 
 ## Test cases
 
-Positive: an executed SNV result retains sample `001`, its reference version, codon and coordinate convention in HTML and JSON. Negative: a missing trace reader produces an explicit NOT TESTED limitation rather than a fabricated chromatogram. A blocked variant must remain blocked in the report, and a synthetic example must remain labeled as synthetic.
-
-These scenarios define acceptance behavior; execution evidence belongs in test and visual-verification records.
+Positive: retain sample `001`, exact reference positions and missing values through HTML and JSON; link a matrix and table through an explicit namespace. Negative: reject mismatched coordinates, invalid interval bounds, malformed trace channels and cyclic topology. Verify the actual execution record separately.

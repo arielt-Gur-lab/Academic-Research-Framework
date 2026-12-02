@@ -11,3 +11,34 @@ td{max-width:none}
   table{table-layout:auto;zoom:var(--print-scale,1)}
   th,td{word-break:normal;overflow-wrap:normal}
 }
+
+
+/* Shared scientific components, not framework dashboard assets. */
+.report-nav{background:white;border:1px solid var(--line);border-radius:6px;padding:18px 28px;margin-bottom:24px}
+.report-nav ol{display:flex;flex-wrap:wrap;column-gap:32px;padding-inline-start:24px;margin:0}
+.report-nav a{color:var(--accent)}
+.scientific-component{border-top:1px solid var(--line);padding-top:16px;margin-top:24px}
+.scientific-component h3{font-size:1.08rem;margin:0 0 12px}
+.column-filters details{margin:8px 0;padding:8px 0;border-top:0;font-size:.8rem}
+.column-filters label{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin:6px 12px 6px 0}
+.column-filters input{width:130px;max-width:100%;padding:4px;border:1px solid #bfcbd5;border-radius:4px}
+.csv-export{font-size:.8rem;margin-inline-start:12px}
+.figure-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:.8rem}
+.figure-tools label{display:flex;align-items:center;gap:5px}
+.plot-scroll{direction:ltr;overflow:auto;max-height:740px}
+.component-figure svg{border:1px solid var(--line);background:#fff;min-width:620px}
+.component-legend{font-size:.8rem;display:flex;gap:10px;flex-wrap:wrap}
+.component-legend i{display:inline-block;width:10px;height:10px;margin-inline-end:5px}
+.scientific-matrix td{text-align:center;white-space:normal}
+.matrix-missing{background:#f2f2f2;color:#615d54;border:1px dashed #b1aaa0}
+.matrix-present,.matrix-level-1{background:#e1efed;color:#243347}
+.matrix-level-0{background:#f5faf9;color:#243347}
+.matrix-level-2{background:#a9d0cc;color:#183d42}
+.matrix-level-3{background:#4e9798;color:#081f27}
+.matrix-level-4{background:#176c72;color:white}
+[data-selection-group] [data-record-id]{cursor:pointer}
+[data-record-id]:focus-visible{outline:3px solid #3372a5;outline-offset:2px}
+tr.selected,td.selected{outline:2px solid #b25300;outline-offset:-2px;background:#fff1d9!important}
+tr.selected td{background:#fff1d9!important}
+.selection-status{font-size:.85rem;color:var(--muted)}
+@media print{.report-nav,.column-filters,.csv-export,.figure-tools,.selection-status{display:none!important}.plot-scroll{max-height:none;overflow:visible}.component-figure svg{width:100%!important;min-width:0}.scientific-component{break-inside:auto}tr.selected,td.selected{outline:none}}

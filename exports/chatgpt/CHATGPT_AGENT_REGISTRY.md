@@ -1,5 +1,5 @@
 ARF version: 0.3.0
-Canonical SHA-256: f68eb6d803ff964939dc954bbe393780bbda0e691bbaddb4b046431154ee63f2
+Canonical SHA-256: 0c4eb881eb123286099b1bec6eff4192451d5eb122609bc9845803d15643779d
 Generated snapshot; no automatic synchronization.
 
 # Portable agent registry
@@ -38,6 +38,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+For substantial progress review, contribute a timeline of supplied milestones and a table of observable learning checkpoints; record actual feedback and evidence, not invented competence scores. Keep ordinary mentoring in prose.
+
 Apply the format choices of the assigned skills. Keep concise mentoring, editable data, codebooks and organization plans native; add an HTML contribution only for substantial comparative findings. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
@@ -48,6 +50,8 @@ Apply the format choices of the assigned skills. Keep concise mentoring, editabl
 - research-progress-review
 - research-gap-identification
 - scientific-presentation
+
+- interactive-scientific-reporting
 
 ## Tool permissions
 
@@ -106,6 +110,8 @@ Read `references/content-audiences.md` for routing, workflow schemas and migrati
 The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
+
+Contribute exact sequence/reference IDs, variant and alignment mappings, quality values, missingness matrices, feature maps, and decoded-channel traces or supplied tree topology when available. Preserve AB1, FASTA, alignment, accession and Newick/Nexus sources; no signal reconstruction or topology inference.
 
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
@@ -185,6 +191,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+Contribute requirements-versus-evidence tables, cost matrices with currency and estimate/quotation/measurement status, supplied performance intervals and prototype timelines. Keep native budgets, models and test logs; a target is not demonstrated performance.
+
 Contribute to one integrated report using `interactive-scientific-reporting` when comparative evidence warrants it. Retain structured requirement, architecture, cost and decision tables. Label measured, literature-reported, calculated, assumed and unknown values separately. Carry original source locators, access limitations and actual execution status into handoffs.
 
 ## Assigned skills
@@ -260,6 +268,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+Contribute claim/source/status/locator records, conflicting evidence tables and explicit inaccessible-source rows. Preserve original source identifiers, access levels and quotations; do not compute confidence from publication counts.
+
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
@@ -330,6 +340,8 @@ Read `references/content-audiences.md` for routing, workflow schemas and migrati
 The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
+
+Contribute proposed treatment and control layouts, factorial/replicate records, comparison tables and timelines with defined units. Mark proposed versus executed and retain protocol, allocation and randomization records.
 
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
@@ -405,6 +417,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+Contribute publication comparison, study design and claim/source records with DOI, access, effect direction and overlap. Keep search logs and source documents; no count-based evidence strength.
+
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
@@ -477,6 +491,8 @@ Read `references/content-audiences.md` for routing, workflow schemas and migrati
 The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
+
+Contribute predicted versus observed assay tables, primer/amplicon maps with reference version, strand and coordinates, proposed or executed layouts, and supplied condition/response values. Preserve native gels, sequence and protocol artifacts; predicted bands are not observed gels.
 
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
@@ -554,6 +570,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+Contribute original/reproduced value tables, discrepancy and dependency matrices, supplied diagnostic plots, execution status and acceptance criteria. Preserve code, version logs, hashes and native results; reproduction is not biological validation.
+
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
@@ -622,6 +640,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+Contribute inventory and missingness matrices, exact sample-ID mapping and inconsistency/action tables when useful. Preserve raw records, dictionaries, mapping manifests, checksums and missing-value definitions. Keep CSV/Excel native when that is the task.
+
 Apply the format choices of the assigned skills. Keep concise mentoring, editable data, codebooks and organization plans native; add an HTML contribution only for substantial comparative findings. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
@@ -631,6 +651,8 @@ Apply the format choices of the assigned skills. Keep concise mentoring, editabl
 - research-file-organization
 - data-integrity-validation
 - research-task-management
+
+- interactive-scientific-reporting
 
 ## Tool permissions
 
@@ -689,6 +711,8 @@ Read `references/content-audiences.md` for routing, workflow schemas and migrati
 The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
+
+Select a task profile only when a human report aids decisions; integrate specialist-authored sections and explicit source references, combine compatible linked IDs only with an agreed namespace, and retain the existing ledger and artifact contracts. Verify displayed values; do not recompute science.
 
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
@@ -761,6 +785,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+Contribute findings, severity, evidence, contradictions and unresolved acceptance-gate tables. Preserve original draft, evidence and review records; severity remains a supplied judgment, not a generated score.
+
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
@@ -832,6 +858,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+Contribute source-linked findings and evidence tables only when a separate interactive companion adds value. Keep manuscript in editable format; do not replace native figures, citation metadata or uncertainty with polished claims.
+
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
@@ -902,6 +930,8 @@ Read `references/content-audiences.md` for routing, workflow schemas and migrati
 The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
+
+Contribute replicate rows with units, scatter/line/interval data and supplied model diagnostics, including missingness and explicit interval definitions. Preserve analysis code, model output and datasets; presentation must not fit, pool, remove outliers or estimate bounds.
 
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 

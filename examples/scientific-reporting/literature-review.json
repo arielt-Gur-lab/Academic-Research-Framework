@@ -1,0 +1,46 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Literature Review",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [],
+  "analyses": [
+    {
+      "schema": "arf-report-section/1",
+      "title": "Conflicting evidence fixture",
+      "status": "SYNTHETIC / NOT VALIDATED",
+      "kind": "interpretation",
+      "provenance": {
+        "source": "Authored synthetic engineering fixture; not a real study"
+      },
+      "components": [
+        {
+          "type": "table",
+          "title": "Claim-to-source comparison",
+          "data": {
+            "rows": [
+              {
+                "id": "C01",
+                "source": "Synthetic study A",
+                "status": "supporting",
+                "effect": "positive",
+                "access": "fixture only"
+              },
+              {
+                "id": "C01",
+                "source": "Synthetic study B",
+                "status": "conflicting",
+                "effect": "negative",
+                "access": "fixture only"
+              }
+            ]
+          }
+        }
+      ],
+      "limitations": [
+        "No real publications, DOI or quotations represented."
+      ]
+    }
+  ]
+}

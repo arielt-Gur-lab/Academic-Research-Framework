@@ -1,0 +1,92 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Sanger Review",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [],
+  "analyses": [
+    {
+      "schema": "arf-report-section/1",
+      "title": "Synthetic signal fixture",
+      "status": "SYNTHETIC / NOT VALIDATED",
+      "kind": "observations",
+      "provenance": {
+        "source": "Authored synthetic engineering fixture; not a real study"
+      },
+      "components": [
+        {
+          "type": "trace",
+          "title": "Decoded-channel format demonstration",
+          "data": {
+            "sample_id": "001",
+            "source": "Authored synthetic channel fixture, not an AB1 record",
+            "channels": {
+              "A": [
+                0,
+                2,
+                8,
+                2,
+                0,
+                1,
+                4,
+                1,
+                0
+              ],
+              "C": [
+                0,
+                1,
+                2,
+                1,
+                0,
+                3,
+                8,
+                3,
+                0
+              ],
+              "G": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "T": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            "calls": [
+              {
+                "position": 2,
+                "original": "A",
+                "proposed": null,
+                "quality": 32
+              },
+              {
+                "position": 6,
+                "original": "N",
+                "proposed": "C",
+                "quality": 19
+              }
+            ]
+          }
+        }
+      ],
+      "limitations": [
+        "Synthetic signal; no AB1 decoding or call confidence established."
+      ]
+    }
+  ]
+}

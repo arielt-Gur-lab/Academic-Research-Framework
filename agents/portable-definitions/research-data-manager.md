@@ -27,6 +27,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+Contribute inventory and missingness matrices, exact sample-ID mapping and inconsistency/action tables when useful. Preserve raw records, dictionaries, mapping manifests, checksums and missing-value definitions. Keep CSV/Excel native when that is the task.
+
 Apply the format choices of the assigned skills. Keep concise mentoring, editable data, codebooks and organization plans native; add an HTML contribution only for substantial comparative findings. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
@@ -36,6 +38,8 @@ Apply the format choices of the assigned skills. Keep concise mentoring, editabl
 - research-file-organization
 - data-integrity-validation
 - research-task-management
+
+- interactive-scientific-reporting
 
 ## Tool permissions
 

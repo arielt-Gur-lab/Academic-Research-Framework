@@ -44,6 +44,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+Contribute requirements-versus-evidence tables, cost matrices with currency and estimate/quotation/measurement status, supplied performance intervals and prototype timelines. Keep native budgets, models and test logs; a target is not demonstrated performance.
+
 Contribute to one integrated report using `interactive-scientific-reporting` when comparative evidence warrants it. Retain structured requirement, architecture, cost and decision tables. Label measured, literature-reported, calculated, assumed and unknown values separately. Carry original source locators, access limitations and actual execution status into handoffs.
 
 ## Assigned skills

@@ -1,5 +1,5 @@
 ARF version: 0.3.0
-Canonical SHA-256: f68eb6d803ff964939dc954bbe393780bbda0e691bbaddb4b046431154ee63f2
+Canonical SHA-256: 0c4eb881eb123286099b1bec6eff4192451d5eb122609bc9845803d15643779d
 Generated snapshot; no automatic synchronization.
 
 # Skill index
@@ -22,7 +22,7 @@ Generated snapshot; no automatic synchronization.
 | fasta-quality-control | P1 | Inspect DNA FASTA files for structural, alphabet, identifier and length problems before analysis. | Use ARF skill `fasta-quality-control` |
 | hypothesis-development | P2 | Turn a research question or observation into testable hypotheses with competing explanations and discriminating predictions. | Use ARF skill `hypothesis-development` |
 | in-silico-pcr | P1 | Predict bounded PCR products on supplied local sequences and report orientation, coordinates and ambiguity. | Use ARF skill `in-silico-pcr` |
-| interactive-scientific-reporting | P1 | Present executed research results and evidence in an offline interactive HTML report when comparisons, coordinate inspection or evidence navigation add practical value. | Use ARF skill `interactive-scientific-reporting` |
+| interactive-scientific-reporting | P1 | Compose reusable, evidence-linked scientific reports from validated native results and supplied presentation components; choose HTML only when inspection and comparison add value. | Use ARF skill `interactive-scientific-reporting` |
 | laboratory-record-management | P3 | Organize and review supplied laboratory records for dated methods, observations, deviations and traceability. | Use ARF skill `laboratory-record-management` |
 | manuscript-review | P2 | Review a manuscript for scientific coherence, claim support, reporting completeness and consistency across sections. | Use ARF skill `manuscript-review` |
 | manuscript-writing | P2 | Draft scientific manuscript sections from verified evidence and actual research outputs without inventing methods or results. | Use ARF skill `manuscript-writing` |

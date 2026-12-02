@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — scientific reporting components
+
+- Add typed, reusable scientific report sections and ten rendering primitives without changing native analysis operations.
+- Add offline column filters, exact-ID linked highlighting, CSV/SVG downloads, zoom and section navigation.
+- Introduce task-specific reporting profiles for all 13 roles and eight workflows; keep native ledger contracts unchanged.
+- Add eight explicitly synthetic engineering scenarios, regression tests and feature-branch verification. Specialized unsupported viewers remain deferred.
+
 ## 0.3.0 — 2026-12-02
 
 - Make the public dashboard the primary entry point, with task-based onboarding and all eight workflow explorers.

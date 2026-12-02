@@ -49,6 +49,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+Contribute exact sequence/reference IDs, variant and alignment mappings, quality values, missingness matrices, feature maps, and decoded-channel traces or supplied tree topology when available. Preserve AB1, FASTA, alignment, accession and Newick/Nexus sources; no signal reconstruction or topology inference.
+
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
