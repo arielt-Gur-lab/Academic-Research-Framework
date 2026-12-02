@@ -54,11 +54,16 @@ jobs:
           python-version: '3.11'
       - run: python tools/export.py
       - run: python tools/validate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-host-distributions
+          path: exports/*.zip
       - run: |
           if [ ! -d examples/scientific-reporting ]; then
             python tools/report_component_examples.py --output-dir examples/scientific-reporting
           fi
-          git add -- .codex/agents .claude .agents/plugins registry exports plugins examples/scientific-reporting
+          git add -u
+          git add -- examples/scientific-reporting
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
