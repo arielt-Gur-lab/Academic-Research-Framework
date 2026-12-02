@@ -26,3 +26,8 @@
 .page-overview .arf-feature-heading h2 {margin:0;min-width:0}
 .page-overview .arf-sequence-art {display:block;width:96px;height:64px;flex:0 0 auto;max-width:30%;object-fit:contain}
 @media(max-width:400px){.page-overview .arf-sequence-art{width:72px;height:48px}.page-overview .arf-feature-heading{gap:8px}}
+
+/* Independent entry points, not an ordered workflow. */
+.skill-starts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px 18px;list-style:none;margin:20px 0;padding:0}
+.skill-starts li{border-top:1px solid var(--line);padding:10px 0;font-size:.88rem;line-height:1.45}
+.skill-starts a{font-weight:600}
