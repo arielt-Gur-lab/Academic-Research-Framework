@@ -139,6 +139,20 @@ class DashboardContract(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dashboard.flowchart_html(invalid)
 
+    def test_skill_first_navigation_and_permanent_inventory(self):
+        overview = self.output['index.html'].decode()
+        self.assertIn('href="skills.html">Browse the skill library', overview)
+        self.assertIn('id="framework-inventory"', overview)
+        self.assertNotIn('<summary>Framework inventory</summary>', overview)
+        self.assertIn('No agent or workflow is required.', overview)
+        for skill in ('claim-evidence-mapping', 'experimental-design-review',
+                      'research-code-review', 'nucleotide-variant-analysis'):
+            self.assertIn('skills.html#skill-' + skill, self.pages['index.html'].links)
+        catalog = self.output['skills.html'].decode()
+        self.assertIn('Read full skill instructions', catalog)
+        self.assertIn('Keyword search covers skill names, descriptions, inputs and outputs', catalog)
+        self.assertIn('Try the task yourself', self.output['showcase.html'].decode())
+
     def test_overview_assets_are_local_and_generated_from_canonical_sources(self):
         for name in ('skills', 'agents', 'workflows', 'operations', 'sequence-alignment'):
             filename = 'assets/' + name + '.svg'
