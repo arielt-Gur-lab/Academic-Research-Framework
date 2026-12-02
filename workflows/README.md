@@ -1,5 +1,9 @@
 # Coordinated research workflows
 
+Workflows are optional. ARF is first a skill library: for a focused task, discover and apply the
+relevant skill directly. A workflow is useful when distinct stages have real dependencies or need
+independent review. Do not initialize a ledger merely to demonstrate that a skill was consulted.
+
 ## Machine data and human presentation
 
 The [content audience policy](../references/content-audiences.md) defines two distinct purposes. Use contracted data for automation and handoffs; use readable narrative or interactive reports for people. Create separate source-linked artifacts when both are needed. New workflow runs validate declared output contracts; old ledger snapshots retain their original semantics. A report JSON companion is a presentation bundle, not a replacement for the domain data contract.
