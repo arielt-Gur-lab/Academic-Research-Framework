@@ -2,6 +2,11 @@
 
 ## 0.3.0 — 2026-12-02
 
+- Refocus ARF on discovery and direct application of reusable skills. Keep roles, workflows,
+  ledgers and rich reporting optional; align onboarding, portable instructions and the dashboard.
+- Keep worked examples bounded and skill-oriented; preserve distinctions between authored
+  walkthroughs, computed fixtures and actual model/agent execution.
+
 - Make the public dashboard the primary entry point, with task-based onboarding and all eight workflow explorers.
 - Present five distinct research demonstrations: literature synthesis, experimental design, scientific writing, research planning and integrated bioinformatics. Distinguish authored walkthroughs from executed calculations.
 - Render the evidence-flow diagram offline as SVG with an accessible text equivalent.
