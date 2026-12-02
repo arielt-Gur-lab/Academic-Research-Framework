@@ -1,7 +1,20 @@
 # Academic Research Framework
 
-ARF supports research decisions; a human researcher reviews final scientific conclusions.
-Read `README.md` for commands and `registry/skills.json` for capability and validation status.
+ARF is a library of reusable scientific and academic skills; a human researcher reviews final
+scientific conclusions. Read `README.md` for usage and `registry/skills.json` for discovery and
+validation status.
+
+## Skill-first use
+
+- For an ordinary research request, consult the available skill index before choosing a procedure.
+- Match the actual question, inputs and requested result to skill descriptions. Read the selected
+  canonical SKILL.md in full, including method, required inputs, limits and checks, before use.
+- Use the smallest sufficient set of skills; do not activate a role or workflow by default.
+- If no skill is a good fit, say so and answer directly when possible. If a relevant skill cannot
+  be accessed or executed, disclose that distinction; do not claim it was applied.
+- Apply the method to the actual task, use available tools when justified, verify the result, and
+  briefly identify the skills applied and material limitations. Do not add routine version/hash
+  banners, plans, ledgers or reports to ordinary answers unless needed for reproducibility or requested.
 Use the canonical `.agents/skills` and `agents/portable-definitions` sources; regenerate exports
 with `python tools/export.py`. Never edit generated copies as independent sources.
 
