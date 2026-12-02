@@ -1,0 +1,30 @@
+name: Validate scientific reporting
+on:
+  pull_request:
+    paths:
+      - 'tools/report*.py'
+      - 'tools/report_assets/**'
+      - 'tests/test_report*.py'
+      - 'tests/browser_reporting.py'
+      - '.github/workflows/reporting-validation.yml'
+  push:
+    branches: [feature/scientific-reporting-components]
+permissions:
+  contents: read
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/export.py
+      - run: python tools/validate.py
+      - run: python -m unittest discover -s tests -v
+      - run: python benchmarks/run.py
+      - run: python tools/report_component_examples.py --output-dir /tmp/arf-component-reports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scientific-report-examples
+          path: /tmp/arf-component-reports/
