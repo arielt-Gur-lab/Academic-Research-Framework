@@ -3,7 +3,7 @@ name: blast-search-and-interpretation
 description: "Assess supplied BLAST results or plan an authorized BLAST analysis without overstating taxonomy or assay specificity."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Query identity/length, BLAST program/task/version, database/release, parameters,
 ## Expected outputs
 
 Hit assessment with parameters, competing explanations, restricted interpretation, database limitations and next validation steps.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include hit assessment and competing interpretations using sortable hit table. Retain JSON search parameters and hits; native BLAST output. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

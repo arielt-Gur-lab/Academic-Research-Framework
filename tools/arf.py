@@ -459,17 +459,32 @@ def main():
     command.add_argument("operation",choices=sorted(OPERATIONS))
     command.add_argument("input",type=Path)
     command.add_argument("--output",type=Path)
+    command.add_argument("--html",type=Path,help="also create an offline report and same-stem JSON companion at fresh paths")
+    command.add_argument("--synthetic",action="store_true",help="label HTML as synthetic demonstration data")
     args = parser.parse_args()
     try:
         raw = args.input.read_bytes()
         envelope = analyze(args.operation,load_json(raw))
         envelope["raw_input_sha256"] = digest(raw)
+        if args.html:
+            from report import build_report
+            if args.html.exists() or args.html.with_suffix('.json').exists():
+                raise ValueError("report or companion already exists; use fresh paths")
+            if args.output and args.output.resolve() in {args.html.resolve(),args.html.with_suffix('.json').resolve()}:
+                raise ValueError("analysis output and report/companion must use distinct paths")
+            if args.html.suffix.lower() != '.html':
+                raise ValueError("report output must end in .html")
+            build_report([envelope],synthetic=args.synthetic)
         text = json.dumps(envelope,indent=2,ensure_ascii=False,allow_nan=False)+"\n"
         if args.output:
             with args.output.open("x",encoding="utf-8",newline="\n") as handle:
                 handle.write(text)
         else:
             print(text,end="")
+        if args.html:
+            from report import write_report
+            write_report([envelope],args.html,synthetic=args.synthetic,
+                         sources=[{"file":args.input.name,"sha256":digest(raw)}])
         return 0
     except (ValueError,KeyError,TypeError,OSError) as exc:
         print(json.dumps({"status":"ERROR","error":str(exc)}),file=sys.stderr)

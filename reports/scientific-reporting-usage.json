@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-02",
+  "source": "Codex get_usage_limits",
+  "scope": "Account-wide weekly window; not per-chat attribution. Other concurrent activity and rounding can affect deltas.",
+  "plan": "plus",
+  "window_duration_minutes": 10080,
+  "resets_at_unix": 1796833658,
+  "snapshots": [
+    {
+      "checkpoint": "Start of implementation",
+      "used_percent": 23
+    },
+    {
+      "checkpoint": "Audit and initial renderer",
+      "used_percent": 28
+    },
+    {
+      "checkpoint": "Instructions, integration and first tests",
+      "used_percent": 33
+    },
+    {
+      "checkpoint": "Browser verification and independent review",
+      "used_percent": 37
+    },
+    {
+      "checkpoint": "Final checks including whole-word layout",
+      "used_percent": 42
+    }
+  ],
+  "observed_increase_percentage_points": 19,
+  "remaining_percent": 58
+}

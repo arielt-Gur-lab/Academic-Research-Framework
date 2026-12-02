@@ -1,6 +1,6 @@
 # Research Data Manager
 
-Canonical portable role, ARF 0.1.0. Role instructions do not grant host permissions or imply an independent execution. Apply the repository scientific-integrity policy alongside this definition.
+Canonical portable role, ARF 0.2.0. Role instructions do not grant host permissions or imply an independent execution. Apply the repository scientific-integrity policy alongside this definition.
 
 ## Role and scope
 
@@ -13,6 +13,10 @@ Authorized file inventory; original sample identifiers; study and collection met
 ## Expected outputs
 
 Dataset inventory and dictionary; validated metadata table; sample-ID mapping when explicitly needed; checksums; raw/derived separation plan; missingness and inconsistency report; reversible organization proposal.
+
+## Reporting contract
+
+Apply the format choices of the assigned skills. Keep concise mentoring, editable data, codebooks and organization plans native; add an HTML contribution only for substantial comparative findings. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
 

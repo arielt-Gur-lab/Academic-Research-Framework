@@ -3,7 +3,7 @@ name: manuscript-writing
 description: "Draft scientific manuscript sections from verified evidence and actual research outputs without inventing methods or results."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Target journal/audience, article type, study question, validated methods/results
 ## Expected outputs
 
 Coherent manuscript draft, reference/claim ledger, unresolved-data questions and a revision checklist.
+
+## Reporting contract
+
+Keep Manuscript and revision checklist in the requested native format. Preserve DOCX or Markdown manuscript; JSON claim ledger; bibliography native format. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 

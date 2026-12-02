@@ -3,7 +3,7 @@ name: restriction-enzyme-analysis
 description: "Predict restriction recognition sites on local DNA and assess cleavage only when verified definitions and a suitable external engine are available."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ DNA sequence and topology, verified enzyme or supplied motif/cut definitions, st
 ## Expected outputs
 
 Recognition-site table, definition provenance, topology assumptions and assay limitations. Add cuts/fragments only when a suitable external calculation was actually executed and documented.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include recognition sites and documented assay limits using recognition-site map; comparison table. Retain JSON motif parameters/results; CSV sites; native digest output if executed. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

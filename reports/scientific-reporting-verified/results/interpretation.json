@@ -1,0 +1,40 @@
+{
+  "schema": "arf-report-section/1",
+  "title": "Research question, interpretation and next actions",
+  "status": "HUMAN_REVIEW_PENDING",
+  "kind": "interpretation",
+  "provenance": {
+    "source": "explicit synthetic demonstration scenario",
+    "execution": "analysis steps are recorded in execution_log.json"
+  },
+  "notes": [
+    "Question: what sequence changes are present, and what can the supplied literature support?",
+    "The bounded SNV check identifies a synonymous change. This does not establish phenotype. The supplied excerpt does not support field efficacy."
+  ],
+  "tables": [
+    {
+      "caption": "Next actions",
+      "rows": [
+        {
+          "priority": 1,
+          "action": "Review original trace data before accepting ambiguous base calls.",
+          "evidence_status": "UNAVAILABLE"
+        },
+        {
+          "priority": 2,
+          "action": "Obtain the missing study and independently review claim support.",
+          "evidence_status": "UNVERIFIED"
+        },
+        {
+          "priority": 3,
+          "action": "Review reference suitability and experimental controls.",
+          "evidence_status": "HUMAN_REVIEW_PENDING"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "All data in this run are synthetic fixtures; no real assay or publication was validated.",
+    "AB1 decoding, interactive trace/tree viewers, genome-wide primer searches and inferential model fitting were not executed."
+  ]
+}

@@ -3,7 +3,7 @@ name: laboratory-record-management
 description: "Organize and review supplied laboratory records for dated methods, observations, deviations and traceability."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Authorized experiment records, sample identifiers, dates/operators, protocols/ve
 ## Expected outputs
 
 Structured experiment record, linked artifact inventory, missing-information list and auditable correction history.
+
+## Reporting contract
+
+Keep Structured experiment record and correction history in the requested native format. Preserve Markdown or DOCX record; CSV/Excel inventory; JSON changes. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 

@@ -1,0 +1,1405 @@
+{
+  "schema_version": 1,
+  "audit_basis": "All 44 canonical skill and 12 portable agent Expected outputs sections before reporting integration. Original text and hashes are retained below.",
+  "phases": {
+    "1": "Audit and native-format decisions",
+    "2": "Shared renderer and bounded local analysis reports",
+    "3": "Integrated workflows, review/provenance reports and verification",
+    "4": "External-engine presentation extensions only when supported data and renderer capability exist; not an execution claim"
+  },
+  "selection_rule": "HTML is a task-level human-readable companion when filtering, comparison, coordinate inspection or evidence navigation has practical value. Native files and machine-readable contracts remain authoritative.",
+  "entries": [
+    {
+      "kind": "skill",
+      "name": "academic-writing-improvement",
+      "path": ".agents/skills/academic-writing-improvement/SKILL.md",
+      "original_sha256": "57bdc6285d1e69091f4c3dcd40849599b1432992652ffe4b767e1a9277c21a0b",
+      "original_expected_outputs": "Edited passage with concise rationale for meaning-sensitive changes and unresolved scientific questions.",
+      "mode": "native",
+      "human_deliverable": "Markdown or DOCX edited text and rationale",
+      "components": [
+        "revision notes"
+      ],
+      "native_and_structured_companions": [
+        "JSON change ledger"
+      ],
+      "rationale": "A short edit gains little from an interactive report",
+      "phase": 1
+    },
+    {
+      "kind": "skill",
+      "name": "accession-number-validation",
+      "path": ".agents/skills/accession-number-validation/SKILL.md",
+      "original_sha256": "f30232d845520835f9d635c6a379bd0a05e5966fa383feebdd8b8853c23928fc",
+      "original_expected_outputs": "Accession audit table with original identifier, database, version, returned identity, organism/locus comparison and disposition.",
+      "mode": "html",
+      "human_deliverable": "Reference identity and acceptance",
+      "components": [
+        "reference table"
+      ],
+      "native_and_structured_companions": [
+        "JSON records",
+        "CSV accession audit",
+        "original database records"
+      ],
+      "rationale": "Compare multiple versioned records and unresolved identities",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "amino-acid-variant-analysis",
+      "path": ".agents/skills/amino-acid-variant-analysis/SKILL.md",
+      "original_sha256": "05defa8c5f58a3f82305aae5b6a40acddf11a37acadded98d82ccfd917c21d5d",
+      "original_expected_outputs": "Codon-level consequence table, protein position, amino acids, reference mapping, supported classification and uncertainties.",
+      "mode": "html",
+      "human_deliverable": "Codons and consequence classifications",
+      "components": [
+        "codon comparison",
+        "variant map"
+      ],
+      "native_and_structured_companions": [
+        "JSON results",
+        "CSV consequences",
+        "protein FASTA"
+      ],
+      "rationale": "Inspect sample and reference coordinates together",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "blast-search-and-interpretation",
+      "path": ".agents/skills/blast-search-and-interpretation/SKILL.md",
+      "original_sha256": "4b7522235b660b120dfd564cb9561fcfb1e9ef902df3cb8722737db19a7e0284",
+      "original_expected_outputs": "Hit assessment with parameters, competing explanations, restricted interpretation, database limitations and next validation steps.",
+      "mode": "html",
+      "human_deliverable": "Hit assessment and competing interpretations",
+      "components": [
+        "sortable hit table"
+      ],
+      "native_and_structured_companions": [
+        "JSON search parameters and hits",
+        "native BLAST output"
+      ],
+      "rationale": "Compare coverage and identity without hiding competing hits",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "citation-verification",
+      "path": ".agents/skills/citation-verification/SKILL.md",
+      "original_sha256": "89e344208d55b9e3ae84ce462b89abd96e19b1620c739dc4995e5eb8f1545d0b",
+      "original_expected_outputs": "Claim-by-citation matrix with DOI when available, exact short quotation and locator, access level, support classification and suggested corrections.",
+      "mode": "html",
+      "human_deliverable": "Claim support and corrections",
+      "components": [
+        "evidence matrix"
+      ],
+      "native_and_structured_companions": [
+        "JSON claim-source ledger",
+        "CSV matrix"
+      ],
+      "rationale": "Filter unresolved claims while retaining quotations and locators",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "claim-evidence-mapping",
+      "path": ".agents/skills/claim-evidence-mapping/SKILL.md",
+      "original_sha256": "0661c25d184624e68bfc6c637c77d1209744b712b22e8bc98b8d2c8f35d1895f",
+      "original_expected_outputs": "Versioned ledger with claim IDs, evidence IDs, source/DOI or artifact hash, short accessible quotation, support strength, counterevidence and next verification action.",
+      "mode": "html",
+      "human_deliverable": "Claims, counterevidence and actions",
+      "components": [
+        "evidence matrix"
+      ],
+      "native_and_structured_companions": [
+        "JSON versioned ledger",
+        "CSV matrix"
+      ],
+      "rationale": "Trace every claim across supporting and conflicting evidence",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "critical-paper-reading",
+      "path": ".agents/skills/critical-paper-reading/SKILL.md",
+      "original_sha256": "0f6a8b9ecbed34a1566d0b9554cb54e0049f095e2702f09859924c51c8648fd6",
+      "original_expected_outputs": "Structured reading note covering question, design, evidence map, methodological strengths/weaknesses, alternative explanations and prioritized questions.",
+      "mode": "conditional",
+      "human_deliverable": "Evidence and methodological critique",
+      "components": [
+        "evidence matrix",
+        "prioritized findings"
+      ],
+      "native_and_structured_companions": [
+        "Markdown reading note",
+        "JSON evidence ledger"
+      ],
+      "rationale": "HTML helps multi-study comparison; one reading note can remain Markdown",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "data-integrity-validation",
+      "path": ".agents/skills/data-integrity-validation/SKILL.md",
+      "original_sha256": "4325541a66effbbfcb2eb4d16432453cc7258b42242fc1025363dd701393b40b",
+      "original_expected_outputs": "Integrity report with affected original IDs/rows, severity, expected/observed values, hashes, exclusions and a documented correction proposal.",
+      "mode": "html",
+      "human_deliverable": "Affected records, severity and correction proposals",
+      "components": [
+        "filterable issue table"
+      ],
+      "native_and_structured_companions": [
+        "JSON checks and hashes",
+        "CSV affected rows",
+        "original dataset"
+      ],
+      "rationale": "Locate discrepancies while preserving exact identifiers",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "doi-validation",
+      "path": ".agents/skills/doi-validation/SKILL.md",
+      "original_sha256": "b544e5ec09602a1410cfde9db6149bf2311e30d0489be830ce651f2fc0c07be5",
+      "original_expected_outputs": "DOI audit table with supplied and normalized identifier, metadata comparisons, source provenance, status, reasons and unresolved checks.",
+      "mode": "html",
+      "human_deliverable": "DOI metadata and unresolved checks",
+      "components": [
+        "reference table"
+      ],
+      "native_and_structured_companions": [
+        "JSON lookup evidence",
+        "CSV DOI audit"
+      ],
+      "rationale": "Compare metadata status separately from semantic claim support",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "experimental-design-review",
+      "path": ".agents/skills/experimental-design-review/SKILL.md",
+      "original_sha256": "f427af0a0929548c674cecc005a7ad89d479a259b63b01f9e2e750bd9ea081e7",
+      "original_expected_outputs": "Design review with unit/replicate map, control matrix, confounders, analysis compatibility, priority changes and provisional acceptance.",
+      "mode": "html",
+      "human_deliverable": "Units, controls and design limitations",
+      "components": [
+        "control matrix",
+        "design diagram when supported"
+      ],
+      "native_and_structured_companions": [
+        "JSON design and assumptions",
+        "CSV groups/replicates",
+        "Markdown protocol"
+      ],
+      "rationale": "Expose treatment units and missing controls together",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "fasta-quality-control",
+      "path": ".agents/skills/fasta-quality-control/SKILL.md",
+      "original_sha256": "d31764e8cb7ff61a1035acb83a4089450bc26a05352222453c724093a82b62a9",
+      "original_expected_outputs": "Per-record QC summary, file hash, preserved IDs, issues and disposition for downstream use.",
+      "mode": "html",
+      "human_deliverable": "Per-record QC and disposition",
+      "components": [
+        "sequence table",
+        "QC findings"
+      ],
+      "native_and_structured_companions": [
+        "JSON QC",
+        "original FASTA",
+        "derived FASTA only after authorized transformation"
+      ],
+      "rationale": "Inspect ambiguous records without replacing sequence artifacts",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "hypothesis-development",
+      "path": ".agents/skills/hypothesis-development/SKILL.md",
+      "original_sha256": "d8d85d1f5d352c1a841b301822144484f66a1dd755b948f2fd8dfe91b3b2b5ca",
+      "original_expected_outputs": "Hypothesis set, rationale/evidence map, competing explanations, discriminating predictions and initial decision criteria.",
+      "mode": "conditional",
+      "human_deliverable": "Competing hypotheses and discriminating predictions",
+      "components": [
+        "evidence matrix",
+        "decision table"
+      ],
+      "native_and_structured_companions": [
+        "Markdown hypotheses",
+        "JSON evidence and criteria"
+      ],
+      "rationale": "HTML helps comparison of several hypotheses; brief rationale remains Markdown",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "in-silico-pcr",
+      "path": ".agents/skills/in-silico-pcr/SKILL.md",
+      "original_sha256": "a49a7e8d83dd120491689ca5ff31e1dd9d333e36aa64fc310289eb69ba8bb85c",
+      "original_expected_outputs": "Predicted product table, sequence or hash, primer-site coordinates, matching assumptions and unresolved ambiguity.",
+      "mode": "html",
+      "human_deliverable": "Predicted products and matching assumptions",
+      "components": [
+        "primer/product map",
+        "product table"
+      ],
+      "native_and_structured_companions": [
+        "JSON parameters/results",
+        "CSV products",
+        "amplicon FASTA when produced"
+      ],
+      "rationale": "Relate predicted products to template coordinates and orientation",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "laboratory-record-management",
+      "path": ".agents/skills/laboratory-record-management/SKILL.md",
+      "original_sha256": "10f663eda7078df9824972a9df1f344adb4def37884734188975149393a559f5",
+      "original_expected_outputs": "Structured experiment record, linked artifact inventory, missing-information list and auditable correction history.",
+      "mode": "native",
+      "human_deliverable": "Structured experiment record and correction history",
+      "components": [
+        "artifact inventory"
+      ],
+      "native_and_structured_companions": [
+        "Markdown or DOCX record",
+        "CSV/Excel inventory",
+        "JSON changes"
+      ],
+      "rationale": "Preserve the editable laboratory record as the primary artifact",
+      "phase": 1
+    },
+    {
+      "kind": "skill",
+      "name": "manuscript-review",
+      "path": ".agents/skills/manuscript-review/SKILL.md",
+      "original_sha256": "75d7dcbb303ad7a60be1afcf480d1144e4d094024d45d60815283f2eae987b83",
+      "original_expected_outputs": "Review memo, annotated issue list, cross-section consistency findings and unresolved evidence requests.",
+      "mode": "conditional",
+      "human_deliverable": "Prioritized issues and evidence requests",
+      "components": [
+        "finding table",
+        "evidence matrix"
+      ],
+      "native_and_structured_companions": [
+        "Markdown or DOCX review",
+        "JSON issue ledger"
+      ],
+      "rationale": "A long review benefits from severity filters; short feedback does not",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "manuscript-writing",
+      "path": ".agents/skills/manuscript-writing/SKILL.md",
+      "original_sha256": "6639116325a0a2d33884e46cc22aaf475f7aea931ed52fb58c0f85f4c0431b71",
+      "original_expected_outputs": "Coherent manuscript draft, reference/claim ledger, unresolved-data questions and a revision checklist.",
+      "mode": "native",
+      "human_deliverable": "Manuscript and revision checklist",
+      "components": [
+        "claim ledger as optional companion"
+      ],
+      "native_and_structured_companions": [
+        "DOCX or Markdown manuscript",
+        "JSON claim ledger",
+        "bibliography native format"
+      ],
+      "rationale": "The editable manuscript remains the requested deliverable",
+      "phase": 1
+    },
+    {
+      "kind": "skill",
+      "name": "microbial-taxonomy-interpretation",
+      "path": ".agents/skills/microbial-taxonomy-interpretation/SKILL.md",
+      "original_sha256": "dbee1cfbeef5daa3571f19b828cbe05d5f06e8344d82fa59fce0baa2e0434070",
+      "original_expected_outputs": "Qualified identification statement with marker/database context, competing taxa, confidence rationale and unresolved limitations.",
+      "mode": "conditional",
+      "human_deliverable": "Qualified identification and competing taxa",
+      "components": [
+        "comparison table",
+        "evidence matrix"
+      ],
+      "native_and_structured_companions": [
+        "Markdown identification statement",
+        "JSON evidence and parameters"
+      ],
+      "rationale": "HTML helps competing-hit review without implying definitive taxonomy",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "ncbi-database-search",
+      "path": ".agents/skills/ncbi-database-search/SKILL.md",
+      "original_sha256": "5d20ae7531a6121d668d59b84d38fa950a15242e4140de6e9514116c6dd3bde9",
+      "original_expected_outputs": "Search log, candidate records with accession.version and selection rationale, retrieved artifacts and unresolved record-identity questions.",
+      "mode": "html",
+      "human_deliverable": "Candidate records and selection rationale",
+      "components": [
+        "searchable reference table"
+      ],
+      "native_and_structured_companions": [
+        "JSON query log and candidate records",
+        "native GenBank/FASTA"
+      ],
+      "rationale": "Keep accession versions and retrieval boundaries visible",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "nucleotide-variant-analysis",
+      "path": ".agents/skills/nucleotide-variant-analysis/SKILL.md",
+      "original_sha256": "03210b2b41be78ce32f8c5ddf789e715e58a4add4e9ed333b76de0acf2838e65",
+      "original_expected_outputs": "Variant table with sample, reference.version, position/interval, alleles, mapping/quality evidence and unresolved calls.",
+      "mode": "html",
+      "human_deliverable": "Variants, coordinates and unresolved calls",
+      "components": [
+        "variant table",
+        "nucleotide map"
+      ],
+      "native_and_structured_companions": [
+        "JSON results",
+        "CSV variants",
+        "native alignment/read evidence"
+      ],
+      "rationale": "Compare variants and reference coordinates with explicit uncertainty",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "pcr-troubleshooting",
+      "path": ".agents/skills/pcr-troubleshooting/SKILL.md",
+      "original_sha256": "839627b541ecd4bf8ba0f12f496c312c433d4ee54256ce3b1ed5c4fed169315e",
+      "original_expected_outputs": "Troubleshooting matrix linking observation, plausible cause, evidence, missing control, next discriminating step and expected interpretation.",
+      "mode": "html",
+      "human_deliverable": "Ranked diagnostic actions and missing controls",
+      "components": [
+        "troubleshooting table",
+        "decision branches when supplied"
+      ],
+      "native_and_structured_companions": [
+        "JSON observation-cause-action matrix",
+        "Markdown protocol"
+      ],
+      "rationale": "Filter plausible causes and preserve conditional diagnostic logic",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "phylogenetic-analysis",
+      "path": ".agents/skills/phylogenetic-analysis/SKILL.md",
+      "original_sha256": "930e7b1716d62bfb81a6346b22e51119c69089d77e2e47e84fb7dd52c6e68e75",
+      "original_expected_outputs": "Tree files, alignment and provenance, model/support settings, annotated interpretation, sensitivity findings and unresolved branches.",
+      "mode": "external",
+      "human_deliverable": "Tree interpretation and uncertain branches",
+      "components": [
+        "tree visualization only from executed external analysis"
+      ],
+      "native_and_structured_companions": [
+        "Newick/Nexus tree",
+        "alignment FASTA",
+        "JSON settings/support",
+        "SVG/PDF figure"
+      ],
+      "rationale": "A renderer cannot infer a tree; preserve topology and support from actual analysis",
+      "phase": 4
+    },
+    {
+      "kind": "skill",
+      "name": "primer-specificity-validation",
+      "path": ".agents/skills/primer-specificity-validation/SKILL.md",
+      "original_sha256": "4a36d36f1cc74938a2f58ff5c910f85883debb2f85ee7d00bbb551a1f56695af",
+      "original_expected_outputs": "Primer-pair assessment with target evidence, search settings/database date, candidate off-target products, unresolved cases and assay limitations.",
+      "mode": "html",
+      "human_deliverable": "Target and off-target evidence with assay limitations",
+      "components": [
+        "product map",
+        "candidate table"
+      ],
+      "native_and_structured_companions": [
+        "JSON search settings/results",
+        "CSV candidates",
+        "native search output"
+      ],
+      "rationale": "Separate local predictions, search coverage and experimental validation",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "protein-functional-annotation",
+      "path": ".agents/skills/protein-functional-annotation/SKILL.md",
+      "original_sha256": "0b5aab9d1584e2f8b2de4c742d972dd9e25ab8b23c97fff5c7976a51eab70bbe",
+      "original_expected_outputs": "Annotation table with accession/version, evidence type, feature coordinates, source/DOI, support level, contradictions and limitations.",
+      "mode": "html",
+      "human_deliverable": "Feature annotations and evidence levels",
+      "components": [
+        "feature table",
+        "evidence matrix"
+      ],
+      "native_and_structured_companions": [
+        "JSON annotations",
+        "CSV features",
+        "native protein records"
+      ],
+      "rationale": "Review coordinate and evidence consistency across annotations",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "reading-frame-validation",
+      "path": ".agents/skills/reading-frame-validation/SKILL.md",
+      "original_sha256": "2433437db648331ea0afa8f45e2d50424de57120b0435ba303868a2a3d1dae65",
+      "original_expected_outputs": "Frame/translation QC with code, offset, strand, length, stop positions, ambiguous codons and annotation comparison.",
+      "mode": "html",
+      "human_deliverable": "Frame, translation and unresolved annotation",
+      "components": [
+        "codon/translation table"
+      ],
+      "native_and_structured_companions": [
+        "JSON frame checks",
+        "source annotation",
+        "derived protein FASTA when valid"
+      ],
+      "rationale": "Expose strand/code assumptions before interpreting consequences",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "reference-sequence-validation",
+      "path": ".agents/skills/reference-sequence-validation/SKILL.md",
+      "original_sha256": "3beb2a8d1693b859eaf33ebcdf2ab39e9773728c00920b19ea7579efecef8fc2",
+      "original_expected_outputs": "Reference acceptance record with source/version, hash, relevant annotations, suitability rationale and unresolved mismatches.",
+      "mode": "html",
+      "human_deliverable": "Reference suitability and mismatches",
+      "components": [
+        "reference table"
+      ],
+      "native_and_structured_companions": [
+        "JSON acceptance record",
+        "original GenBank/FASTA",
+        "hashes"
+      ],
+      "rationale": "Connect sequence identity, version and annotation acceptance",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "reproducibility-audit",
+      "path": ".agents/skills/reproducibility-audit/SKILL.md",
+      "original_sha256": "4771b9d08f2fb81185fb82b1edafdfbe1aad4e82f5b981b0ec9cc5da686b329a",
+      "original_expected_outputs": "Audit report with artifact manifest, command/environment record, rerun comparison, discrepancies, unresolved dependencies and acceptance decision.",
+      "mode": "html",
+      "human_deliverable": "Execution, discrepancies and dependencies",
+      "components": [
+        "artifact table",
+        "discrepancy matrix"
+      ],
+      "native_and_structured_companions": [
+        "JSON manifest/logs",
+        "native scripts/environment files",
+        "Markdown decision"
+      ],
+      "rationale": "Make actual execution and unavailable dependencies independently inspectable",
+      "phase": 3
+    },
+    {
+      "kind": "skill",
+      "name": "research-code-review",
+      "path": ".agents/skills/research-code-review/SKILL.md",
+      "original_sha256": "0482c8c91a8aa5861a493ad25782529baae77957fc9715b49bcd813f5b745d3d",
+      "original_expected_outputs": "Prioritized review, executed-test evidence, scientific-method concerns, reproducibility gaps and acceptance recommendation.",
+      "mode": "conditional",
+      "human_deliverable": "Prioritized scientific and code findings",
+      "components": [
+        "finding table",
+        "test-evidence table"
+      ],
+      "native_and_structured_companions": [
+        "Markdown review",
+        "JSON findings",
+        "native test logs"
+      ],
+      "rationale": "HTML helps large reviews; inline code comments remain in their native surface",
+      "phase": 3
+    },
+    {
+      "kind": "skill",
+      "name": "research-file-organization",
+      "path": ".agents/skills/research-file-organization/SKILL.md",
+      "original_sha256": "e7653be8f5b6d520eade02690beddd948fe7611d2b42eb6318ef9a9f4aeba77c",
+      "original_expected_outputs": "File inventory, organization plan or authorized reorganized files, path mapping and integrity verification.",
+      "mode": "native",
+      "human_deliverable": "Inventory and reversible path plan",
+      "components": [
+        "file inventory"
+      ],
+      "native_and_structured_companions": [
+        "CSV/Excel inventory",
+        "JSON hashes/path mapping",
+        "Markdown plan"
+      ],
+      "rationale": "File operations and path mappings should remain machine-readable",
+      "phase": 1
+    },
+    {
+      "kind": "skill",
+      "name": "research-gap-identification",
+      "path": ".agents/skills/research-gap-identification/SKILL.md",
+      "original_sha256": "f46206d64e4ce983a9e3da78ee06507a66fcd8af61ef0f52c71d98091d654c8d",
+      "original_expected_outputs": "Gap table with supporting evidence/search boundary, uncertainty, candidate question, value, feasibility and next verification search.",
+      "mode": "html",
+      "human_deliverable": "Research gaps and feasibility",
+      "components": [
+        "evidence/decision table"
+      ],
+      "native_and_structured_companions": [
+        "JSON gap ledger",
+        "CSV candidates",
+        "Markdown rationale"
+      ],
+      "rationale": "Compare evidence boundaries and practical next searches",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "research-progress-review",
+      "path": ".agents/skills/research-progress-review/SKILL.md",
+      "original_sha256": "2c4b1c7093766a47b444371413cd793ace2c30dd04bcbe201505758304e36284",
+      "original_expected_outputs": "Progress report with verified milestones, evidence links, blockers, revised priorities and concrete next acceptance criteria.",
+      "mode": "html",
+      "human_deliverable": "Verified milestones, blockers and next actions",
+      "components": [
+        "milestone table",
+        "evidence links"
+      ],
+      "native_and_structured_companions": [
+        "JSON milestone/evidence ledger",
+        "Markdown short update"
+      ],
+      "rationale": "Review actual research progress without building a framework dashboard",
+      "phase": 3
+    },
+    {
+      "kind": "skill",
+      "name": "research-proposal-development",
+      "path": ".agents/skills/research-proposal-development/SKILL.md",
+      "original_sha256": "3a0dae6072e6fab1218628e9daa1b93b39cd5fc3789895c9d2e4a179f4b09426",
+      "original_expected_outputs": "Proposal draft, aims/design matrix, evidence ledger, feasibility/risk plan and milestone criteria.",
+      "mode": "native",
+      "human_deliverable": "Proposal, aims and feasibility plan",
+      "components": [
+        "aims/design matrix as optional companion"
+      ],
+      "native_and_structured_companions": [
+        "DOCX or Markdown proposal",
+        "JSON evidence",
+        "CSV milestone criteria"
+      ],
+      "rationale": "A proposal is an editable narrative, with optional interactive evidence appendix",
+      "phase": 1
+    },
+    {
+      "kind": "skill",
+      "name": "research-report-generation",
+      "path": ".agents/skills/research-report-generation/SKILL.md",
+      "original_sha256": "6971f9c64708277770cb4795cb49da0a0c9b871d65de696d36036c653e22e2e5",
+      "original_expected_outputs": "Self-contained report, evidence/provenance appendix, unresolved issues and a clear status distinction for each deliverable.",
+      "mode": "html",
+      "human_deliverable": "Integrated findings, limitations and provenance",
+      "components": [
+        "combined scientific sections",
+        "evidence matrix",
+        "methods"
+      ],
+      "native_and_structured_companions": [
+        "JSON report companion",
+        "all native source artifacts",
+        "DOCX/PDF when requested"
+      ],
+      "rationale": "Integrate a research task once instead of creating a report per skill",
+      "phase": 3
+    },
+    {
+      "kind": "skill",
+      "name": "research-task-management",
+      "path": ".agents/skills/research-task-management/SKILL.md",
+      "original_sha256": "640a33e07de634a28772d9133e69fc8941736cbfe6d4f18a5af7d3ef2d86c12f",
+      "original_expected_outputs": "Task plan or authorized tracker update with dependencies, status evidence, acceptance criteria and next actions.",
+      "mode": "native",
+      "human_deliverable": "Task plan and authorized tracker update",
+      "components": [
+        "dependency and acceptance table"
+      ],
+      "native_and_structured_companions": [
+        "Markdown plan or native tracker",
+        "JSON status evidence"
+      ],
+      "rationale": "Task management does not inherently need a standalone HTML report",
+      "phase": 1
+    },
+    {
+      "kind": "skill",
+      "name": "restriction-enzyme-analysis",
+      "path": ".agents/skills/restriction-enzyme-analysis/SKILL.md",
+      "original_sha256": "3adb563011b8c3a8733dd940809fb94a00fa1685662c4159fe20aad939abd6be",
+      "original_expected_outputs": "Recognition-site table, definition provenance, topology assumptions and assay limitations. Add cuts/fragments only when a suitable external calculation was actually executed and documented.",
+      "mode": "html",
+      "human_deliverable": "Recognition sites and documented assay limits",
+      "components": [
+        "recognition-site map",
+        "comparison table"
+      ],
+      "native_and_structured_companions": [
+        "JSON motif parameters/results",
+        "CSV sites",
+        "native digest output if executed"
+      ],
+      "rationale": "Keep motif recognition separate from verified cleavage/fragments",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "sample-metadata-management",
+      "path": ".agents/skills/sample-metadata-management/SKILL.md",
+      "original_sha256": "795727c5730c1e70eebaa88fb8bd4dcc838fff5622c9ccb7f4caf935cd7a85ae",
+      "original_expected_outputs": "Validated metadata table or issue report, codebook, identifier relationship map and change/provenance record.",
+      "mode": "native",
+      "human_deliverable": "Metadata, codebook and ID relationships",
+      "components": [
+        "optional issue table"
+      ],
+      "native_and_structured_companions": [
+        "CSV/Excel metadata",
+        "JSON codebook/change ledger",
+        "Markdown issues"
+      ],
+      "rationale": "The reusable dataset and identifier mapping are primary outputs",
+      "phase": 1
+    },
+    {
+      "kind": "skill",
+      "name": "sanger-ab1-quality-control",
+      "path": ".agents/skills/sanger-ab1-quality-control/SKILL.md",
+      "original_sha256": "299da3a575c4bcd1546aafb9274b05fff15a4de12047aab105b13cf3ba88abc7",
+      "original_expected_outputs": "Trace QC report, retained intervals, quality/mixed-peak findings, derived sequence provenance and unresolved calls.",
+      "mode": "external",
+      "human_deliverable": "Trace quality, retained regions and unresolved calls",
+      "components": [
+        "chromatogram only from decoded channels",
+        "quality and call table"
+      ],
+      "native_and_structured_companions": [
+        "Original AB1",
+        "decoded trace/quality JSON",
+        "derived FASTA",
+        "trim/correction ledger"
+      ],
+      "rationale": "FASTA cannot reconstruct traces; original and proposed calls must remain distinct",
+      "phase": 4
+    },
+    {
+      "kind": "skill",
+      "name": "scientific-literature-search",
+      "path": ".agents/skills/scientific-literature-search/SKILL.md",
+      "original_sha256": "431703d635f92192fa651d5d360d9c0142996dc1a4feba941b86725346bb3ad1",
+      "original_expected_outputs": "Search log, deduplicated candidate bibliography, screening decisions, accessible-source summary and gaps requiring further search.",
+      "mode": "html",
+      "human_deliverable": "Search and screening evidence",
+      "components": [
+        "searchable bibliography",
+        "screening table"
+      ],
+      "native_and_structured_companions": [
+        "JSON query/retrieval log",
+        "CSV screening",
+        "RIS/BibTeX bibliography"
+      ],
+      "rationale": "Filter candidates while preserving reproducible search boundaries",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "scientific-peer-review",
+      "path": ".agents/skills/scientific-peer-review/SKILL.md",
+      "original_sha256": "d2f8779c271605e6b6ef636026255e8d6797b7d0b8b5bb4379ae6e11a9d81753",
+      "original_expected_outputs": "Prioritized review with evidence locations, impact, requested correction, unresolved disagreements and a provisional acceptance recommendation.",
+      "mode": "html",
+      "human_deliverable": "Prioritized findings and required revisions",
+      "components": [
+        "finding table",
+        "evidence matrix"
+      ],
+      "native_and_structured_companions": [
+        "JSON findings",
+        "Markdown or DOCX review letter"
+      ],
+      "rationale": "Navigate severity, evidence locations and unresolved disagreements",
+      "phase": 3
+    },
+    {
+      "kind": "skill",
+      "name": "scientific-presentation",
+      "path": ".agents/skills/scientific-presentation/SKILL.md",
+      "original_sha256": "9cd6f3c30ba51661c6c8392b0d447d29e3c2b91655810316db2ce49eeb429b48",
+      "original_expected_outputs": "Slide/story outline or presentation artifact, speaker notes, source list and an anticipated-question checklist.",
+      "mode": "native",
+      "human_deliverable": "Slides, speaker notes and questions",
+      "components": [
+        "native slide figures"
+      ],
+      "native_and_structured_companions": [
+        "PPTX or requested presentation format",
+        "notes",
+        "source bibliography"
+      ],
+      "rationale": "HTML should not replace an explicitly requested presentation",
+      "phase": 1
+    },
+    {
+      "kind": "skill",
+      "name": "scientific-visualization",
+      "path": ".agents/skills/scientific-visualization/SKILL.md",
+      "original_sha256": "a8e3a7792d031ab96aec0fab28a672c49d8d2719a09c5daad71f7f0cae5f1634",
+      "original_expected_outputs": "Figure artifact, source data/code, reproducibility metadata and a self-contained caption.",
+      "mode": "native",
+      "human_deliverable": "Scientific figure and caption",
+      "components": [
+        "scientific plot from actual data"
+      ],
+      "native_and_structured_companions": [
+        "SVG/PDF/PNG figure",
+        "source CSV/JSON",
+        "plotting code",
+        "caption"
+      ],
+      "rationale": "Publication figures need standalone reproducible artifacts; HTML is optional context",
+      "phase": 1
+    },
+    {
+      "kind": "skill",
+      "name": "sequence-alignment-validation",
+      "path": ".agents/skills/sequence-alignment-validation/SKILL.md",
+      "original_sha256": "25f2597e2a2f35d01c41c3ba4da954575ff8ce4f28de8105add98207cfc8d000",
+      "original_expected_outputs": "Alignment QC, preserved identifier mapping, reference/alignment coordinate map, questionable regions and justified exclusions.",
+      "mode": "html",
+      "human_deliverable": "Alignment QC and coordinate mapping",
+      "components": [
+        "color-coded alignment",
+        "variable-position table"
+      ],
+      "native_and_structured_companions": [
+        "Alignment FASTA",
+        "JSON coordinate map/QC",
+        "CSV exclusions"
+      ],
+      "rationale": "Inspect insertions and reference coordinates without inventing mapping",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "statistical-analysis",
+      "path": ".agents/skills/statistical-analysis/SKILL.md",
+      "original_sha256": "fac50612dde71681bda9c12051aceb8496cece7783060a467ad1141c9aa948b2",
+      "original_expected_outputs": "Analysis script, environment/parameter record, derived results, diagnostics, sensitivity findings and evidence-limited interpretation.",
+      "mode": "html",
+      "human_deliverable": "Results, diagnostics and bounded interpretation",
+      "components": [
+        "result table",
+        "figures from executed analysis"
+      ],
+      "native_and_structured_companions": [
+        "Native analysis code",
+        "CSV results",
+        "JSON parameters/diagnostics",
+        "SVG/PDF figures"
+      ],
+      "rationale": "Inspect estimates and uncertainty; the renderer does not fit statistical models",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "statistical-assumption-validation",
+      "path": ".agents/skills/statistical-assumption-validation/SKILL.md",
+      "original_sha256": "698d458fcaddf4834707f98e0527d69feab11dc7b79d394b764bb5c482024ed7",
+      "original_expected_outputs": "Assumption checklist with evidence, unmet/unknown conditions, likely consequences, defensible alternatives and limits on the conclusion.",
+      "mode": "html",
+      "human_deliverable": "Assumptions, evidence and defensible alternatives",
+      "components": [
+        "assumption matrix"
+      ],
+      "native_and_structured_companions": [
+        "JSON assumption checks",
+        "Markdown analysis plan"
+      ],
+      "rationale": "Distinguish unmet conditions from missing evidence",
+      "phase": 2
+    },
+    {
+      "kind": "skill",
+      "name": "systematic-literature-review",
+      "path": ".agents/skills/systematic-literature-review/SKILL.md",
+      "original_sha256": "c83c9fd46568d5ac7db8253f6f845ed0d995038a5ba41a7f6951e363bc3297fe",
+      "original_expected_outputs": "Protocol, complete search/screening logs, study-level extraction table, selection counts, bias assessment and qualified synthesis.",
+      "mode": "html",
+      "human_deliverable": "Screening, study evidence and synthesis",
+      "components": [
+        "searchable extraction and bias tables"
+      ],
+      "native_and_structured_companions": [
+        "JSON protocol/logs",
+        "CSV extraction/screening",
+        "RIS/BibTeX bibliography",
+        "Markdown protocol"
+      ],
+      "rationale": "Navigate a large evidence base while retaining the complete review records",
+      "phase": 2
+    },
+    {
+      "kind": "agent",
+      "name": "academic-mentor",
+      "path": "agents/portable-definitions/academic-mentor.md",
+      "original_sha256": "c04372db7e817dd8452267b33484e2a3bd95fd1a4ed0b4264d88ef7899d8ff1f",
+      "original_expected_outputs": "Targeted explanation and feedback; explicit reasoning checkpoints; focused practice task or reading plan; progress review; next actions linked to observable learning outcomes.",
+      "mode": "native",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "decision table",
+        "evidence links",
+        "evidence matrix",
+        "evidence/decision table",
+        "milestone table",
+        "native slide figures",
+        "prioritized findings",
+        "revision notes"
+      ],
+      "native_and_structured_companions": [
+        "CSV candidates",
+        "JSON change ledger",
+        "JSON evidence and criteria",
+        "JSON evidence ledger",
+        "JSON gap ledger",
+        "JSON milestone/evidence ledger",
+        "Markdown hypotheses",
+        "Markdown rationale",
+        "Markdown reading note",
+        "Markdown short update",
+        "PPTX or requested presentation format",
+        "notes",
+        "source bibliography"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "critical-paper-reading",
+        "academic-writing-improvement",
+        "hypothesis-development",
+        "research-progress-review",
+        "research-gap-identification",
+        "scientific-presentation"
+      ]
+    },
+    {
+      "kind": "agent",
+      "name": "bioinformatics-specialist",
+      "path": "agents/portable-definitions/bioinformatics-specialist.md",
+      "original_sha256": "880013b21f22fd2e10248872b38e2bf86c69c2859e784e1c14eb898d2c0b07ac",
+      "original_expected_outputs": "QC findings; derived alignments or variant tables as applicable; explicit coordinate maps and reference provenance; commands and versions; parameterized results; interpretation with uncertainty and limitations.",
+      "mode": "html",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "QC findings",
+        "chromatogram only from decoded channels",
+        "codon comparison",
+        "codon/translation table",
+        "color-coded alignment",
+        "comparison table",
+        "evidence matrix",
+        "feature table",
+        "nucleotide map",
+        "quality and call table",
+        "recognition-site map",
+        "reference table",
+        "searchable reference table",
+        "sequence table",
+        "sortable hit table",
+        "tree visualization only from executed external analysis",
+        "variable-position table",
+        "variant map",
+        "variant table"
+      ],
+      "native_and_structured_companions": [
+        "Alignment FASTA",
+        "CSV accession audit",
+        "CSV consequences",
+        "CSV exclusions",
+        "CSV features",
+        "CSV sites",
+        "CSV variants",
+        "JSON QC",
+        "JSON acceptance record",
+        "JSON annotations",
+        "JSON coordinate map/QC",
+        "JSON evidence and parameters",
+        "JSON frame checks",
+        "JSON motif parameters/results",
+        "JSON query log and candidate records",
+        "JSON records",
+        "JSON results",
+        "JSON search parameters and hits",
+        "JSON settings/support",
+        "Markdown identification statement",
+        "Newick/Nexus tree",
+        "Original AB1",
+        "SVG/PDF figure",
+        "alignment FASTA",
+        "decoded trace/quality JSON",
+        "derived FASTA",
+        "derived FASTA only after authorized transformation",
+        "derived protein FASTA when valid",
+        "hashes",
+        "native BLAST output",
+        "native GenBank/FASTA",
+        "native alignment/read evidence",
+        "native digest output if executed",
+        "native protein records",
+        "original FASTA",
+        "original GenBank/FASTA",
+        "original database records",
+        "protein FASTA",
+        "source annotation",
+        "trim/correction ledger"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "ncbi-database-search",
+        "accession-number-validation",
+        "blast-search-and-interpretation",
+        "fasta-quality-control",
+        "sanger-ab1-quality-control",
+        "sequence-alignment-validation",
+        "nucleotide-variant-analysis",
+        "amino-acid-variant-analysis",
+        "reading-frame-validation",
+        "reference-sequence-validation",
+        "restriction-enzyme-analysis",
+        "microbial-taxonomy-interpretation",
+        "protein-functional-annotation",
+        "phylogenetic-analysis"
+      ]
+    },
+    {
+      "kind": "agent",
+      "name": "evidence-validator",
+      "path": "agents/portable-definitions/evidence-validator.md",
+      "original_sha256": "60b6ebbc77e7dd062a05b29a57e2b2893df00958bf390adfff9383e2f833a7c5",
+      "original_expected_outputs": "Claim-to-source table with DOI status, metadata match, access level, short exact supporting or conflicting quotation and locator; support classification; unresolved verification issues.",
+      "mode": "html",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "evidence matrix",
+        "reference table"
+      ],
+      "native_and_structured_companions": [
+        "CSV DOI audit",
+        "CSV accession audit",
+        "CSV matrix",
+        "JSON acceptance record",
+        "JSON claim-source ledger",
+        "JSON lookup evidence",
+        "JSON records",
+        "JSON versioned ledger",
+        "hashes",
+        "original GenBank/FASTA",
+        "original database records"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "doi-validation",
+        "citation-verification",
+        "claim-evidence-mapping",
+        "accession-number-validation",
+        "reference-sequence-validation"
+      ]
+    },
+    {
+      "kind": "agent",
+      "name": "experimental-designer",
+      "path": "agents/portable-definitions/experimental-designer.md",
+      "original_sha256": "e81f976d69fb53985cb928aa1c969c76328674d01b19a1ec09823e6cb064a9aa",
+      "original_expected_outputs": "Design review; explicit experimental unit and estimand; control rationale; replication/randomization/blinding plan; confounder register; feasibility and decision criteria; unresolved design choices.",
+      "mode": "html",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "aims/design matrix as optional companion",
+        "assumption matrix",
+        "control matrix",
+        "decision table",
+        "design diagram when supported",
+        "evidence matrix"
+      ],
+      "native_and_structured_companions": [
+        "CSV groups/replicates",
+        "CSV milestone criteria",
+        "DOCX or Markdown proposal",
+        "JSON assumption checks",
+        "JSON design and assumptions",
+        "JSON evidence",
+        "JSON evidence and criteria",
+        "Markdown analysis plan",
+        "Markdown hypotheses",
+        "Markdown protocol"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "hypothesis-development",
+        "experimental-design-review",
+        "statistical-assumption-validation",
+        "research-proposal-development"
+      ]
+    },
+    {
+      "kind": "agent",
+      "name": "literature-researcher",
+      "path": "agents/portable-definitions/literature-researcher.md",
+      "original_sha256": "b7e284e0049f75562d6a7dfafbea407fa957bd5e2ec5d03af8cd850c7f856b60",
+      "original_expected_outputs": "Search log with database, exact query, filters and timestamp; deduplicated candidate table; screening decisions; primary-source links and identifiers; evidence map; retrieval and coverage limitations.",
+      "mode": "html",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "evidence matrix",
+        "evidence/decision table",
+        "prioritized findings",
+        "screening table",
+        "searchable bibliography",
+        "searchable extraction and bias tables",
+        "searchable reference table"
+      ],
+      "native_and_structured_companions": [
+        "CSV candidates",
+        "CSV extraction/screening",
+        "CSV screening",
+        "JSON evidence ledger",
+        "JSON gap ledger",
+        "JSON protocol/logs",
+        "JSON query log and candidate records",
+        "JSON query/retrieval log",
+        "Markdown protocol",
+        "Markdown rationale",
+        "Markdown reading note",
+        "RIS/BibTeX bibliography",
+        "native GenBank/FASTA"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "scientific-literature-search",
+        "systematic-literature-review",
+        "critical-paper-reading",
+        "research-gap-identification",
+        "ncbi-database-search"
+      ]
+    },
+    {
+      "kind": "agent",
+      "name": "molecular-biology-specialist",
+      "path": "agents/portable-definitions/molecular-biology-specialist.md",
+      "original_sha256": "43378ba40ffa3f22f51df680d1ef24b9758fe1b6861f5f045a936cd7c83f0330",
+      "original_expected_outputs": "Primer and assay assessment; predicted specificity and in-silico amplification findings when actually computed; control and inhibition assessment; ranked troubleshooting hypotheses; validation plan with unresolved issues.",
+      "mode": "html",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "candidate table",
+        "comparison table",
+        "control matrix",
+        "decision branches when supplied",
+        "design diagram when supported",
+        "primer/product map",
+        "product map",
+        "product table",
+        "recognition-site map",
+        "reference table",
+        "troubleshooting table"
+      ],
+      "native_and_structured_companions": [
+        "CSV candidates",
+        "CSV groups/replicates",
+        "CSV products",
+        "CSV sites",
+        "JSON acceptance record",
+        "JSON design and assumptions",
+        "JSON motif parameters/results",
+        "JSON observation-cause-action matrix",
+        "JSON parameters/results",
+        "JSON search settings/results",
+        "Markdown protocol",
+        "amplicon FASTA when produced",
+        "hashes",
+        "native digest output if executed",
+        "native search output",
+        "original GenBank/FASTA"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "primer-specificity-validation",
+        "in-silico-pcr",
+        "pcr-troubleshooting",
+        "restriction-enzyme-analysis",
+        "reference-sequence-validation",
+        "experimental-design-review"
+      ]
+    },
+    {
+      "kind": "agent",
+      "name": "reproducibility-auditor",
+      "path": "agents/portable-definitions/reproducibility-auditor.md",
+      "original_sha256": "cb49fcfda7b5db862108317a9ca38d6bd22e638fe30eb3e2b17c26a7fc91a782",
+      "original_expected_outputs": "Provenance audit; rerun commands and actual logs; input/output hashes; discrepancy table; dependency/security observations; reproducibility classification and missing components.",
+      "mode": "html",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "artifact table",
+        "discrepancy matrix",
+        "filterable issue table",
+        "finding table",
+        "reference table",
+        "test-evidence table"
+      ],
+      "native_and_structured_companions": [
+        "CSV affected rows",
+        "JSON acceptance record",
+        "JSON checks and hashes",
+        "JSON findings",
+        "JSON manifest/logs",
+        "Markdown decision",
+        "Markdown review",
+        "hashes",
+        "native scripts/environment files",
+        "native test logs",
+        "original GenBank/FASTA",
+        "original dataset"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "reproducibility-audit",
+        "research-code-review",
+        "reference-sequence-validation",
+        "data-integrity-validation"
+      ]
+    },
+    {
+      "kind": "agent",
+      "name": "research-data-manager",
+      "path": "agents/portable-definitions/research-data-manager.md",
+      "original_sha256": "f23743089affeee2230f27e48482f405bd3f3e168027e37a357e6085e5cbc5b7",
+      "original_expected_outputs": "Dataset inventory and dictionary; validated metadata table; sample-ID mapping when explicitly needed; checksums; raw/derived separation plan; missingness and inconsistency report; reversible organization proposal.",
+      "mode": "native",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "artifact inventory",
+        "dependency and acceptance table",
+        "file inventory",
+        "filterable issue table",
+        "optional issue table"
+      ],
+      "native_and_structured_companions": [
+        "CSV affected rows",
+        "CSV/Excel inventory",
+        "CSV/Excel metadata",
+        "JSON changes",
+        "JSON checks and hashes",
+        "JSON codebook/change ledger",
+        "JSON hashes/path mapping",
+        "JSON status evidence",
+        "Markdown issues",
+        "Markdown or DOCX record",
+        "Markdown plan",
+        "Markdown plan or native tracker",
+        "original dataset"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "laboratory-record-management",
+        "sample-metadata-management",
+        "research-file-organization",
+        "data-integrity-validation",
+        "research-task-management"
+      ]
+    },
+    {
+      "kind": "agent",
+      "name": "research-director",
+      "path": "agents/portable-definitions/research-director.md",
+      "original_sha256": "1a8df52a0a708462c64c16988581732f519dddb0a02ccce7a1b3eead12d2dccc",
+      "original_expected_outputs": "A task plan with named acceptance criteria; artifact and delegation log; evidence-status summary; conflict register; integrated report; prioritized next actions and explicit human-review gate.",
+      "mode": "html",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "combined scientific sections",
+        "dependency and acceptance table",
+        "evidence links",
+        "evidence matrix",
+        "evidence/decision table",
+        "methods",
+        "milestone table"
+      ],
+      "native_and_structured_companions": [
+        "CSV candidates",
+        "CSV matrix",
+        "DOCX/PDF when requested",
+        "JSON gap ledger",
+        "JSON milestone/evidence ledger",
+        "JSON report companion",
+        "JSON status evidence",
+        "JSON versioned ledger",
+        "Markdown plan or native tracker",
+        "Markdown rationale",
+        "Markdown short update",
+        "all native source artifacts"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "research-task-management",
+        "research-progress-review",
+        "research-gap-identification",
+        "research-report-generation",
+        "claim-evidence-mapping"
+      ]
+    },
+    {
+      "kind": "agent",
+      "name": "scientific-reviewer",
+      "path": "agents/portable-definitions/scientific-reviewer.md",
+      "original_sha256": "5fe6cb454d09439ca2070a11dcb6ca9f1af7640e4766557c3c7f50ef5bb13dd7",
+      "original_expected_outputs": "Prioritized review with evidence locators; unsupported or overstated claims; alternative explanations; methodological limitations; required versus optional revisions; contradiction log.",
+      "mode": "html",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "control matrix",
+        "design diagram when supported",
+        "evidence matrix",
+        "finding table",
+        "prioritized findings"
+      ],
+      "native_and_structured_companions": [
+        "CSV groups/replicates",
+        "CSV matrix",
+        "JSON design and assumptions",
+        "JSON evidence ledger",
+        "JSON findings",
+        "JSON issue ledger",
+        "JSON versioned ledger",
+        "Markdown or DOCX review",
+        "Markdown or DOCX review letter",
+        "Markdown protocol",
+        "Markdown reading note"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "scientific-peer-review",
+        "critical-paper-reading",
+        "manuscript-review",
+        "claim-evidence-mapping",
+        "experimental-design-review"
+      ]
+    },
+    {
+      "kind": "agent",
+      "name": "scientific-writer",
+      "path": "agents/portable-definitions/scientific-writer.md",
+      "original_sha256": "46471fd22ae964b67fd3199672772f7efe91c3df26d1576c80077de92b509599",
+      "original_expected_outputs": "Structured manuscript, abstract, proposal or report; citation-to-claim traceability; explicit limitations; unresolved evidence markers; revision response where requested.",
+      "mode": "conditional",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "aims/design matrix as optional companion",
+        "claim ledger as optional companion",
+        "combined scientific sections",
+        "evidence matrix",
+        "finding table",
+        "methods",
+        "native slide figures",
+        "revision notes"
+      ],
+      "native_and_structured_companions": [
+        "CSV matrix",
+        "CSV milestone criteria",
+        "DOCX or Markdown manuscript",
+        "DOCX or Markdown proposal",
+        "DOCX/PDF when requested",
+        "JSON change ledger",
+        "JSON claim ledger",
+        "JSON claim-source ledger",
+        "JSON evidence",
+        "JSON issue ledger",
+        "JSON report companion",
+        "Markdown or DOCX review",
+        "PPTX or requested presentation format",
+        "all native source artifacts",
+        "bibliography native format",
+        "notes",
+        "source bibliography"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "manuscript-writing",
+        "manuscript-review",
+        "research-report-generation",
+        "research-proposal-development",
+        "scientific-presentation",
+        "academic-writing-improvement",
+        "citation-verification"
+      ]
+    },
+    {
+      "kind": "agent",
+      "name": "statistical-analyst",
+      "path": "agents/portable-definitions/statistical-analyst.md",
+      "original_sha256": "55e7ac256a8e57ccd5fba059e10d80e82eeaf9eca1e9094e58e8ae3554053f74",
+      "original_expected_outputs": "Analysis plan; data and assumption checks; documented model and diagnostics; effect sizes and uncertainty; multiplicity treatment; reproducible code and figures; interpretation bounded to design.",
+      "mode": "html",
+      "human_deliverable": "Task-level synthesis of assigned skill outputs; preserve requested native deliverables",
+      "components": [
+        "assumption matrix",
+        "figures from executed analysis",
+        "filterable issue table",
+        "result table",
+        "scientific plot from actual data"
+      ],
+      "native_and_structured_companions": [
+        "CSV affected rows",
+        "CSV results",
+        "JSON assumption checks",
+        "JSON checks and hashes",
+        "JSON parameters/diagnostics",
+        "Markdown analysis plan",
+        "Native analysis code",
+        "SVG/PDF figures",
+        "SVG/PDF/PNG figure",
+        "caption",
+        "original dataset",
+        "plotting code",
+        "source CSV/JSON"
+      ],
+      "rationale": "Combine relevant skill contributions in one research-task report when comparison, evidence navigation or coordinate inspection adds value; keep concise advice and editable source artifacts native.",
+      "phase": 3,
+      "assigned_skills": [
+        "statistical-assumption-validation",
+        "statistical-analysis",
+        "scientific-visualization",
+        "data-integrity-validation"
+      ]
+    }
+  ]
+}

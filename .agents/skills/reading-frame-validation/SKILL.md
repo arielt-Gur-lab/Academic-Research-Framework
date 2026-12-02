@@ -3,7 +3,7 @@ name: reading-frame-validation
 description: "Check whether a supplied coding sequence and annotation support the intended reading frame and translation."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Sequence, complete/partial CDS status, reference annotation, strand, codon start
 ## Expected outputs
 
 Frame/translation QC with code, offset, strand, length, stop positions, ambiguous codons and annotation comparison.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include frame, translation and unresolved annotation using codon/translation table. Retain JSON frame checks; source annotation; derived protein FASTA when valid. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

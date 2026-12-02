@@ -1,0 +1,29 @@
+{
+  "framework_version": "0.1.0",
+  "operation": "summary",
+  "input_sha256": "ba628190f6e0cb40fea08fb7a47f33bed087c79622657798e94501735ba8e7b9",
+  "parameters": {
+    "values": [
+      1.2,
+      1.11,
+      0.8,
+      1.5,
+      1.3
+    ],
+    "units": "synthetic response units"
+  },
+  "result": {
+    "status": "DESCRIPTIVE_ONLY",
+    "findings": [],
+    "n": 5,
+    "mean": 1.182,
+    "median": 1.2,
+    "sample_sd": 0.25810850431553006,
+    "minimum": 0.8,
+    "maximum": 1.5,
+    "limitation": "Descriptive numbers; no independence, model assumptions, confidence interval or hypothesis test asserted"
+  },
+  "result_sha256": "6e682e6f765ee89c6ef8d87f1daee9aba7abe0d6a4c64e69b3f0a9e3eb867a3e",
+  "human_review": "pending",
+  "raw_input_sha256": "75f584af5e469b2b8e2767b34041e3b324cebd4dca8971a5eefcaf536428246b"
+}

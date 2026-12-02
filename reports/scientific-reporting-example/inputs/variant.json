@@ -1,0 +1,11 @@
+{
+  "reference_id": "synthetic-cds-001.1",
+  "reference_sequence": "ATGGCTTTT",
+  "sample_id": "001",
+  "position": 6,
+  "reference_allele": "T",
+  "alternate_allele": "C",
+  "cds_start": 1,
+  "strand": "+",
+  "genetic_code": 1
+}

@@ -3,7 +3,7 @@ name: accession-number-validation
 description: "Validate accession syntax, database identity and record/version consistency before using a sequence or annotation."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Original accession strings, expected database/organism/locus, supplied records a
 ## Expected outputs
 
 Accession audit table with original identifier, database, version, returned identity, organism/locus comparison and disposition.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include reference identity and acceptance using reference table. Retain JSON records; CSV accession audit; original database records. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

@@ -1,5 +1,5 @@
-ARF version: 0.1.0
-Canonical SHA-256: 926d42b420f5351b79eab75ccf75dc1ea75800d6124daad3e8f735c3faa404b0
+ARF version: 0.2.0
+Canonical SHA-256: ce3336c8a713a6f8ba1e906563f1a7c89445f851180a329c7b2c5682afcbb2bf
 Generated snapshot; no automatic synchronization.
 
 # Complete portable skill library
@@ -49,7 +49,7 @@ name: academic-writing-improvement
 description: "Improve scientific English and argument clarity while preserving the author's evidence, meaning and uncertainty."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -70,6 +70,10 @@ Original text, intended audience/journal, desired edit depth, terminology prefer
 ## Expected outputs
 
 Edited passage with concise rationale for meaning-sensitive changes and unresolved scientific questions.
+
+## Reporting contract
+
+Keep Markdown or DOCX edited text and rationale in the requested native format. Preserve JSON change ledger. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 
@@ -99,7 +103,7 @@ name: accession-number-validation
 description: "Validate accession syntax, database identity and record/version consistency before using a sequence or annotation."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -120,6 +124,10 @@ Original accession strings, expected database/organism/locus, supplied records a
 ## Expected outputs
 
 Accession audit table with original identifier, database, version, returned identity, organism/locus comparison and disposition.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include reference identity and acceptance using reference table. Retain JSON records; CSV accession audit; original database records. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -149,7 +157,7 @@ name: amino-acid-variant-analysis
 description: "Evaluate coding consequences of nucleotide variants using a validated CDS, frame and genetic code."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -170,6 +178,10 @@ Reference accession.version, annotated CDS boundaries/strand, genetic code, codo
 ## Expected outputs
 
 Codon-level consequence table, protein position, amino acids, reference mapping, supported classification and uncertainties.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include codons and consequence classifications using codon comparison; variant map. Retain JSON results; CSV consequences; protein FASTA. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -195,11 +207,161 @@ These acceptance scenarios are not execution claims; actual results belong in fr
 ---
 
 ---
+name: assay-user-experience-design
+description: "Translate intended users and use environments into measurable assay-product requirements, an action sequence and interpretable result states before choosing chemistry."
+license: MIT
+metadata:
+  version: "0.2.0"
+  priority: "P2"
+  provenance: "original-arf"
+---
+
+# assay-user-experience-design
+
+## Required inputs
+
+Intended user, sample, decision, use environment, result states and constraints on actions, equipment, electricity, measurement, time, storage and cost. Record missing values as unknown. Users may be trained operators, laboratory staff or lay users; do not assume a home-use setting.
+
+## Method
+
+1. Turn each requested property into a requirement ID with target, hard/preferred status, rationale, measurement method and evidence status. Separate analytical accuracy from usability and downstream phenotype interpretation.
+2. Storyboard the full path from opening the package through sampling, activation, waiting, reading and disposal. Count all user manipulations; do not hide pipetting, extra transfers, heating or cap changes inside one numbered instruction. State whether packaging/disposal count toward the user's action limit and report both the operational and complete counts.
+3. Work backward from that path to device functions: built-in collection volume, reagent release, timing, mixing, containment and readout. A smartphone, powered heater or reader violates a strict no-external-equipment target unless the user changes it.
+4. Define valid positive/negative, quantitative or categorical outputs according to the intended assay, plus invalid/indeterminate states. Distinguish transport/reagent controls from adequate sample and successful detection. For a biallelic genotyping example, include A/A, A/B and B/B; absent allele signals must not silently become a genotype call. Do not impose genotype outputs on other assays.
+5. Plan observation with intended users: action errors, completion, interpretation agreement, ambiguous outputs and invalid handling. Adapt to the readout (for example faint lines, reader errors or numeric thresholds). Specify candidate pass criteria before testing; do not invent usability results.
+
+An optional worked brief is `references/instrument-free-genotyping.md` in the repository/package root or embedded ChatGPT core. Read it only for that example. User type, action count, equipment, time, readout and cost must come from the current request, not the example.
+
+## Expected outputs
+
+Requirement matrix; complete action map; result legend including invalid states; failure/recovery map; planned usability evaluation and assumptions requiring user input.
+
+## Verification and tools
+
+Trace each requirement to a feature and measurable acceptance criterion. Use a table or mock-up when it resolves ambiguity; label untested interfaces as concepts. Use actual available tools and keep execution records. Apply `interactive-scientific-reporting` for substantial comparisons while preserving structured source tables.
+
+## Failure and escalation
+
+Expose conflicts such as four mandatory manipulations against a three-action limit. Missing assay controls prevent a reliable result legend, even when flow appears normal. Continue independent design work while identifying the missing decision.
+
+## Limitations
+
+An intuitive storyboard does not establish usability, analytical validity, shelf life or consumer readiness. An analytical output alone does not establish a downstream clinical, functional or sensory outcome.
+
+## Test cases
+
+Positive: a concept records sampling, activation and readout plus separate package/disposal actions and marks all as untested. Negative: a nominal three-step test hides measured liquid transfers and an external heater; reject the claimed requirement fit.
+
+These scenarios define acceptance behavior, not executed product validation.
+
+
+---
+
+---
+name: biosensor-development
+description: "Develop biological recognition and signal-transduction concepts for biosensors, selecting suitable receptor, reporter and readout mechanisms with explicit specificity, sensitivity and controls."
+license: MIT
+metadata:
+  version: "0.2.0"
+  priority: "P2"
+  provenance: "original-arf"
+---
+
+# biosensor-development
+
+## Required inputs
+
+Target/analyte and variants; matrix; concentration/copy range; candidate recognition and reporter mechanisms; readout and operating constraints; evidence and target-reference status.
+
+## Method
+
+1. Separate target recognition, transduction/signal gain, capture and intended readout. Draw the molecular species and relevant transport paths needed for a signal; distinguish target amplification, reporter amplification and concentration/enrichment when applicable.
+2. Compare relevant recognition mechanisms such as antibody/antigen binding, aptamers, enzymes or nucleic-acid hybridization. Assess affinity, cross-reactivity, kinetics and matrix effects under actual operating conditions. If single-base discrimination is required, evaluate mismatch selectivity and verified reference/nearby variation; do not invent sequences. Genetic specificity is irrelevant to a non-genetic analyte unless the mechanism actually requires it.
+3. Select transduction and readout against the current product requirements: optical, electrochemical, fluorescent, colorimetric or other supported mechanisms. Powered readers are acceptable when permitted. For AuNP/LFA specifically assess conjugate release, aggregation, nonspecific retention, background, flow and lot variation; establish why reporter accumulation indicates the intended analyte. AuNP/LFA is an option, not the default.
+4. Plan target levels around the decision range, no-target and cross-reactive targets, matrix blanks and interference. Separate analytical discrimination, readout threshold and invalid-rate criteria. Include saturation/hook effects or competitive capture when relevant. For genotyping specifically add both homozygotes, heterozygotes and asymmetric allele signals.
+5. Map instrument/reagent, sample adequacy and detection-process controls to the failures each detects. A transport control alone does not establish target availability or recognition success. Tie readout to the intended qualitative, quantitative or categorical output and invalid states; include a genotype legend only for genotyping.
+
+## Expected outputs
+
+Mechanism diagram; recognition/readout alternatives; evidence-linked signal budget; control-to-failure matrix; candidate validation design and decision thresholds labeled provisional.
+
+## Verification and tools
+
+Use `technology-feasibility-assessment` for architecture selection and `molecular-assay-development` for sample/genotype validation. Verify sources and units; record actual tools and calculations. Use `interactive-scientific-reporting` for substantial comparisons and preserve native evidence tables.
+
+## Failure and escalation
+
+Block specificity claims if recognition is inferred only from reporter output, or if mechanism-specific selectivity/background controls are absent. Report the unresolved matrix/performance gap when only defined or purified targets have been studied.
+
+## Limitations
+
+A transducer's apparent sensitivity does not establish complete-assay detection limits, intended-matrix performance or downstream interpretation. A concept is not a validated sensor.
+
+## Test cases
+
+Positive: two allele channels are evaluated on all three genotypes and low-input invalids. Negative: interpret AuNP aggregation in saliva as a specific SNP signal without matrix/nonspecific controls; reject the inference.
+
+These scenarios define acceptance behavior, not executed product validation.
+
+
+---
+
+---
+name: biotechnology-prototyping
+description: "Turn a biotechnology product hypothesis into staged prototypes with measurable go/no-go gates, separate reference testing and explicit evidence required before integrated or intended-user claims."
+license: MIT
+metadata:
+  version: "0.2.0"
+  priority: "P2"
+  provenance: "original-arf"
+---
+
+# biotechnology-prototyping
+
+## Required inputs
+
+Product requirements; architecture candidates; evidence and uncertainty register; available materials, resources and permissions; reference-assay plan and intended decision.
+
+## Method
+
+1. Select the uncertainty most likely to invalidate the product, not simply the easiest component to demonstrate. Define each gate with input, comparison, measurement, acceptance criterion, failure consequence and required evidence.
+2. Adapt stages to the product: biological function under controlled conditions; realistic inputs and use environment; subsystem integration; manufacture/lot variation and storage; intended-user evaluation. Define the relevant performance measure at each stage. Do not require genomic samples, genotyping or fluidics for products that do not use them.
+3. Keep reference/characterization testing parallel and independent of the product mechanism. Confirm relevant biological/material identity and functional output before interpreting apparent success; retain reference disagreements, failures and invalid outputs.
+4. Challenge the mechanism-specific failure modes early: for example loss of activity in an enzyme reagent, analyte interference in a biosensor, or allele dropout in genotyping. Select examples that match the actual use case, not a fixed SNP checklist.
+5. Set decision thresholds before seeing results, with justification and uncertainty. Include replicates appropriate to donor, lot, device and operator effects rather than counting all repeats as independent samples. Use `experimental-design-review` for design and statistical handoff.
+6. Map failures to redesign, alternate architecture, further evidence or stop. Do not advance a claimed integrated performance by averaging away a hard-constraint failure. Identify any change in product requirements for the user's decision.
+
+## Expected outputs
+
+Milestone table; prototype scope and interfaces; reference/controls plan; measurable gates; resource estimates; risk-reduction rationale; evidence-status and decision log.
+
+## Verification and tools
+
+Use available calculations and project tools with provenance; do not record simulated milestones as executed. Use `research-proposal-development` for the consolidated proposal and `interactive-scientific-reporting` for substantial decision/evidence comparisons.
+
+## Failure and escalation
+
+Mark a gate BLOCKED/UNRESOLVED when required evidence is missing, and FAILED when measured performance misses its predefined criterion. Continue independent preparation, but do not represent the next-stage product as validated.
+
+## Limitations
+
+A staged plan is not a working prototype. Accelerated storage observations alone do not prove a room-temperature shelf-life claim without an appropriate model and confirmation. Planning does not authorize human studies or procurement.
+
+## Test cases
+
+Positive: an enzyme kit separates activity, six-month storage, manufacturing-lot and reconstitution gates; a powered reader remains allowed when the brief permits it. Negative: successful synthetic-target detection bypasses realistic matrix, integration and usability gates; reject the completion claim. Genotyping-specific gates apply only to that use case.
+
+These scenarios define acceptance behavior, not executed product validation.
+
+
+---
+
+---
 name: blast-search-and-interpretation
 description: "Assess supplied BLAST results or plan an authorized BLAST analysis without overstating taxonomy or assay specificity."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -220,6 +382,10 @@ Query identity/length, BLAST program/task/version, database/release, parameters,
 ## Expected outputs
 
 Hit assessment with parameters, competing explanations, restricted interpretation, database limitations and next validation steps.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include hit assessment and competing interpretations using sortable hit table. Retain JSON search parameters and hits; native BLAST output. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -249,7 +415,7 @@ name: citation-verification
 description: "Check whether cited primary sources support specific manuscript or report statements, including quotations and context."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -267,9 +433,15 @@ Claim text with stable IDs, cited references/DOIs, accessible source passages or
 3. Extract a short exact supporting passage only if accessible; retain its locator. Mark abstract-only access explicitly and avoid presenting it as full-text verification.
 4. Classify supported, partially supported, contradicted, unsupported or inaccessible. Explain each judgment and propose a narrower statement where warranted.
 
+For Consensus-derived citations, carry the discovery URL separately from the original source URL/DOI. Verify citation identity independently, then inspect the actual supporting passage and its context. A generated answer, Meter classification or linked citation is not a verified claim; even a displayed grounding quote needs source/locator verification. Mark unverifiable wording UNVERIFIED rather than reconstructing it from a summary.
+
 ## Expected outputs
 
 Claim-by-citation matrix with DOI when available, exact short quotation and locator, access level, support classification and suggested corrections.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include claim support and corrections using evidence matrix. Retain JSON claim-source ledger; CSV matrix. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -299,7 +471,7 @@ name: claim-evidence-mapping
 description: "Build a traceable claim-to-evidence ledger for scientific synthesis, proposals or disputed research conclusions."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -317,9 +489,15 @@ Atomic claims, source records, direct observations or computational outputs, unc
 3. Map supporting and opposing evidence; preserve organism, assay, reference version, effect direction and conditions. Record evidence dependence to avoid double-counting reused datasets.
 4. Identify unsupported leaps, incompatible scope and contradictory findings. Resolve by checking original evidence, not by counting agent agreement.
 
+Keep Consensus discovery provenance (query/result URL, mode and access date) separate from primary evidence (paper/version, DOI, accessible passage and locator). Classify its generated synthesis as interpretation until checked against the cited studies. The same study retrieved from Consensus, PubMed and a review remains one evidence unit; Meter votes are not additional experiments or pooled effect estimates. Retain conflicting papers even when the generated answer omits them.
+
 ## Expected outputs
 
 Versioned ledger with claim IDs, evidence IDs, source/DOI or artifact hash, short accessible quotation, support strength, counterevidence and next verification action.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include claims, counterevidence and actions using evidence matrix. Retain JSON versioned ledger; CSV matrix. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -349,7 +527,7 @@ name: critical-paper-reading
 description: "Critically read a supplied scientific paper, tracing its question, methods, results and limitations to original evidence."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -371,9 +549,15 @@ Paper identity/version, accessible full text or declared excerpt, research purpo
 
 Structured reading note covering question, design, evidence map, methodological strengths/weaknesses, alternative explanations and prioritized questions.
 
+## Reporting contract
+
+Use HTML when multi-record comparison or evidence navigation adds value; a short narrative remains Markdown. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include evidence and methodological critique using evidence matrix; prioritized findings. Retain Markdown reading note; JSON evidence ledger. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
+
 ## Verification and tools
 
 Check at least the decisive original figure/table and method rather than relying on abstract wording. Include DOI and a short exact supporting quote when accessible.
+
+For a paper found through Consensus, retain its discovery link but appraise the original paper/version. Treat generated takeaways, study labels and citation-grounding excerpts as pointers to inspect in context. Record whether access is metadata-only, abstract, partial text or full text, including missing figures/supplements; a full-text badge does not demonstrate that you inspected them. Compare claimed assay performance with the actual sample preparation, instruments, readout and validation population. Do not quote a generated summary as an author's words.
 
 ## Failure and escalation
 
@@ -397,7 +581,7 @@ name: data-integrity-validation
 description: "Validate research files and metadata for identifier preservation, schema consistency, missingness and traceability before downstream analysis."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -418,6 +602,10 @@ Original files, expected schema, identifier rules, units, missing-value conventi
 ## Expected outputs
 
 Integrity report with affected original IDs/rows, severity, expected/observed values, hashes, exclusions and a documented correction proposal.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include affected records, severity and correction proposals using filterable issue table. Retain JSON checks and hashes; CSV affected rows; original dataset. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -447,7 +635,7 @@ name: doi-validation
 description: "Validate supplied DOIs and publication metadata when checking a bibliography or source identity; does not establish scientific claim support."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -469,9 +657,15 @@ Supplied DOI, expected title/authors/year, source citation, and permission for p
 
 DOI audit table with supplied and normalized identifier, metadata comparisons, source provenance, status, reasons and unresolved checks.
 
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include doi metadata and unresolved checks using reference table. Retain JSON lookup evidence; CSV DOI audit. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
+
 ## Verification and tools
 
 Use the repository's `doi` operation for supported offline normalization/metadata comparisons. Registry fixtures test logic only; they do not demonstrate a live lookup. Verify any replacement candidate independently.
+
+A DOI returned by Consensus is a candidate identifier. Retain its discovery provenance, then check it against the registration record and original publication as above; a Consensus paper card or generated bibliography is not authoritative DOI validation.
 
 For a supported offline check, run `python tools/arf.py analyze OP input.json --output fresh.json` from the ARF repository root, replacing OP with the operation named below and using its documented input schema. Inspect CLI help and existing fixtures; do not guess fields. In a host without these tools, disclose that execution is unavailable.
 
@@ -497,7 +691,7 @@ name: experimental-design-review
 description: "Review experimental designs for interpretable comparisons, controls, biological replication, confounding and feasibility."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -518,6 +712,10 @@ Hypotheses, organism/system, interventions, outcomes, experimental units, alloca
 ## Expected outputs
 
 Design review with unit/replicate map, control matrix, confounders, analysis compatibility, priority changes and provisional acceptance.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include units, controls and design limitations using control matrix; design diagram when supported. Retain JSON design and assumptions; CSV groups/replicates; Markdown protocol. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -547,7 +745,7 @@ name: fasta-quality-control
 description: "Inspect DNA FASTA files for structural, alphabet, identifier and length problems before analysis."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -568,6 +766,10 @@ Original FASTA file, expected molecule type, identifier convention and any expli
 ## Expected outputs
 
 Per-record QC summary, file hash, preserved IDs, issues and disposition for downstream use.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include per-record qc and disposition using sequence table; QC findings. Retain JSON QC; original FASTA; derived FASTA only after authorized transformation. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -597,7 +799,7 @@ name: hypothesis-development
 description: "Turn a research question or observation into testable hypotheses with competing explanations and discriminating predictions."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -618,6 +820,10 @@ Observed evidence, research system, question, plausible mechanisms, constraints 
 ## Expected outputs
 
 Hypothesis set, rationale/evidence map, competing explanations, discriminating predictions and initial decision criteria.
+
+## Reporting contract
+
+Use HTML when multi-record comparison or evidence navigation adds value; a short narrative remains Markdown. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include competing hypotheses and discriminating predictions using evidence matrix; decision table. Retain Markdown hypotheses; JSON evidence and criteria. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -647,7 +853,7 @@ name: in-silico-pcr
 description: "Predict bounded PCR products on supplied local sequences and report orientation, coordinates and ambiguity."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -668,6 +874,10 @@ Forward/reverse primers exactly as supplied, both written 5′→3′, reference
 ## Expected outputs
 
 Predicted product table, sequence or hash, primer-site coordinates, matching assumptions and unresolved ambiguity.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include predicted products and matching assumptions using primer/product map; product table. Retain JSON parameters/results; CSV products; amplicon FASTA when produced. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -693,11 +903,66 @@ These acceptance scenarios are not execution claims; actual results belong in fr
 ---
 
 ---
+name: interactive-scientific-reporting
+description: "Present executed research results and evidence in an offline interactive HTML report when comparisons, coordinate inspection or evidence navigation add practical value."
+license: MIT
+metadata:
+  version: "0.2.0"
+  priority: "P1"
+  provenance: "original-arf"
+---
+
+# interactive-scientific-reporting
+
+## Required inputs
+
+Research question and audience; executed analysis results with parameters and provenance; native scientific artifacts; evidence status and limitations; requested output language and format. A result envelope is not proof of the scientific correctness of its analysis.
+
+## Method
+
+1. Choose HTML for substantive record comparison, sequence/coordinate inspection or navigable evidence. Keep short answers in Markdown, editable manuscripts in DOCX/Markdown, presentations in their requested format and datasets in CSV/Excel or native scientific formats. Do not build a framework dashboard.
+2. Combine relevant skills into one research-task report; create separate reports only for independently useful deliverables. Lead with findings and limitations, then evidence and methods. Keep observations, predictions, interpretations and unresolved questions distinct.
+3. Render existing structured results with the shared renderer; do not recompute scientific conclusions in presentation code. Use tables for records and claim-source matrices; use coordinate diagrams only with explicit mapping. Preserve sample IDs, accession versions, strands, reading frames and units. Distinguish original calls from proposed corrections, predicted specificity from experimental validation, and recognition sites from verified cleavage.
+4. Use actual trace channels for chromatograms, an executed tree for phylogeny and actual model output for statistical figures. Missing inputs or unsupported viewers stay UNAVAILABLE/NOT TESTED. Never reconstruct traces from FASTA, infer a tree for decoration or invent values to fill a component.
+5. Keep raw artifacts and machine-readable results beside the report. Use restrained scientific styling, readable tables, expandable methods, print-friendly layout and RTL when requested. Default to concise scientific English. Reports must work offline without a web server, CDN or telemetry.
+
+## Expected outputs
+
+An actual HTML research report when supported, its JSON companion preserving source result envelopes, unchanged native scientific artifacts, and a verification record distinguishing executed checks from unavailable checks. No standalone report is required for every contributing skill.
+
+## Verification and tools
+
+From the ARF root, run `python tools/report.py result1.json result2.json --output fresh.html --title "Research findings"` to combine supported `arf.analyze` envelopes, existing report companions or supplied `arf-report-section/1` records. The renderer writes a same-stem JSON companion and refuses existing destinations. For a supported calculation, `python tools/arf.py analyze OP input.json --output fresh-result.json --html fresh-report.html` generates the result and report together. Inspect `--help` and the input schema before execution. Both commands accept `--synthetic` for labeled synthetic demonstration data; the report command accepts `--lang he` for RTL layout (it does not translate English interface labels).
+
+For literature, design, progress or review material not produced by `arf.analyze`, supply an `arf-report-section/1` JSON object with `title`, `status`, `kind` (`observations`, `predictions`, `interpretation` or `unresolved`) and nonempty `provenance`. Optional `notes` and `limitations` are string arrays; `tables` contains objects with `caption`, optional `columns` and `rows` of field/value objects. Missing values may be `null` and remain unresolved. Preserve source locators, evidence status and uncertainty as table columns. Do not fabricate native result hashes or imply that supplied provenance is independently authenticated. See `documentation/scientific-reporting.md` for the complete supported presentation boundary.
+
+Compare displayed results with structured values, exact identifiers, coordinates and evidence statuses. Open the actual file in a browser, inspect screenshots, exercise filtering/sorting, check offline behavior and inspect print layout. Record unperformed checks as NOT TESTED. A valid file or matching hash does not prove scientific validity.
+
+In portable ChatGPT, use the same selection and integrity rules. Local commands are examples, not available tools. If the environment cannot create or inspect HTML, return the available Markdown/native results and explicitly state which generation or verification step could not be performed.
+
+## Failure and escalation
+
+Stop affected rendering on malformed results or inconsistent hashes/mapping; preserve the error and original input. Do not silently overwrite prior results. Missing engines, source access or original traces must remain visible and must not be relabeled as passed checks. A renderer error does not invalidate an otherwise preserved analysis result.
+
+## Limitations
+
+This skill presents evidence; it does not run BLAST, decode AB1, infer phylogenies, fit statistical models or certify experimental outcomes. The current renderer does not render external chromatograms, tree viewers, arbitrary figures or decision-tree diagrams. Keep those external artifacts native and describe their availability in a supplied section; do not call them rendered. Scientific conclusions remain subject to human review.
+
+## Test cases
+
+Positive: an executed SNV result retains sample `001`, its reference version, codon and coordinate convention in HTML and JSON. Negative: a missing trace reader produces an explicit NOT TESTED limitation rather than a fabricated chromatogram. A blocked variant must remain blocked in the report, and a synthetic example must remain labeled as synthetic.
+
+These scenarios define acceptance behavior; execution evidence belongs in test and visual-verification records.
+
+
+---
+
+---
 name: laboratory-record-management
 description: "Organize and review supplied laboratory records for dated methods, observations, deviations and traceability."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -718,6 +983,10 @@ Authorized experiment records, sample identifiers, dates/operators, protocols/ve
 ## Expected outputs
 
 Structured experiment record, linked artifact inventory, missing-information list and auditable correction history.
+
+## Reporting contract
+
+Keep Structured experiment record and correction history in the requested native format. Preserve Markdown or DOCX record; CSV/Excel inventory; JSON changes. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 
@@ -747,7 +1016,7 @@ name: manuscript-review
 description: "Review a manuscript for scientific coherence, claim support, reporting completeness and consistency across sections."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -768,6 +1037,10 @@ Manuscript/version, figures/tables/supplements, underlying evidence as available
 ## Expected outputs
 
 Review memo, annotated issue list, cross-section consistency findings and unresolved evidence requests.
+
+## Reporting contract
+
+Use HTML when multi-record comparison or evidence navigation adds value; a short narrative remains Markdown. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include prioritized issues and evidence requests using finding table; evidence matrix. Retain Markdown or DOCX review; JSON issue ledger. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -797,7 +1070,7 @@ name: manuscript-writing
 description: "Draft scientific manuscript sections from verified evidence and actual research outputs without inventing methods or results."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -818,6 +1091,10 @@ Target journal/audience, article type, study question, validated methods/results
 ## Expected outputs
 
 Coherent manuscript draft, reference/claim ledger, unresolved-data questions and a revision checklist.
+
+## Reporting contract
+
+Keep Manuscript and revision checklist in the requested native format. Preserve DOCX or Markdown manuscript; JSON claim ledger; bibliography native format. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 
@@ -847,7 +1124,7 @@ name: microbial-taxonomy-interpretation
 description: "Interpret microbial taxonomic evidence from markers, similarity searches or phylogenies without equating similarity with definitive identification."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -868,6 +1145,10 @@ Organism context, marker/locus, original sequence quality, reference/database ve
 ## Expected outputs
 
 Qualified identification statement with marker/database context, competing taxa, confidence rationale and unresolved limitations.
+
+## Reporting contract
+
+Use HTML when multi-record comparison or evidence navigation adds value; a short narrative remains Markdown. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include qualified identification and competing taxa using comparison table; evidence matrix. Retain Markdown identification statement; JSON evidence and parameters. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -893,11 +1174,112 @@ These acceptance scenarios are not execution claims; actual results belong in fr
 ---
 
 ---
+name: microfluidic-system-design
+description: "Plan active or passive microfluidic transport, reagent sequencing and thermal interfaces in biological devices under explicit volume, timing, materials and operating constraints."
+license: MIT
+metadata:
+  version: "0.2.0"
+  priority: "P2"
+  provenance: "original-arf"
+---
+
+# microfluidic-system-design
+
+## Required inputs
+
+User-action map; sample/reagent properties and volumes or ranges; assay timing/temperature requirements; channel architecture; containment, manufacturing, storage and power constraints.
+
+## Method
+
+1. Draw reservoirs, flow paths, splitting, mixing, valves, reaction zones, readout and waste. Account for delivered volume, dead volume, retained fluid, evaporation and input routed to controls; do not assume the entire input reaches every channel.
+2. Identify drive and sequencing mechanisms appropriate to the requirements: capillarity, pumps, user pressure, preloaded release or passive timing. Powered actuation is acceptable when allowed. Examine relevant fluid viscosity, bubbles, input retention, wetting variation, clogging, orientation and incomplete activation; do not assume saliva or swabs.
+3. Define interfaces between input preparation, reagent delivery/rehydration, reaction zones and the intended output or detection interface. Assess adsorption, fouling, carryover and wetted-material compatibility where relevant. A fluid-transport demonstration alone does not establish integrated biological function.
+4. If thermal control is needed, compare permitted powered, passive or chemical heating/cooling. Map activation, warm-up, hold and cool-down to process requirements. Evaluate ambient range, gradients, volume, heat loss, containment and failure indication. Distinguish development instrumentation from equipment included in the final product; instrument-free operation is required only if the current brief says so.
+5. Plan sealed operation, backflow prevention and waste containment, especially when amplification is present. List reagent-contact materials, storage barriers and compatibility evidence required before integration.
+6. Define bench acceptance measures for volume balance, routing, timing, temperature profile, leakage and readout under intended-use variation. Keep unmeasured geometry/performance assumptions visible.
+
+## Expected outputs
+
+Fluidic/thermal schematic; volume and timing budgets; reagent/interface table; failure-mode map; testable subsystem acceptance criteria and missing physical data.
+
+## Verification and tools
+
+Use dimensional calculations or simulation only with available tools and stated material/geometry assumptions. Preserve model inputs and execution status. Use `product-cost-optimization` for fabrication tradeoffs and `interactive-scientific-reporting` for meaningful comparisons.
+
+## Failure and escalation
+
+Flag a candidate as unresolved when the selected active/passive sequencing, thermal profile, material compatibility or adequate delivery lacks support. For an amplified assay, do not claim sealed operation when its protocol requires opening after amplification.
+
+## Limitations
+
+A schematic or idealized calculation does not validate manufacturing yield, shelf life, heat safety or sample robustness. Internal chemical heating is a subsystem to verify, not an automatic solution to no electricity.
+
+## Test cases
+
+Positive: a pumped protein sensor evaluates adsorption, dead volume and timing with its allowed pump. Negative: a split-channel cartridge assigns the entire input to two independent channels simultaneously; reject the mass balance. A separate SNP example may evaluate per-allele delivery but is not the default.
+
+These scenarios define acceptance behavior, not executed product validation.
+
+
+---
+
+---
+name: molecular-assay-development
+description: "Develop molecular assay strategies from specimen preparation through detection or quantification, including mechanism-specific controls and comparison with a separate reference method; add genotype calling only when relevant."
+license: MIT
+metadata:
+  version: "0.2.0"
+  priority: "P1"
+  provenance: "original-arf"
+---
+
+# molecular-assay-development
+
+## Required inputs
+
+Intended use and reportable analyte/output; target identity and relevant interferents; sample/collection format; concentration range; candidate chemistry; reference method/evidence; product/resource constraints. For sequence-dependent assays add reference version, strand and variants; for protein or biochemical assays add relevant molecular form, binding/activity and reference material information.
+
+## Method
+
+1. Define qualitative, quantitative or categorical result and analytical unit before selecting chemistry, including invalid/indeterminate states. For a biallelic diploid locus specifically distinguish A/A, A/B and B/B. Do not equate an analytical result with an unsupported downstream phenotype or functional claim.
+2. Map collection, release, purification or inhibitor tolerance, target accessibility, recognition, signal generation and readout. Check compatibility between stages; preparation may inhibit the reaction, alter protein conformation or destabilize the reporter.
+3. Evaluate relevant direct, enzymatic or amplified mechanisms against the same requirements. Include activation, temperature/time, containment and transfers. Avoid sequence/probe design until chemistry and target-reference gates justify it; no amplification route is mandatory.
+4. Validate target identity and reference material suitability. For sequence-dependent assays use `reference-sequence-validation` and Bioinformatics Specialist to resolve strand, context, variation and off-target candidates. For other analytes use the appropriate identity/form/activity evidence. Missing identity blocks the affected detailed design, not unrelated platform comparisons.
+5. Design controls for sample adequacy, recovery, inhibition/detection failure, specificity and contamination. Challenge low input, background and interfering compounds. Genotyping additionally requires all genotype classes, allele imbalance and dropout. Predefine conflicting/weak signal and invalid handling.
+6. Keep the reference track separate: choose an independently justified method, blinded comparisons and discrepancy adjudication. Report appropriate agreement or bias/precision, invalid fraction, repeatability and low-input performance with denominators and uncertainty. Do not discard invalids to inflate agreement or count repeated measures as independent samples.
+7. Stage evaluation from characterized materials to realistic intended specimens, matrix and integrated device. Record untested transitions, using `experimental-design-review` for replication and sample-size rationale.
+
+## Expected outputs
+
+Sample-to-answer assay map; target/reference specification; control and result-interpretation tables (genotype calling only when relevant); staged analytical validation plan; evidence gaps and reference-comparison design.
+
+## Verification and tools
+
+Use only available sequence/analysis engines, distinguish computed predictions from wet-lab observations, and retain source provenance and parameters. No universal buffer, probe, temperature or incubation recipe should be invented to fill missing evidence. Apply `interactive-scientific-reporting` to substantial comparative outputs.
+
+## Failure and escalation
+
+Stop definitive results when required sample, target or detection controls are unresolved. Escalate incompatible chemistry, unknown reference identity, uncontrolled contamination and reference disagreements rather than selecting the preferred answer.
+
+## Limitations
+
+Analytical agreement does not establish clinical or sensory prediction, user performance, storage stability or regulatory suitability. Research planning does not authorize human sampling.
+
+## Test cases
+
+Positive: a low-input apparent A/A call with inadequate sample control becomes invalid pending reference comparison. Negative: a visible pathogen test is described as validated human heterozygote discrimination; reject that transfer.
+
+These scenarios define acceptance behavior, not executed product validation.
+
+
+---
+
+---
 name: ncbi-database-search
 description: "Find and retrieve relevant public NCBI records for an explicitly defined organism, gene or accession question."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -918,6 +1300,10 @@ Question, target database, organism/taxid when known, locus/identifier, search c
 ## Expected outputs
 
 Search log, candidate records with accession.version and selection rationale, retrieved artifacts and unresolved record-identity questions.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include candidate records and selection rationale using searchable reference table. Retain JSON query log and candidate records; native GenBank/FASTA. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -947,7 +1333,7 @@ name: nucleotide-variant-analysis
 description: "Describe nucleotide differences against a validated reference while preserving strand, positions and uncertainty."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -968,6 +1354,10 @@ Sample sequence/read evidence, reference accession.version and sequence, alignme
 ## Expected outputs
 
 Variant table with sample, reference.version, position/interval, alleles, mapping/quality evidence and unresolved calls.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include variants, coordinates and unresolved calls using variant table; nucleotide map. Retain JSON results; CSV variants; native alignment/read evidence. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -997,7 +1387,7 @@ name: pcr-troubleshooting
 description: "Diagnose reported PCR failure or unexpected bands using experimental evidence and prioritized control-based explanations."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1018,6 +1408,10 @@ Assay purpose, supplied primers, target context, protocol/reagent history, gel/q
 ## Expected outputs
 
 Troubleshooting matrix linking observation, plausible cause, evidence, missing control, next discriminating step and expected interpretation.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include ranked diagnostic actions and missing controls using troubleshooting table; decision branches when supplied. Retain JSON observation-cause-action matrix; Markdown protocol. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1047,7 +1441,7 @@ name: phylogenetic-analysis
 description: "Plan, run with available vetted engines, or review a phylogenetic analysis with alignment, model and support checks."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1068,6 +1462,10 @@ Homologous sequences and IDs, provenance, taxon sampling, outgroup rationale, al
 ## Expected outputs
 
 Tree files, alignment and provenance, model/support settings, annotated interpretation, sensitivity findings and unresolved branches.
+
+## Reporting contract
+
+Use HTML only when actual externally produced data and a suitable viewer are available; unavailable visualization remains NOT TESTED. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include tree interpretation and uncertain branches using tree visualization only from executed external analysis. Retain Newick/Nexus tree; alignment FASTA; JSON settings/support; SVG/PDF figure. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1097,7 +1495,7 @@ name: primer-specificity-validation
 description: "Evaluate whether supplied PCR primers are plausibly specific in a declared biological and database context."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1118,6 +1516,10 @@ Exact supplied primers in 5′→3′ orientation, target accession/version and 
 ## Expected outputs
 
 Primer-pair assessment with target evidence, search settings/database date, candidate off-target products, unresolved cases and assay limitations.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include target and off-target evidence with assay limitations using product map; candidate table. Retain JSON search settings/results; CSV candidates; native search output. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1143,11 +1545,60 @@ These acceptance scenarios are not execution claims; actual results belong in fr
 ---
 
 ---
+name: product-cost-optimization
+description: "Estimate and reduce biotechnology product material and manufacturing costs with explicit scale, currency, yield and performance tradeoffs; distinguish bill of materials from price and total development cost."
+license: MIT
+metadata:
+  version: "0.2.0"
+  priority: "P2"
+  provenance: "original-arf"
+---
+
+# product-cost-optimization
+
+## Required inputs
+
+Architecture/BOM, costing unit (kit, device, batch, dose, test or another declared unit), usage per unit, procurement scale, pack sizes, dated quotations or documented estimates, currency/date and target scope: materials, finished goods, selling price or development budget.
+
+## Method
+
+1. Derive the BOM from the actual architecture: biological active materials/reagents, carriers or substrates, physical parts, consumables, controls, storage barriers and packaging. For an assay this may include collection devices, reporters and membranes; omit irrelevant categories rather than assuming every product is a test cartridge. Keep unknown prices unknown and distinguish optional from required components.
+2. Convert package price and usable quantity into cost per declared product unit, with minimum order, expiry/waste, overfill and process yield assumptions. Do not substitute cost per test for cost per kit. Prevent double counting waste or yield already included in a finished component price.
+3. Report material BOM separately from assembly, QC/release testing, failed units, shipping, tooling amortization, overhead, development and taxes. Compare the user's materials target to the matching subtotal; disclose other cost categories without redefining the target.
+4. Record currency, exchange-rate source/date when conversion is used, purchasing scale and quote date. A paper's reported dollar cost is an attributed historical estimate, not a current local quote or a shekel target pass.
+5. Model low/central/high estimates and volume/yield sensitivity. Optimize high-contribution components while carrying changes in sensitivity, invalid rate, stability, manufacturability and user actions back to their acceptance gates.
+
+## Expected outputs
+
+Traceable BOM table; scoped subtotals; scale and uncertainty scenarios; cost drivers; proposed changes with performance tradeoffs and unresolved vendor data.
+
+## Verification and tools
+
+Use available spreadsheet or local calculation tools, retaining source prices, equations and units. Verify current prices/rates from authorized sources when needed; no purchase is implied. Use `interactive-scientific-reporting` for comparative tables and keep machine-readable costs.
+
+## Failure and escalation
+
+Do not claim the cost target is met if material items, scale or yield assumptions are missing. Reject optimizations that remove necessary controls without a replacement failure-detection strategy.
+
+## Limitations
+
+A BOM estimate is neither a supplier commitment nor commercial viability. Research-use pricing may not describe manufacturing costs; volume pricing may not apply to prototypes.
+
+## Test cases
+
+Positive: a $12 enzyme-kit BOM uses the requested per-kit denominator and exposes unknown packaging cost. Negative: a historical $7 assay cost is called under 20 ILS without matched scope or dated conversion; reject the claim. Currencies and ceilings come from the request, not these examples.
+
+These scenarios define acceptance behavior, not executed product validation.
+
+
+---
+
+---
 name: protein-functional-annotation
 description: "Evaluate protein function from validated sequences, curated records, domains and primary experimental evidence."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1168,6 +1619,10 @@ Protein sequence/identifier/version, organism, query coverage, supplied annotati
 ## Expected outputs
 
 Annotation table with accession/version, evidence type, feature coordinates, source/DOI, support level, contradictions and limitations.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include feature annotations and evidence levels using feature table; evidence matrix. Retain JSON annotations; CSV features; native protein records. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1197,7 +1652,7 @@ name: reading-frame-validation
 description: "Check whether a supplied coding sequence and annotation support the intended reading frame and translation."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1218,6 +1673,10 @@ Sequence, complete/partial CDS status, reference annotation, strand, codon start
 ## Expected outputs
 
 Frame/translation QC with code, offset, strand, length, stop positions, ambiguous codons and annotation comparison.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include frame, translation and unresolved annotation using codon/translation table. Retain JSON frame checks; source annotation; derived protein FASTA when valid. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1247,7 +1706,7 @@ name: reference-sequence-validation
 description: "Verify that a proposed reference is identifiable, versioned and biologically appropriate for the planned sequence analysis."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1268,6 +1727,10 @@ Reference accession.version or local provenance, sequence/hash, organism/strain/
 ## Expected outputs
 
 Reference acceptance record with source/version, hash, relevant annotations, suitability rationale and unresolved mismatches.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include reference suitability and mismatches using reference table. Retain JSON acceptance record; original GenBank/FASTA; hashes. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1297,7 +1760,7 @@ name: reproducibility-audit
 description: "Audit whether a computational research result can be traced and rerun from its inputs, methods, software and reference versions."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -1318,6 +1781,10 @@ Input/output artifacts, commands or scripts, environment/dependency records, ref
 ## Expected outputs
 
 Audit report with artifact manifest, command/environment record, rerun comparison, discrepancies, unresolved dependencies and acceptance decision.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include execution, discrepancies and dependencies using artifact table; discrepancy matrix. Retain JSON manifest/logs; native scripts/environment files; Markdown decision. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1345,7 +1812,7 @@ name: research-code-review
 description: "Review research code for scientific correctness, data handling, reproducibility and meaningful verification."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -1366,6 +1833,10 @@ Code/version/diff, scientific method specification, sample inputs, expected outp
 ## Expected outputs
 
 Prioritized review, executed-test evidence, scientific-method concerns, reproducibility gaps and acceptance recommendation.
+
+## Reporting contract
+
+Use HTML when multi-record comparison or evidence navigation adds value; a short narrative remains Markdown. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include prioritized scientific and code findings using finding table; test-evidence table. Retain Markdown review; JSON findings; native test logs. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1395,7 +1866,7 @@ name: research-file-organization
 description: "Organize research files with explicit inventories, provenance and reversible mappings while protecting original data."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -1416,6 +1887,10 @@ Authorized directory scope, current inventory, project/sample identifiers, desir
 ## Expected outputs
 
 File inventory, organization plan or authorized reorganized files, path mapping and integrity verification.
+
+## Reporting contract
+
+Keep Inventory and reversible path plan in the requested native format. Preserve CSV/Excel inventory; JSON hashes/path mapping; Markdown plan. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 
@@ -1445,7 +1920,7 @@ name: research-gap-identification
 description: "Identify defensible research gaps from a mapped body of evidence rather than from unsupported claims of novelty."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -1467,9 +1942,15 @@ Research scope, completed search log, evidence map, competing findings, methodol
 
 Gap table with supporting evidence/search boundary, uncertainty, candidate question, value, feasibility and next verification search.
 
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include research gaps and feasibility using evidence/decision table. Retain JSON gap ledger; CSV candidates; Markdown rationale. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
+
 ## Verification and tools
 
 Check the strongest novelty statement against current primary literature and record what was inaccessible. A missing search hit is not proof no work exists.
+
+Consensus may generate candidate gaps or surface adjacent mechanisms; use `references/consensus-literature-discovery.md` from the ARF root when doing so. Challenge every candidate with alternative terminology, relevant subject databases and backward/forward citation searches. An empty ranked result set, sparse generated gap matrix or absent Meter cannot establish novelty. Bound statements to the searches actually executed and the studies actually screened.
 
 Use actual available tools and retain execution records. For supported offline operations, inspect `python tools/arf.py --help` and the documented input schema from the ARF repository root. Do not substitute an imagined calculation or tool run.
 
@@ -1495,7 +1976,7 @@ name: research-progress-review
 description: "Assess current research progress against evidence-based milestones and produce a prioritized, feasible next-action plan."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -1516,6 +1997,10 @@ Project aims, dated milestones, completed artifacts/results, current tasks/resou
 ## Expected outputs
 
 Progress report with verified milestones, evidence links, blockers, revised priorities and concrete next acceptance criteria.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include verified milestones, blockers and next actions using milestone table; evidence links. Retain JSON milestone/evidence ledger; Markdown short update. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1545,7 +2030,7 @@ name: research-proposal-development
 description: "Develop an evidence-based research proposal with testable aims, feasible design, risks and measurable milestones."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -1566,6 +2051,10 @@ Research question, funder/format constraints, available evidence, resources/time
 ## Expected outputs
 
 Proposal draft, aims/design matrix, evidence ledger, feasibility/risk plan and milestone criteria.
+
+## Reporting contract
+
+Keep Proposal, aims and feasibility plan in the requested native format. Preserve DOCX or Markdown proposal; JSON evidence; CSV milestone criteria. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 
@@ -1595,7 +2084,7 @@ name: research-report-generation
 description: "Assemble a research report from traceable evidence, executed analyses and explicit limitations."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -1616,6 +2105,10 @@ Reporting purpose/audience, source artifacts, evidence/claim ledger, actual exec
 ## Expected outputs
 
 Self-contained report, evidence/provenance appendix, unresolved issues and a clear status distinction for each deliverable.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include integrated findings, limitations and provenance using combined scientific sections; evidence matrix; methods. Retain JSON report companion; all native source artifacts; DOCX/PDF when requested. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1645,7 +2138,7 @@ name: research-task-management
 description: "Convert a research objective or status update into trackable tasks with scientific acceptance criteria and dependencies."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -1666,6 +2159,10 @@ Research objective, existing task list, evidence/status artifacts, priorities, r
 ## Expected outputs
 
 Task plan or authorized tracker update with dependencies, status evidence, acceptance criteria and next actions.
+
+## Reporting contract
+
+Keep Task plan and authorized tracker update in the requested native format. Preserve Markdown plan or native tracker; JSON status evidence. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 
@@ -1695,7 +2192,7 @@ name: restriction-enzyme-analysis
 description: "Predict restriction recognition sites on local DNA and assess cleavage only when verified definitions and a suitable external engine are available."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1716,6 +2213,10 @@ DNA sequence and topology, verified enzyme or supplied motif/cut definitions, st
 ## Expected outputs
 
 Recognition-site table, definition provenance, topology assumptions and assay limitations. Add cuts/fragments only when a suitable external calculation was actually executed and documented.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include recognition sites and documented assay limits using recognition-site map; comparison table. Retain JSON motif parameters/results; CSV sites; native digest output if executed. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1745,7 +2246,7 @@ name: sample-metadata-management
 description: "Validate and maintain research sample metadata while preserving exact identifiers and experimental relationships."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -1766,6 +2267,10 @@ Original sample sheet, schema/codebook, sample-ID rules, biological/technical re
 ## Expected outputs
 
 Validated metadata table or issue report, codebook, identifier relationship map and change/provenance record.
+
+## Reporting contract
+
+Keep Metadata, codebook and ID relationships in the requested native format. Preserve CSV/Excel metadata; JSON codebook/change ledger; Markdown issues. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 
@@ -1795,7 +2300,7 @@ name: sanger-ab1-quality-control
 description: "Review Sanger AB1 trace quality, base calls and mixed peaks using a vetted trace reader and original chromatogram."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1816,6 +2321,10 @@ Original AB1 files, sample IDs, sequencing direction/primer, expected target/ref
 ## Expected outputs
 
 Trace QC report, retained intervals, quality/mixed-peak findings, derived sequence provenance and unresolved calls.
+
+## Reporting contract
+
+Use HTML only when actual externally produced data and a suitable viewer are available; unavailable visualization remains NOT TESTED. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include trace quality, retained regions and unresolved calls using chromatogram only from decoded channels; quality and call table. Retain Original AB1; decoded trace/quality JSON; derived FASTA; trim/correction ledger. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1842,10 +2351,10 @@ These acceptance scenarios are not execution claims; actual results belong in fr
 
 ---
 name: scientific-literature-search
-description: "Search scientific literature for a defined research question and create an auditable search record; use the systematic-review skill for exhaustive review protocols."
+description: "Search scientific literature through relevant databases and Consensus when available, preserving an auditable search record; use the systematic-review skill for exhaustive review protocols."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -1863,9 +2372,19 @@ Research question, organism/population, concepts, date/language constraints, int
 3. Screen titles/abstracts, deduplicate by DOI and source identifiers while preserving provenance, and obtain primary text where possible.
 4. Seek opposing results and alternative terminology. Report incomplete coverage, inaccessible papers and any query/page truncation; do not imply exhaustiveness from a first page.
 
+## Consensus discovery
+
+For topic exploration, related papers, competing findings or a requested Consensus search, read `references/consensus-literature-discovery.md` from the ARF root (or its embedded portable copy). Discover an available Consensus connector first; otherwise use the website through an authorized browser, or work from user-supplied results. If access is unavailable, record NOT RUN and continue other authorized searches; a general web search is not a Consensus search.
+
+Start with a focused question or concept query and vary mechanism, outcome and alternative terminology. Record the actual mode, corpus, exact query, requested and applied filters, date, result URL/identifiers, retrieved count and any truncation. Keep ranked candidates and AI summaries separate. Verify chosen papers through original metadata and accessible primary text before using them as evidence. Consensus complements subject databases; its ranking, summaries and Meter do not establish exhaustive coverage or claim validity.
+
 ## Expected outputs
 
 Search log, deduplicated candidate bibliography, screening decisions, accessible-source summary and gaps requiring further search.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include search and screening evidence using searchable bibliography; screening table. Retain JSON query/retrieval log; CSV screening; RIS/BibTeX bibliography. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1883,6 +2402,8 @@ Search ranking, citation counts and language-model memory are not study-quality 
 
 Positive: two concept groups produce a saved query and a bounded screened set. Negative: a search returning only one page cannot be described as all studies; a plausible paper absent from records is not added.
 
+Consensus scenario: a returned paper is retained with its discovery URL, independently checked DOI and actual access level; an inaccessible connector yields a NOT RUN entry rather than fabricated results.
+
 These are acceptance scenarios; actual execution status is recorded separately in the framework test reports.
 
 
@@ -1893,7 +2414,7 @@ name: scientific-peer-review
 description: "Perform a skeptical scientific review of a study, analysis or research conclusion with actionable evidence-based findings."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -1914,6 +2435,10 @@ Original evidence, methods, claims, target review scope and any journal or proje
 ## Expected outputs
 
 Prioritized review with evidence locations, impact, requested correction, unresolved disagreements and a provisional acceptance recommendation.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include prioritized findings and required revisions using finding table; evidence matrix. Retain JSON findings; Markdown or DOCX review letter. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -1941,7 +2466,7 @@ name: scientific-presentation
 description: "Plan and draft a scientific talk or slide narrative grounded in verified research evidence and audience needs."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -1962,6 +2487,10 @@ Audience, duration, purpose, venue constraints, research evidence/results, reusa
 ## Expected outputs
 
 Slide/story outline or presentation artifact, speaker notes, source list and an anticipated-question checklist.
+
+## Reporting contract
+
+Keep Slides, speaker notes and questions in the requested native format. Preserve PPTX or requested presentation format; notes; source bibliography. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 
@@ -1991,7 +2520,7 @@ name: scientific-visualization
 description: "Create or review scientific figures that faithfully represent data, uncertainty, units and biological replication."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -2012,6 +2541,10 @@ Data with provenance, intended comparison/message, experimental units, variable 
 ## Expected outputs
 
 Figure artifact, source data/code, reproducibility metadata and a self-contained caption.
+
+## Reporting contract
+
+Keep Scientific figure and caption in the requested native format. Preserve SVG/PDF/PNG figure; source CSV/JSON; plotting code; caption. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 
@@ -2041,7 +2574,7 @@ name: sequence-alignment-validation
 description: "Validate a supplied sequence alignment for preserved identities, coordinate mapping and biologically plausible comparison."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -2062,6 +2595,10 @@ Unaligned originals, aligned output, molecule type, reference identity, aligner/
 ## Expected outputs
 
 Alignment QC, preserved identifier mapping, reference/alignment coordinate map, questionable regions and justified exclusions.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include alignment qc and coordinate mapping using color-coded alignment; variable-position table. Retain Alignment FASTA; JSON coordinate map/QC; CSV exclusions. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -2091,7 +2628,7 @@ name: statistical-analysis
 description: "Conduct or plan reproducible statistical analyses that match the biological design and report effect sizes and uncertainty."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -2112,6 +2649,10 @@ Question/hypotheses, original data and codebook, experimental units, design, pla
 ## Expected outputs
 
 Analysis script, environment/parameter record, derived results, diagnostics, sensitivity findings and evidence-limited interpretation.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include results, diagnostics and bounded interpretation using result table; figures from executed analysis. Retain Native analysis code; CSV results; JSON parameters/diagnostics; SVG/PDF figures. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -2141,7 +2682,7 @@ name: statistical-assumption-validation
 description: "Assess whether an intended or reported statistical inference satisfies design and model assumptions before interpreting p-values or intervals."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -2162,6 +2703,10 @@ Raw/summary data as available, experimental unit, grouping/pairing, model and hy
 ## Expected outputs
 
 Assumption checklist with evidence, unmet/unknown conditions, likely consequences, defensible alternatives and limits on the conclusion.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include assumptions, evidence and defensible alternatives using assumption matrix. Retain JSON assumption checks; Markdown analysis plan. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -2191,7 +2736,7 @@ name: systematic-literature-review
 description: "Develop and execute a reproducible systematic literature review protocol with transparent screening and synthesis decisions."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -2209,9 +2754,15 @@ Review question, eligible study designs/populations/outcomes, resources, databas
 3. Use independent screening/extraction where practical and actually available, recording disagreements and adjudication. Do not label one model's repeated pass independent.
 4. Synthesize compatible evidence with explicit heterogeneity and risk-of-bias assessment; document protocol deviations and avoid quantitative pooling when unjustified.
 
+When Consensus is included, prespecify it as a supplementary discovery source and read `references/consensus-literature-discovery.md` from the ARF root. Preserve query variants, modes, filters, retrieval date, returned records and ranking/export limits; keep its records in the same deduplication and screening flow. Include relevant subject databases and citation chasing according to the review question. A Consensus Deep/Pro synthesis or Meter is not a systematic-review protocol, exhaustive search export, independent reviewer or meta-analysis. If the exact result set cannot be reconstructed, disclose that limitation and do not claim complete coverage.
+
 ## Expected outputs
 
 Protocol, complete search/screening logs, study-level extraction table, selection counts, bias assessment and qualified synthesis.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include screening, study evidence and synthesis using searchable extraction and bias tables. Retain JSON protocol/logs; CSV extraction/screening; RIS/BibTeX bibliography; Markdown protocol. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -2232,3 +2783,152 @@ A systematic process cannot eliminate publication bias or repair invalid studies
 Positive: duplicate reports from one study remain linked to one study-level extraction. Negative: a convenient first-page search with no exclusion log is not reported as an exhaustive systematic review.
 
 These scenarios define acceptance behavior; consult executed test reports for validation status.
+
+
+---
+
+---
+name: technology-feasibility-assessment
+description: "Compare biotechnology product architectures against user requirements, primary evidence and quantitative biological, material, energy, time and cost budgets before selecting a platform."
+license: MIT
+metadata:
+  version: "0.2.0"
+  priority: "P2"
+  provenance: "original-arf"
+---
+
+# technology-feasibility-assessment
+
+## Required inputs
+
+Requirement matrix; intended biological function and operating environment; candidate mechanisms; input/output ranges; accessible papers and supplements; engineering/resource constraints. Add sample/target abundance for sensing, or activity, yield and delivery parameters for other biological products. Essential identity may remain unknown for platform-level work, but not for identity-specific design.
+
+## Method
+
+1. Decompose each architecture into input preparation, biological function, transport/delivery, output, controls and physical interfaces. Identify which functions are actually needed. For sensing, distinguish recognition, signal generation and readout; LFA or a nanoparticle reporter alone does not establish analyte selectivity.
+2. Search broadly through `scientific-literature-search` for mechanisms serving the required functions and competing solutions. Preserve a user's preferred candidate without assuming it wins. Do not inherit a preferred mechanism, home-use setting or equipment limit from an illustrative example.
+3. Extract actual inputs/matrix, quantities, preparation, biological activity or analytical performance, temperatures, equipment, elapsed time, controls, storage evidence, manufacturing assumptions and cost scope. Record source locators and access. Whole-system evidence outranks combining component successes.
+4. Build the relevant quantitative budget with recovery, active/accessible fraction, allocation and losses: target/signal for detection; activity, mass balance, yield or delivery for other products. Select relevant variables only, state units and do not double-count input or yield. Use bounded assumptions and identify the limiting step.
+5. For molecular detection specifically, convert copies to molarity only with volume and Avogadro's constant. Keep target abundance distinct from reporter count/signal gain. Compare to detection limits measured under compatible matrix and readout conditions. Genotyping, when relevant, additionally needs ploidy, allele fraction and channel splitting; do not equate total specimen DNA with target-organism genomes. Use stochastic sampling models only with stated assumptions.
+6. Compare hard constraints first; do not let a weighted score conceal a failed requirement. Label each requirement met-in-study, projected, contradicted or unknown. Include low/central/high assumptions and identify the experiment most likely to reject each candidate.
+7. Return go, conditional-go, no-go or insufficient-evidence for the specified stage. Preserve independent reference/characterization testing. A failed candidate can justify a different architecture without claiming the original development target has been achieved.
+
+Read `references/instrument-free-genotyping.md` only when working on that optional example. Its numerical targets, SNP biology and preferred AuNP/LFA mechanism are not general requirements.
+
+## Expected outputs
+
+Evidence-linked architecture matrix; unit-checked performance, material/energy, time and cost budgets as relevant; hard-constraint gaps; sensitivity to assumptions; prioritized falsification tests and recommendation with evidence status.
+
+## Verification and tools
+
+Use accessible primary methods/supplements with `critical-paper-reading` and `citation-verification`. Run numerical calculations with an available local tool and retain inputs, units and output; if not run, label them proposed. Apply `interactive-scientific-reporting` when comparison tables merit it.
+
+## Failure and escalation
+
+Mark the affected feasibility question unresolved when a critical input, operating condition, performance measure or preparation step lacks evidence. Do not transfer performance across incompatible systems; for example a visible endpoint does not establish instrument-free operation.
+
+## Limitations
+
+Calculated margins and published component performance do not validate an integrated device. Novelty cannot be established from an incomplete search or absence of Consensus results.
+
+## Test cases
+
+Positive: an enzyme-kit concept uses activity retention, reconstitution and storage budgets without imposing genotyping or no-power requirements. Negative: claim a visible direct SNP result from high-copy pathogen data without an appropriate target budget; reject the inference. A protein sensor with an allowed pump must not be rejected for using power.
+
+These scenarios define acceptance behavior, not executed product validation.
+
+
+---
+
+## Embedded reference: references/consensus-literature-discovery.md
+
+# Consensus literature discovery
+
+Official documentation reviewed 2026-12-02. This is an ARF workflow guide, not evidence that an account is connected or a search has run. Essential evidence rules also appear in the calling skills so they remain usable without this file.
+
+## Access and routing
+
+Use Consensus for discovering papers, exploring terminology and comparing candidate findings. Its official service supports an MCP connector and an API; the published MCP endpoint is `https://mcp.consensus.app/mcp`. Inspect the tools actually exposed by the current host and their schemas before calling them. ARF does not bundle a Consensus client, credentials or account connection. Do not invent a tool name from documentation or modify global configuration as a side effect of searching. [Official MCP documentation](https://docs.consensus.app/consensus-mcp), [official API overview](https://help.consensus.app/en/articles/16516328-the-consensus-api)
+
+Prefer an already available connector. If none is available, use an authorized browser at [Consensus search](https://consensus.app/search/) or inspect results supplied by the user. If login, entitlement, quotas or browser access prevent retrieval, record the attempt and limitation. Continue relevant authorized database searches; distinguish these from an unexecuted Consensus query. Reading this guide or the official documentation is not a live integration test. Do not enable paid overages, create accounts or upload unpublished work merely to fill a search gap.
+
+## Choose a search
+
+Translate the question into concepts and synonyms. Use a focused natural-language question, keywords, a known title or DOI; preserve the exact syntax submitted. Broaden with related mechanisms and search for contrary findings. Supported website modes include Paper search, Pro and Deep; search scope and modes may differ by surface and account. Record what was actually selected rather than assuming the website and connector expose identical features. [Search practices](https://help.consensus.app/en/articles/9922660-how-to-search-best-practices)
+
+When available, apply relevant date, field, study-design or access filters and log both requested and applied filters. Avoid imposing clinical-trial filters on engineering or bench research. Citation counts and journal rank are not replacements for methodological assessment; open-access filtering can exclude relevant evidence. Recheck filters that an agent applied automatically. [Official filter definitions](https://help.consensus.app/en/articles/9922799-advanced-search-filters)
+
+Prefer bounded paper search when the deliverable is a candidate bibliography. Official MCP documentation also describes open-access full-text retrieval and asynchronous research Threads; availability and usage depend on account/tool access. Use those capabilities only when present and appropriate to the requested scope. A remote research Thread is a separate service operation, not a Codex chat or an independent scientific reviewer. If a requested run is started, retain its identifier/status and follow it through completion or failure within the tool's polling guidance. Do not present a running job as a finished search. [MCP search and Threads](https://docs.consensus.app/mcp-tools/quickstart)
+
+## Preserve provenance and verify evidence
+
+For each executed query preserve: source; UTC timestamp; exact query; translated query if any; surface/tool and mode; corpus; requested/applied filters; result URL or run ID; status; number retrieved; service-reported total if available; pagination/limit/truncation; and export or response location. Do not invent a total when only a ranked subset is visible. For an inaccessible attempt record NOT RUN or FAILED with its reason.
+
+For each candidate preserve: title; supplied authors/year/DOI; Consensus URL or identifier; original publication URL; retrieval provenance; duplicate/study identity; screening decision and reason; metadata-verification status; primary-text access level; and decisive figure/table/passage locator where inspected. Missing fields stay unknown. Deduplicate across databases without losing the source-specific retrieval record.
+
+Use original metadata to establish identity and the original paper to assess claim support. Generated summaries, labels, gap suggestions and grounding excerpts are discovery aids. Check quotations against the accessible source and retain only short, permitted excerpts. An inaccessible method or supplement remains unverified. Read opposing studies and preserve population, assay, sample preparation, experimental controls and outcome differences. Apply `doi-validation`, `citation-verification`, `critical-paper-reading` and `claim-evidence-mapping` as relevant.
+
+The Consensus Meter summarizes a query-dependent subset of papers; its documentation acknowledges incomplete coverage, possible classification errors and loss of question-specific nuance. Do not interpret a percentage as the proportion of all science, a probability that a claim is true, a pooled effect size or evidence of product readiness. [Meter methodology and limitations](https://help.consensus.app/en/articles/10069920-the-consensus-meter)
+
+For systematic work, prespecify Consensus as supplementary discovery, retain its records in the review's screening flow, and document ranking and reconstruction limitations. Use subject databases and citation chasing appropriate to the question. No result, generated gap or Deep label establishes exhaustive coverage or absence of prior work.
+
+## Example queries for a product feasibility search
+
+These are proposed queries, not executed results:
+
+- `Human SNP discrimination in unamplified genomic DNA using gold nanoparticle probes`
+- `Allele-specific lateral flow genotyping from buccal swabs or saliva: target concentration and sample preparation`
+- `Instrument-free nucleic acid testing with self-heating cartridges and visual readout`
+- `Limitations of amplification-free detection of single-copy human genomic loci`
+
+Search components separately before asking whether one prototype meets all product requirements. A sensor demonstrated with purified or synthetic DNA does not by itself establish a saliva-to-genotype home test. Preserve measurement conditions and separate demonstrated results from design targets.
+
+
+---
+
+## Embedded reference: references/instrument-free-genotyping.md
+
+# Optional illustration: instrument-free genotyping
+
+This is an illustrative scenario for exercising general biotechnology product-engineering skills. The user clarified that the SNP project is not the actual skill-development objective. Read this file only when deliberately using that example or when a future user asks for a matching product. These are hypothetical development targets, not established performance, global skill requirements, an active product-development project or a wet-lab protocol.
+
+## Product requirements
+
+| Dimension | Proposed target | Verification to plan |
+|---|---|---|
+| User | No scientific training | Intended-user completion and interpretation |
+| Sample | Cheek swab or saliva | Collection adequacy and matrix robustness |
+| User actions | At most three | Explicit action counting, including hidden transfers |
+| External equipment | None | Complete sample-to-answer audit |
+| Electricity | None | Full energy/thermal architecture |
+| Liquid measurement | None | Built-in metering or tolerance |
+| Result time | 15–30 minutes | Collection/activation to interpretable result; declare clock start |
+| Readout | Colored lines | All genotypes plus invalid/indeterminate interpretation |
+| Storage | Room temperature | Define temperature/humidity range and duration, then validate |
+| Reuse | Single use | Containment and disposal design |
+| Desired material BOM | Below 20 ILS | Dated, scaled, scoped cost estimate |
+| Reagents | Preloaded | Release, rehydration, compatibility and stability |
+
+Analytical accuracy, acceptable invalid rate, shelf-life duration, ambient operating range and intended locus/reference have not been specified. Mark them unresolved, propose criteria with rationale, and do not invent an rsID from the cilantro example.
+
+## Architecture and decision order
+
+Start with user experience, then requirements and evidence, quantitative feasibility, architecture, target-specific design and staged prototypes. The first hypothesis is AuNP reporters plus allele-specific recognition and an LFA membrane without target amplification. It is a preference to investigate, not a demonstrated feasible architecture.
+
+Compare direct detection, enrichment, signal amplification and internally amplified alternatives explicitly. RPA, CRISPR, strand displacement, paper transport and chemical self-heating may fill different system functions; they are not interchangeable whole-product solutions. No external instrument does not mean no internal thermal control. A laboratory reference assay (for example an appropriately validated PCR/CAPS/Sanger approach) supports accuracy assessment independently from the product route.
+
+For a single-copy human locus, build the effective input budget through collection, human DNA fraction, recovery, genomic accessibility and channel splitting. Evaluate the weaker allele in heterozygotes and low-input invalids. Visual endpoint evidence from a pathogen or amplified synthetic target is insufficient to establish direct genomic SNP detection.
+
+The result reports genotype. It must not promise that a person experiences cilantro as tasting like soap.
+
+## Literature seeds and verification status
+
+These three references were supplied by the user. Retrieval on 2026-12-02 through the available web tool encountered PMC browser checks and a publisher access error. Full methods and performance claims were **not independently verified in this update**. Retrieve original methods and supplements before using them as evidence; the notes below describe questions to check, not confirmed study findings.
+
+| Supplied source | What to verify |
+|---|---|
+| [SNP identification in unamplified human genomic DNA with gold nanoparticle probes](https://pmc.ncbi.nlm.nih.gov/articles/PMC548375/) | Unamplified genomic input, purification/complexity reduction, array and reader requirements, target input, SNP discrimination and total time |
+| [A gamepad-like nucleic acid testing device for rapid detection of SARS-CoV-2 via visible nested recombinase polymerase amplification](https://doi.org/10.1038/s44172-024-00229-w) | Full sample-to-answer actions, external heat/equipment, nested amplification containment, reported 30-minute/$7 scope and limits on transfer from pathogen detection to human genotyping |
+| [Visualised genotyping assay with oral swabs in a closed tube by nested invasive reaction assisted with gold nanoparticle probes](https://pmc.ncbi.nlm.nih.gov/articles/PMC10190604/), supplied DOI [10.1049/nbt2.12123](https://doi.org/10.1049/nbt2.12123) | PCR/cycling and sample preparation, all genotype classes, naked-eye reading, crude matrix performance and equipment used outside the closed tube |
+
+Log each source as supplied, discovered, metadata-verified, abstract-accessed or full-text/methods-reviewed. Do not copy the supplied numerical claims into a demonstrated-performance column until their actual support is inspected.

@@ -3,7 +3,7 @@ name: research-code-review
 description: "Review research code for scientific correctness, data handling, reproducibility and meaningful verification."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Code/version/diff, scientific method specification, sample inputs, expected outp
 ## Expected outputs
 
 Prioritized review, executed-test evidence, scientific-method concerns, reproducibility gaps and acceptance recommendation.
+
+## Reporting contract
+
+Use HTML when multi-record comparison or evidence navigation adds value; a short narrative remains Markdown. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include prioritized scientific and code findings using finding table; test-evidence table. Retain Markdown review; JSON findings; native test logs. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

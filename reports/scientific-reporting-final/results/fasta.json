@@ -1,0 +1,43 @@
+{
+  "framework_version": "0.1.0",
+  "operation": "fasta",
+  "input_sha256": "b1e5d7b1a11677f75589e67f53aaccf473a44ba26763b6869855ea5a25c749eb",
+  "parameters": {
+    "fasta": ">001 synthetic demonstration\nATGGCNTTT\n>002 synthetic demonstration\nATGGATTTT\n"
+  },
+  "result": {
+    "status": "VALID_WITH_AMBIGUITY",
+    "findings": [],
+    "records": [
+      {
+        "id": "001",
+        "header": "001 synthetic demonstration",
+        "sequence": "ATGGCNTTT"
+      },
+      {
+        "id": "002",
+        "header": "002 synthetic demonstration",
+        "sequence": "ATGGATTTT"
+      }
+    ],
+    "sample_ids": [
+      "001",
+      "002"
+    ],
+    "sequences": [
+      "ATGGCNTTT",
+      "ATGGATTTT"
+    ],
+    "lengths": [
+      9,
+      9
+    ],
+    "invalid_symbols": [],
+    "invalid_base_count": 0,
+    "ambiguous_base_count": 1,
+    "transformations": "line wrapping removed; sequence case and full headers preserved"
+  },
+  "result_sha256": "93830f46b4db10d6c9a474eaa8fd9cf632a887c87e7159f8d4d16b324ac33b6b",
+  "human_review": "pending",
+  "raw_input_sha256": "54f8d4c8e7269669c8af483bc5d6114b38dfd34c22c0befcef86aa0047871fad"
+}

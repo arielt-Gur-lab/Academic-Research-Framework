@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "purpose": "End-to-end presentation demonstration; not biological validation",
+  "files": {
+    "inputs/alignment.json": "52bcbd49c471b9d79779af7916cdd69db32e6fe0ccb1cea27822afb7ed070db4",
+    "inputs/evidence.json": "df3ebdfc44071be9e45478fd61ee3f2fb332719d5d17cbb152d2d9114a4cb2b9",
+    "inputs/fasta.json": "54f8d4c8e7269669c8af483bc5d6114b38dfd34c22c0befcef86aa0047871fad",
+    "inputs/original_sequences.fasta": "200b5f800b0ba9aab80a3bc6089fe52a7c443d3485f6e20fde94a55878f36dd8",
+    "inputs/pcr.json": "d0e9b8affbe0a9f83ec12d0e5f7e7535de133c780aa64ba8605e9644f0db449a",
+    "inputs/reference.json": "d88ed0870309770cf6490b61e42852978464caac98a5b399df0143e1377ada7a",
+    "inputs/restriction.json": "f66896ae0d9c82385f146901fd8bca21bb38b91c29fe6a093039397201263b51",
+    "inputs/summary.json": "75f584af5e469b2b8e2767b34041e3b324cebd4dca8971a5eefcaf536428246b",
+    "inputs/variant.json": "e904b9318ec367fce5658879fdfb1565a060878091c240dbeaafa8f0488ba51b",
+    "provenance/execution_log.json": "9f7ceb6d006a883c46ff4ed52fd6cacdc497c545e4de53c486cf6f6e140f789e",
+    "reports/integrated_research.html": "fd537d84581f904679dc2f17f8f8e945b727b7cf99a5045c27d933c015434f87",
+    "reports/integrated_research.json": "1d5cb88d2dabbb79e2815dcb4511fc12a2f472caa8c61b4682357e5ea35c75db",
+    "reports/literature_evidence.html": "03ad0a4ec7bcb7ef508bfee8d88b1fd7d039664766c9f31d1baef0fa1e4e1cfc",
+    "reports/literature_evidence.json": "d8ac28dce9422af1effdd6f53b50843d267c9c0cff7fbb7786f4cf02df4afe58",
+    "reports/rtl_example.html": "23450712fdded3f4e1fbb0077f868cd05008334aa807d3ba9ab9d54ea12b0b03",
+    "reports/rtl_example.json": "0a5919a9435587e3e1d7f2f3de41dbe84702ecd383f806c76b71bce9e333a994",
+    "reports/sequence_findings.html": "903972606b27da80ff71d8fd134f32f33cdcdbde3a87e30a85d469c7adac0011",
+    "reports/sequence_findings.json": "bb303e261f42cf90a564e7ea67cf81ad9b8ccfca5a9badece451411f024d8480",
+    "results/alignment.json": "38aed6cae2d2f5ffb5e17ff9d30786d986ea6e0a927854c8b937741b5eb9dd3f",
+    "results/evidence.json": "3b0f09d08951e71562cd0f8a6129bdbfa7b5a16b75e1ca3d4e6788fa629fb4dd",
+    "results/fasta.json": "ea4b098ffc360a73612e501289049a973a11c1840464050daa13230713d3e589",
+    "results/interpretation.json": "543da5dad9eb65ee307d3910249ac78dde48dc20bec65ccce1249149f0681695",
+    "results/pcr.json": "ef3874f02fab32ff65aa77386da919be8aead02a96793d92377f8e345633d295",
+    "results/reference.json": "95199528a0372445a525f1b65f7aba2c35e9418d63b147407634820534049141",
+    "results/restriction.json": "c996fa7b5646700e7a71cab52277d34e7000d866673b77a32fb8de09aecfc4ff",
+    "results/summary.json": "5ad81ddc66c1f006864a22e3dcf05d89f6debfaa02842df3beab7421479826db",
+    "results/variant.json": "187cf4a4d8df0dd59e102774c40ecbb9a3cdf9a27875ecef228e105b64e5b1aa"
+  }
+}

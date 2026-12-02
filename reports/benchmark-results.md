@@ -1,6 +1,6 @@
 # Scientific acceptance benchmark results
 
-Executed: 2026-12-02T13:30:52.821378+00:00; ARF 0.1.0; Python 3.12.14.
+Executed: 2026-12-02T18:52:52.052103+00:00; ARF 0.2.0; Python 3.12.14.
 
 Counts: PASS: 14; FAIL: 0; PARTIAL: 0; NOT TESTED: 6.
 

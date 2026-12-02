@@ -203,9 +203,9 @@ class WorkflowGates(unittest.TestCase):
                 "original_evidence_reviewed_first": True, "status": "complete",
                 "outputs": {key: self.file("Synthetic handoff smoke test: " + key) for key in stage["produces"]}}
 
-    def test_all_seven_workflows_reach_human_gate_only(self):
+    def test_all_eight_workflows_reach_human_gate_only(self):
         paths = sorted((ROOT / "workflows").glob("*.json"))
-        self.assertEqual(len(paths), 7)
+        self.assertEqual(len(paths), 8)
         for path in paths:
             with self.subTest(workflow=path.name):
                 spec = json.loads(path.read_text(encoding="utf-8"))

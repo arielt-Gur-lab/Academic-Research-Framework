@@ -3,7 +3,7 @@ name: doi-validation
 description: "Validate supplied DOIs and publication metadata when checking a bibliography or source identity; does not establish scientific claim support."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -25,9 +25,15 @@ Supplied DOI, expected title/authors/year, source citation, and permission for p
 
 DOI audit table with supplied and normalized identifier, metadata comparisons, source provenance, status, reasons and unresolved checks.
 
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include doi metadata and unresolved checks using reference table. Retain JSON lookup evidence; CSV DOI audit. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
+
 ## Verification and tools
 
 Use the repository's `doi` operation for supported offline normalization/metadata comparisons. Registry fixtures test logic only; they do not demonstrate a live lookup. Verify any replacement candidate independently.
+
+A DOI returned by Consensus is a candidate identifier. Retain its discovery provenance, then check it against the registration record and original publication as above; a Consensus paper card or generated bibliography is not authoritative DOI validation.
 
 For a supported offline check, run `python tools/arf.py analyze OP input.json --output fresh.json` from the ARF repository root, replacing OP with the operation named below and using its documented input schema. Inspect CLI help and existing fixtures; do not guess fields. In a host without these tools, disclose that execution is unavailable.
 

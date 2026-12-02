@@ -3,7 +3,7 @@ name: reproducibility-audit
 description: "Audit whether a computational research result can be traced and rerun from its inputs, methods, software and reference versions."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Input/output artifacts, commands or scripts, environment/dependency records, ref
 ## Expected outputs
 
 Audit report with artifact manifest, command/environment record, rerun comparison, discrepancies, unresolved dependencies and acceptance decision.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include execution, discrepancies and dependencies using artifact table; discrepancy matrix. Retain JSON manifest/logs; native scripts/environment files; Markdown decision. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

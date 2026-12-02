@@ -3,7 +3,7 @@ name: systematic-literature-review
 description: "Develop and execute a reproducible systematic literature review protocol with transparent screening and synthesis decisions."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -21,9 +21,15 @@ Review question, eligible study designs/populations/outcomes, resources, databas
 3. Use independent screening/extraction where practical and actually available, recording disagreements and adjudication. Do not label one model's repeated pass independent.
 4. Synthesize compatible evidence with explicit heterogeneity and risk-of-bias assessment; document protocol deviations and avoid quantitative pooling when unjustified.
 
+When Consensus is included, prespecify it as a supplementary discovery source and read `references/consensus-literature-discovery.md` from the ARF root. Preserve query variants, modes, filters, retrieval date, returned records and ranking/export limits; keep its records in the same deduplication and screening flow. Include relevant subject databases and citation chasing according to the review question. A Consensus Deep/Pro synthesis or Meter is not a systematic-review protocol, exhaustive search export, independent reviewer or meta-analysis. If the exact result set cannot be reconstructed, disclose that limitation and do not claim complete coverage.
+
 ## Expected outputs
 
 Protocol, complete search/screening logs, study-level extraction table, selection counts, bias assessment and qualified synthesis.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include screening, study evidence and synthesis using searchable extraction and bias tables. Retain JSON protocol/logs; CSV extraction/screening; RIS/BibTeX bibliography; Markdown protocol. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

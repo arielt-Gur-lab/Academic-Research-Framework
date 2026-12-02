@@ -1,0 +1,67 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Literature Evidence",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [
+    {
+      "file": "evidence.json",
+      "sha256": "3b0f09d08951e71562cd0f8a6129bdbfa7b5a16b75e1ca3d4e6788fa629fb4dd"
+    }
+  ],
+  "analyses": [
+    {
+      "framework_version": "0.1.0",
+      "operation": "evidence",
+      "input_sha256": "d306a3d61852e1db771e642037f71ec5edc19fd0e4cc2cffd814ef7f08e97a8d",
+      "parameters": {
+        "sources": {
+          "synthetic-study-001": {
+            "doi": "10.5555/arf.fixture.001",
+            "access_level": "provided_excerpt_only",
+            "text": "Growth was reduced in agar plates. Field efficacy was not evaluated."
+          }
+        },
+        "claims": [
+          {
+            "claim_id": "C001",
+            "claim": "The treatment prevents field infection.",
+            "source_id": "synthetic-study-001",
+            "quotation": "Field efficacy was not evaluated.",
+            "locator": "Synthetic excerpt, sentence 2",
+            "support_verdict": "unsupported"
+          },
+          {
+            "claim_id": "C002",
+            "claim": "An independent study replicated the effect.",
+            "source_id": "missing-source",
+            "support_verdict": "unverified"
+          }
+        ]
+      },
+      "result": {
+        "status": "INCOMPLETE",
+        "findings": [
+          "SOURCE_MISSING"
+        ],
+        "claims": [
+          {
+            "claim_id": "C001",
+            "findings": []
+          },
+          {
+            "claim_id": "C002",
+            "findings": [
+              "SOURCE_MISSING"
+            ]
+          }
+        ],
+        "limitation": "Quotation presence does not establish entailment. Assess original evidence independently; human review pending."
+      },
+      "result_sha256": "c258d2ab19024a6e8fa0082ce6be4c69d1c4866c2479b5f7acc74e4bb1ca2f88",
+      "human_review": "pending",
+      "raw_input_sha256": "df3ebdfc44071be9e45478fd61ee3f2fb332719d5d17cbb152d2d9114a4cb2b9"
+    }
+  ]
+}

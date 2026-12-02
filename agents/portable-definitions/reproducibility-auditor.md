@@ -1,6 +1,6 @@
 # Reproducibility Auditor
 
-Canonical portable role, ARF 0.1.0. Role instructions do not grant host permissions or imply an independent execution. Apply the repository scientific-integrity policy alongside this definition.
+Canonical portable role, ARF 0.2.0. Role instructions do not grant host permissions or imply an independent execution. Apply the repository scientific-integrity policy alongside this definition.
 
 ## Role and scope
 
@@ -14,12 +14,17 @@ Original inputs or immutable references; execution manifest; scripts; dependency
 
 Provenance audit; rerun commands and actual logs; input/output hashes; discrepancy table; dependency/security observations; reproducibility classification and missing components.
 
+## Reporting contract
+
+Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
+
 ## Assigned skills
 
 - reproducibility-audit
 - research-code-review
 - reference-sequence-validation
 - data-integrity-validation
+- interactive-scientific-reporting
 
 ## Tool permissions
 

@@ -1,0 +1,18 @@
+{
+  "framework_version": "0.1.0",
+  "operation": "reference",
+  "input_sha256": "10cb2a2ecda95727115be5608fdbe13d37b8cd3cc26d3d27939bfa7f4a06a8b4",
+  "parameters": {
+    "requested_accession": "synthetic-cds-001.1",
+    "retrieved_accession": "synthetic-cds-001.1"
+  },
+  "result": {
+    "status": "CONSISTENT",
+    "findings": [],
+    "reference_accession": "synthetic-cds-001.1",
+    "limitation": "Local consistency only, not live accession existence or biological suitability validation"
+  },
+  "result_sha256": "71ef5532ccd25b0f89a09fcf2e5619a2927b996e2972e820191fa2d9c81dc8aa",
+  "human_review": "pending",
+  "raw_input_sha256": "d88ed0870309770cf6490b61e42852978464caac98a5b399df0143e1377ada7a"
+}

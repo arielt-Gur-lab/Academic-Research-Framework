@@ -14,6 +14,7 @@ Only send public identifiers or search text the researcher has authorized for th
 | --- | --- | --- |
 | Crossref | Opt-in metadata lookup | A registered DOI and matching metadata do not prove a claim |
 | Europe PMC | Opt-in literature search | Search recall and accessible evidence differ; snippets are insufficient for detailed claims |
+| Consensus | Available host connector or authorized website/manual discovery; no bundled ARF client | AI summaries and Meter classifications require original-paper verification; ranked coverage is not exhaustive |
 | NCBI E-utilities | Opt-in public accession retrieval | Syntax, retrieval, exact version and biological suitability are separate checks |
 | NCBI BLAST / Primer-BLAST | External tool or authorized manual workflow | Query submission transfers sequence data; no automatic upload |
 | UniProt | External/manual reference source | Distinguish reviewed annotation, inferred annotation and experimental evidence |
@@ -28,6 +29,14 @@ Use the documented HTTPS API at `https://api.crossref.org/` for DOI metadata. Pu
 Bibliographic records are deposited metadata. Some abstracts have copyright restrictions, and records can be incomplete. Verify titles, authors, dates and DOI identity before attaching a source to a claim. A Crossref 404 is not sufficient to call a DOI fabricated: other registration agencies and unresolved access conditions require separate consideration. [Official REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/)
 
 ARF design rule: sequential requests, conservative pacing, bounded response sizes/timeouts, explicit failures and retained provenance. Do not retry indefinitely. Review the implemented client and test report for the exact limits actually enforced.
+
+## Consensus
+
+Official documentation checked 2026-12-02 describes website search, an MCP connector and a self-service API. The published MCP endpoint is `https://mcp.consensus.app/mcp`. Search, full-text retrieval and asynchronous research capabilities depend on the exposed tools and account access; inspect their live schemas rather than guessing operations. [Official MCP documentation](https://docs.consensus.app/consensus-mcp), [API overview](https://help.consensus.app/en/articles/16516328-the-consensus-api)
+
+ARF integrates the research workflow in its literature skills and roles; it does not include a Consensus HTTP client, configure credentials or establish a connection. No Consensus tool was exposed in the maintenance session that added this guidance, and no live Consensus research query was executed. Use an available host connector, an authorized browser, or supplied results. Account configuration and paid usage remain separate actions. Do not send private papers or hypotheses without authorization. Feature availability, quotas and pricing should be checked when needed, not inferred from this snapshot.
+
+Read [the Consensus workflow guide](../references/consensus-literature-discovery.md) for query logging, fallback behavior and primary-evidence verification. Preserve discovery provenance separately from metadata and claim-support checks. Website modes and filters are useful for discovery, while the Meter's query-dependent subset can be incomplete or misclassified; it is not a systematic review or meta-analysis. [Search guidance](https://help.consensus.app/en/articles/9922660-how-to-search-best-practices), [Meter limitations](https://help.consensus.app/en/articles/10069920-the-consensus-meter)
 
 ## NCBI / PubMed / E-utilities
 

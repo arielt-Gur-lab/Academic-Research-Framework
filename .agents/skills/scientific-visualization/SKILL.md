@@ -3,7 +3,7 @@ name: scientific-visualization
 description: "Create or review scientific figures that faithfully represent data, uncertainty, units and biological replication."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Data with provenance, intended comparison/message, experimental units, variable 
 ## Expected outputs
 
 Figure artifact, source data/code, reproducibility metadata and a self-contained caption.
+
+## Reporting contract
+
+Keep Scientific figure and caption in the requested native format. Preserve SVG/PDF/PNG figure; source CSV/JSON; plotting code; caption. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 

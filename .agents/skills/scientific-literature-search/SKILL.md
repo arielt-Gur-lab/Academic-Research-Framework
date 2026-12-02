@@ -1,9 +1,9 @@
 ---
 name: scientific-literature-search
-description: "Search scientific literature for a defined research question and create an auditable search record; use the systematic-review skill for exhaustive review protocols."
+description: "Search scientific literature through relevant databases and Consensus when available, preserving an auditable search record; use the systematic-review skill for exhaustive review protocols."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -21,9 +21,19 @@ Research question, organism/population, concepts, date/language constraints, int
 3. Screen titles/abstracts, deduplicate by DOI and source identifiers while preserving provenance, and obtain primary text where possible.
 4. Seek opposing results and alternative terminology. Report incomplete coverage, inaccessible papers and any query/page truncation; do not imply exhaustiveness from a first page.
 
+## Consensus discovery
+
+For topic exploration, related papers, competing findings or a requested Consensus search, read `references/consensus-literature-discovery.md` from the ARF root (or its embedded portable copy). Discover an available Consensus connector first; otherwise use the website through an authorized browser, or work from user-supplied results. If access is unavailable, record NOT RUN and continue other authorized searches; a general web search is not a Consensus search.
+
+Start with a focused question or concept query and vary mechanism, outcome and alternative terminology. Record the actual mode, corpus, exact query, requested and applied filters, date, result URL/identifiers, retrieved count and any truncation. Keep ranked candidates and AI summaries separate. Verify chosen papers through original metadata and accessible primary text before using them as evidence. Consensus complements subject databases; its ranking, summaries and Meter do not establish exhaustive coverage or claim validity.
+
 ## Expected outputs
 
 Search log, deduplicated candidate bibliography, screening decisions, accessible-source summary and gaps requiring further search.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include search and screening evidence using searchable bibliography; screening table. Retain JSON query/retrieval log; CSV screening; RIS/BibTeX bibliography. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
@@ -40,5 +50,7 @@ Search ranking, citation counts and language-model memory are not study-quality 
 ## Test cases
 
 Positive: two concept groups produce a saved query and a bounded screened set. Negative: a search returning only one page cannot be described as all studies; a plausible paper absent from records is not added.
+
+Consensus scenario: a returned paper is retained with its discovery URL, independently checked DOI and actual access level; an inaccessible connector yields a NOT RUN entry rather than fabricated results.
 
 These are acceptance scenarios; actual execution status is recorded separately in the framework test reports.

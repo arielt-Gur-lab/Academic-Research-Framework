@@ -3,7 +3,7 @@ name: research-report-generation
 description: "Assemble a research report from traceable evidence, executed analyses and explicit limitations."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Reporting purpose/audience, source artifacts, evidence/claim ledger, actual exec
 ## Expected outputs
 
 Self-contained report, evidence/provenance appendix, unresolved issues and a clear status distinction for each deliverable.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include integrated findings, limitations and provenance using combined scientific sections; evidence matrix; methods. Retain JSON report companion; all native source artifacts; DOCX/PDF when requested. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

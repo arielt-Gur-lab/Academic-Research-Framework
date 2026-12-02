@@ -30,11 +30,11 @@ def validate():
             skills[name]=path
         except (ValueError,KeyError,TypeError) as exc:
             problems.append(f"invalid skill {path}: {exc}")
-    check(len(skills)==44,f"expected 44 skills, found {len(skills)}")
+    check(len(skills)==52,f"expected 52 skills, found {len(skills)}")
     registry=json.loads(read(ROOT/"registry/skills.json"))
     check({s["name"] for s in registry["skills"]}==set(skills),"skill registry coverage mismatch")
     agents=json.loads(read(ROOT/"registry/agents.json"))["agents"]
-    check(len(agents)==12,"expected 12 agents")
+    check(len(agents)==13,"expected 13 agents")
     check({path.relative_to(ROOT).as_posix() for path in (ROOT/".codex/agents").glob("*.toml")}=={a["native_config"] for a in agents},"unexpected native role files")
     for agent in agents:
         check(set(agent["skills"])<=skills.keys(),f"unknown skills for {agent['name']}")
@@ -43,9 +43,13 @@ def validate():
         check(config["developer_instructions"]==read(ROOT/agent["source"]),f"stale native role {agent['name']}")
     roles={agent["name"] for agent in agents}
     flows=list((ROOT/"workflows").glob("*.json"))
-    check(len(flows)==7,"expected seven workflows")
+    check(len(flows)==8,"expected eight workflows")
     for path in flows:
         spec=json.loads(read(path))
+        reporting=spec.get("reporting",{})
+        check(reporting.get("skill")=="interactive-scientific-reporting",f"missing reporting skill {path.name}")
+        check(reporting.get("integration_stage") in {s["id"] for s in spec["stages"]},f"invalid report integration stage {path.name}")
+        check(reporting.get("preserve_existing_artifact_contracts") is True,f"report contract must preserve native artifacts {path.name}")
         check(spec.get("human_review_required") is True,f"human gate absent {path.name}")
         stage_ids,outputs=set(),set()
         for stage in spec["stages"]:
@@ -60,6 +64,13 @@ def validate():
     expected_chat={"CHATGPT_PROJECT_INSTRUCTIONS.md","CHATGPT_SKILL_INDEX.md","CHATGPT_CORE_SKILLS.md",
                    "CHATGPT_AGENT_REGISTRY.md","CHATGPT_USAGE_EXAMPLES.md","CHATGPT_COMPATIBILITY.md","MANIFEST.json"}
     check({p.name for p in (ROOT/"exports/chatgpt").iterdir()}==expected_chat,"unexpected ChatGPT export members")
+    check({p.name for p in (ROOT/"exports/claude").iterdir()}=={n.replace("CHATGPT_","CLAUDE_") for n in expected_chat},"unexpected Claude export members")
+    check(json.loads(read(ROOT/"exports/claude/MANIFEST.json"))==manifest,"Claude manifest differs")
+    check({p.parent.name for p in (ROOT/".claude/skills").glob("*/SKILL.md")}==set(skills),"Claude skill coverage mismatch")
+    check({p.stem for p in (ROOT/".claude/agents").glob("*.md")}=={a["name"].replace("_","-") for a in agents},"Claude agent coverage mismatch")
+    for name,path in skills.items():
+        check(read(ROOT/".claude/skills"/name/"SKILL.md")==read(path),f"stale Claude skill: {name}")
+        check(read(path) in read(ROOT/"exports/claude/CLAUDE_CORE_SKILLS.md"),f"missing Claude portable skill: {name}")
     current=source_manifest()
     check(manifest["canonical_sha256"]==current["canonical_sha256"],"stale exports: run tools/export.py")
     check(manifest["source_files"]==current["source_files"],"export source hashes differ")
@@ -68,22 +79,28 @@ def validate():
     core=read(ROOT/"exports/chatgpt/CHATGPT_CORE_SKILLS.md")
     for path in skills.values():
         check(read(path) in core,f"skill body missing from portable export: {path.parent.name}")
+    for path in (ROOT/"references").glob("*.md"):
+        check(read(path) in core,f"shared reference missing from portable export: {path.name}")
     package=ROOT/"plugins/academic-research-framework"
     plugin=json.loads(read(package/"plugin.json"))
     check(plugin.get("$schema")=="https://agent-plugins.org/schemas/1.0.0/plugin.schema.json","plugin schema mismatch")
     check(plugin.get("version")==VERSION,"plugin version mismatch")
     for name,path in skills.items():
         check(read(package/"skills"/name/"SKILL.md")==read(path),f"stale packaged skill: {name}")
-    check(len(list((package/"skills").glob("*/SKILL.md")))==44,"stale/extra packaged skills")
+    check(len(list((package/"skills").glob("*/SKILL.md")))==52,"stale/extra packaged skills")
     package_members={path.relative_to(package).as_posix():path for path in package.rglob("*") if path.is_file()}
     check(set(package_members)==set(manifest["package_files"]),"unexpected/missing packaged files")
     for name,digest in manifest["package_files"].items():
         check(name in package_members and sha(package_members[name].read_bytes())==digest,f"stale/corrupt package file: {name}")
-    for archive in (ROOT/"exports").glob("*-arf-*.zip"):
+    for host in ("chatgpt", "claude", "plugin"):
+        archive=ROOT/"exports"/f"{host}-arf-{VERSION}.zip"
+        check(archive.is_file(),f"missing current archive: {archive.name}")
+        if not archive.is_file():
+            continue
         with zipfile.ZipFile(archive) as handle:
             check(handle.testzip() is None,f"invalid zip {archive.name}")
             check(all(not Path(name).is_absolute() and ".." not in Path(name).parts for name in handle.namelist()),"unsafe archive member")
-            directory=package if archive.name.startswith("plugin-") else ROOT/"exports/chatgpt"
+            directory=package if archive.name.startswith("plugin-") else ROOT/("exports/claude" if archive.name.startswith("claude-") else "exports/chatgpt")
             expected={path.relative_to(directory).as_posix():path for path in directory.rglob("*") if path.is_file() and "__pycache__" not in path.parts}
             check(set(handle.namelist())==set(expected) and len(handle.namelist())==len(expected),f"zip member mismatch: {archive.name}")
             for name in set(handle.namelist()) & set(expected):

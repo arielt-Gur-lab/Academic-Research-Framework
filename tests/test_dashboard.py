@@ -1,0 +1,81 @@
+"""Regressions for the human-facing catalog and its canonical relationships."""
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+import build_dashboard as dashboard
+
+
+class Page(HTMLParser):
+    def __init__(self, body):
+        super().__init__()
+        self.ids = set()
+        self.links = []
+        self.skills = {}
+        self.feed(body)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            if attrs['id'] in self.ids:
+                raise AssertionError('Duplicate page anchor: ' + attrs['id'])
+            self.ids.add(attrs['id'])
+        for attr in ('href', 'src'):
+            if attr in attrs:
+                self.links.append(attrs[attr])
+        if 'data-skill' in attrs:
+            self.skills[attrs['id'].removeprefix('skill-')] = attrs
+
+
+class DashboardContract(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.output = dashboard.render()
+        cls.pages = {name: Page(body.decode()) for name, body in cls.output.items() if name.endswith('.html')}
+
+    def test_all_links_and_fragments_resolve_inside_generated_bundle(self):
+        for name, page in self.pages.items():
+            for link in page.links:
+                target = urlsplit(link)
+                self.assertFalse(target.scheme, (name, link))
+                filename = unquote(target.path) or name
+                self.assertIn(filename, self.output, (name, link))
+                if target.fragment:
+                    self.assertIn(unquote(target.fragment), self.pages[filename].ids, (name, link))
+
+    def test_catalog_coverage_and_reverse_agent_assignments(self):
+        skills = json.loads((ROOT / 'registry/skills.json').read_text())['skills']
+        agents = json.loads((ROOT / 'registry/agents.json').read_text())['agents']
+        got = self.pages['skills.html'].skills
+        self.assertEqual(set(got), {s['name'] for s in skills})
+        for skill in skills:
+            row = got[skill['name']]
+            self.assertEqual(row['data-priority'], skill['priority'])
+            self.assertEqual(set(row['data-agents'].split()), {a['name'] for a in agents if skill['name'] in a['skills']})
+            self.assertEqual(row['data-operation'], 'implemented' if skill['operation'] else 'procedural')
+
+    def test_changed_registry_description_is_escaped_and_regenerated(self):
+        original = dashboard.Sources.json
+        def changed(source, path):
+            data = original(source, path)
+            if path == 'registry/skills.json':
+                data['skills'][0]['description'] = 'Revised <script>alert(1)</script> & evidence'
+            return data
+        with patch.object(dashboard.Sources, 'json', changed):
+            new = dashboard.render()['skills.html'].decode()
+        self.assertIn('Revised &lt;script&gt;alert(1)&lt;/script&gt; &amp; evidence', new)
+        self.assertNotIn('<script>alert(1)</script>', new)
+        self.assertNotEqual(new.encode(), self.output['skills.html'])
+
+    def test_generation_is_byte_reproducible(self):
+        self.assertEqual(self.output, dashboard.render())
+
+
+if __name__ == '__main__':
+    unittest.main()

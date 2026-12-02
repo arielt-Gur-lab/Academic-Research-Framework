@@ -3,7 +3,7 @@ name: research-task-management
 description: "Convert a research objective or status update into trackable tasks with scientific acceptance criteria and dependencies."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Research objective, existing task list, evidence/status artifacts, priorities, r
 ## Expected outputs
 
 Task plan or authorized tracker update with dependencies, status evidence, acceptance criteria and next actions.
+
+## Reporting contract
+
+Keep Task plan and authorized tracker update in the requested native format. Preserve Markdown plan or native tracker; JSON status evidence. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 

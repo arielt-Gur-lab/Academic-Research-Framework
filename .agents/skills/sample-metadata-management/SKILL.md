@@ -3,7 +3,7 @@ name: sample-metadata-management
 description: "Validate and maintain research sample metadata while preserving exact identifiers and experimental relationships."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Original sample sheet, schema/codebook, sample-ID rules, biological/technical re
 ## Expected outputs
 
 Validated metadata table or issue report, codebook, identifier relationship map and change/provenance record.
+
+## Reporting contract
+
+Keep Metadata, codebook and ID relationships in the requested native format. Preserve CSV/Excel metadata; JSON codebook/change ledger; Markdown issues. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 

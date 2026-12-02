@@ -3,7 +3,7 @@ name: scientific-peer-review
 description: "Perform a skeptical scientific review of a study, analysis or research conclusion with actionable evidence-based findings."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Original evidence, methods, claims, target review scope and any journal or proje
 ## Expected outputs
 
 Prioritized review with evidence locations, impact, requested correction, unresolved disagreements and a provisional acceptance recommendation.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include prioritized findings and required revisions using finding table; evidence matrix. Retain JSON findings; Markdown or DOCX review letter. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

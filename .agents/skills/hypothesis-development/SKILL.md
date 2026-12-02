@@ -3,7 +3,7 @@ name: hypothesis-development
 description: "Turn a research question or observation into testable hypotheses with competing explanations and discriminating predictions."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Observed evidence, research system, question, plausible mechanisms, constraints 
 ## Expected outputs
 
 Hypothesis set, rationale/evidence map, competing explanations, discriminating predictions and initial decision criteria.
+
+## Reporting contract
+
+Use HTML when multi-record comparison or evidence navigation adds value; a short narrative remains Markdown. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include competing hypotheses and discriminating predictions using evidence matrix; decision table. Retain Markdown hypotheses; JSON evidence and criteria. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

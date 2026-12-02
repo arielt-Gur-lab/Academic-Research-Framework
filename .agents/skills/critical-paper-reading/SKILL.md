@@ -3,7 +3,7 @@ name: critical-paper-reading
 description: "Critically read a supplied scientific paper, tracing its question, methods, results and limitations to original evidence."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -25,9 +25,15 @@ Paper identity/version, accessible full text or declared excerpt, research purpo
 
 Structured reading note covering question, design, evidence map, methodological strengths/weaknesses, alternative explanations and prioritized questions.
 
+## Reporting contract
+
+Use HTML when multi-record comparison or evidence navigation adds value; a short narrative remains Markdown. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include evidence and methodological critique using evidence matrix; prioritized findings. Retain Markdown reading note; JSON evidence ledger. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
+
 ## Verification and tools
 
 Check at least the decisive original figure/table and method rather than relying on abstract wording. Include DOI and a short exact supporting quote when accessible.
+
+For a paper found through Consensus, retain its discovery link but appraise the original paper/version. Treat generated takeaways, study labels and citation-grounding excerpts as pointers to inspect in context. Record whether access is metadata-only, abstract, partial text or full text, including missing figures/supplements; a full-text badge does not demonstrate that you inspected them. Compare claimed assay performance with the actual sample preparation, instruments, readout and validation population. Do not quote a generated summary as an author's words.
 
 ## Failure and escalation
 

@@ -3,7 +3,7 @@ name: statistical-assumption-validation
 description: "Assess whether an intended or reported statistical inference satisfies design and model assumptions before interpreting p-values or intervals."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Raw/summary data as available, experimental unit, grouping/pairing, model and hy
 ## Expected outputs
 
 Assumption checklist with evidence, unmet/unknown conditions, likely consequences, defensible alternatives and limits on the conclusion.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include assumptions, evidence and defensible alternatives using assumption matrix. Retain JSON assumption checks; Markdown analysis plan. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

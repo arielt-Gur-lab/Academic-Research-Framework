@@ -1,0 +1,403 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Integrated Research",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [
+    {
+      "file": "interpretation.json",
+      "sha256": "504bdc21f3a432bff04944f338e9992c968e8e45afb4df95fe65f2a8e3f44247"
+    },
+    {
+      "file": "fasta.json",
+      "sha256": "ea4b098ffc360a73612e501289049a973a11c1840464050daa13230713d3e589"
+    },
+    {
+      "file": "variant.json",
+      "sha256": "187cf4a4d8df0dd59e102774c40ecbb9a3cdf9a27875ecef228e105b64e5b1aa"
+    },
+    {
+      "file": "reference.json",
+      "sha256": "95199528a0372445a525f1b65f7aba2c35e9418d63b147407634820534049141"
+    },
+    {
+      "file": "alignment.json",
+      "sha256": "38aed6cae2d2f5ffb5e17ff9d30786d986ea6e0a927854c8b937741b5eb9dd3f"
+    },
+    {
+      "file": "pcr.json",
+      "sha256": "ef3874f02fab32ff65aa77386da919be8aead02a96793d92377f8e345633d295"
+    },
+    {
+      "file": "restriction.json",
+      "sha256": "c996fa7b5646700e7a71cab52277d34e7000d866673b77a32fb8de09aecfc4ff"
+    },
+    {
+      "file": "summary.json",
+      "sha256": "5ad81ddc66c1f006864a22e3dcf05d89f6debfaa02842df3beab7421479826db"
+    },
+    {
+      "file": "evidence.json",
+      "sha256": "3b0f09d08951e71562cd0f8a6129bdbfa7b5a16b75e1ca3d4e6788fa629fb4dd"
+    }
+  ],
+  "analyses": [
+    {
+      "schema": "arf-report-section/1",
+      "title": "Research question, interpretation and next actions",
+      "status": "HUMAN_REVIEW_PENDING",
+      "kind": "interpretation",
+      "provenance": {
+        "source": "explicit synthetic demonstration scenario",
+        "execution": "analysis steps are recorded in execution_log.json"
+      },
+      "notes": [
+        "Question: what sequence changes are present, and what can the supplied literature support?",
+        "The bounded SNV check identifies a synonymous change. This does not establish phenotype. The supplied excerpt does not support field efficacy."
+      ],
+      "tables": [
+        {
+          "caption": "Long identifier preservation",
+          "rows": [
+            {
+              "sample_id": "BLABLALBA_BLALBALBA_LONG_SCIENTIFIC_SAMPLE_IDENTIFIER_001",
+              "status": "synthetic layout check"
+            }
+          ]
+        },
+        {
+          "caption": "Next actions",
+          "rows": [
+            {
+              "priority": 1,
+              "action": "Review original trace data before accepting ambiguous base calls.",
+              "evidence_status": "UNAVAILABLE"
+            },
+            {
+              "priority": 2,
+              "action": "Obtain the missing study and independently review claim support.",
+              "evidence_status": "UNVERIFIED"
+            },
+            {
+              "priority": 3,
+              "action": "Review reference suitability and experimental controls.",
+              "evidence_status": "HUMAN_REVIEW_PENDING"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "All data in this run are synthetic fixtures; no real assay or publication was validated.",
+        "AB1 decoding, interactive trace/tree viewers, genome-wide primer searches and inferential model fitting were not executed."
+      ]
+    },
+    {
+      "framework_version": "0.1.0",
+      "operation": "fasta",
+      "input_sha256": "b1e5d7b1a11677f75589e67f53aaccf473a44ba26763b6869855ea5a25c749eb",
+      "parameters": {
+        "fasta": ">001 synthetic demonstration\nATGGCNTTT\n>002 synthetic demonstration\nATGGATTTT\n"
+      },
+      "result": {
+        "status": "VALID_WITH_AMBIGUITY",
+        "findings": [],
+        "records": [
+          {
+            "id": "001",
+            "header": "001 synthetic demonstration",
+            "sequence": "ATGGCNTTT"
+          },
+          {
+            "id": "002",
+            "header": "002 synthetic demonstration",
+            "sequence": "ATGGATTTT"
+          }
+        ],
+        "sample_ids": [
+          "001",
+          "002"
+        ],
+        "sequences": [
+          "ATGGCNTTT",
+          "ATGGATTTT"
+        ],
+        "lengths": [
+          9,
+          9
+        ],
+        "invalid_symbols": [],
+        "invalid_base_count": 0,
+        "ambiguous_base_count": 1,
+        "transformations": "line wrapping removed; sequence case and full headers preserved"
+      },
+      "result_sha256": "93830f46b4db10d6c9a474eaa8fd9cf632a887c87e7159f8d4d16b324ac33b6b",
+      "human_review": "pending",
+      "raw_input_sha256": "54f8d4c8e7269669c8af483bc5d6114b38dfd34c22c0befcef86aa0047871fad"
+    },
+    {
+      "framework_version": "0.1.0",
+      "operation": "variant",
+      "input_sha256": "ce8b31042f5747767da277acaf93fa03cc19a83fac60e29fe2e68d53611f2c96",
+      "parameters": {
+        "reference_id": "synthetic-cds-001.1",
+        "reference_sequence": "ATGGCTTTT",
+        "sample_id": "001",
+        "position": 6,
+        "reference_allele": "T",
+        "alternate_allele": "C",
+        "cds_start": 1,
+        "strand": "+",
+        "genetic_code": 1
+      },
+      "result": {
+        "status": "VALID",
+        "findings": [],
+        "consequence": "synonymous",
+        "codon_number": 2,
+        "reference_codon": "GCT",
+        "alternate_codon": "GCC",
+        "reference_amino_acid": "A",
+        "alternate_amino_acid": "A",
+        "sample_id": "001",
+        "reference_id": "synthetic-cds-001.1",
+        "reference_sha256": "3a6cabb2b555a9afd6b098edf1b8d9cc33f2a12597d582b27bcd34d58dbae04d",
+        "position": 6,
+        "cds_start": 1,
+        "cds_end": 9,
+        "strand": "+",
+        "genetic_code": 1,
+        "coordinates": "1-based inclusive on supplied reference",
+        "limitation": "Consequence only; no phenotype, resistance or pathogenicity inference. Contiguous CDS and SNVs only."
+      },
+      "result_sha256": "c58d80e21b01d9609df6052832b00cf9c540e4a6a810887fa2128c8dc8415b08",
+      "human_review": "pending",
+      "raw_input_sha256": "e904b9318ec367fce5658879fdfb1565a060878091c240dbeaafa8f0488ba51b"
+    },
+    {
+      "framework_version": "0.1.0",
+      "operation": "reference",
+      "input_sha256": "10cb2a2ecda95727115be5608fdbe13d37b8cd3cc26d3d27939bfa7f4a06a8b4",
+      "parameters": {
+        "requested_accession": "synthetic-cds-001.1",
+        "retrieved_accession": "synthetic-cds-001.1"
+      },
+      "result": {
+        "status": "CONSISTENT",
+        "findings": [],
+        "reference_accession": "synthetic-cds-001.1",
+        "limitation": "Local consistency only, not live accession existence or biological suitability validation"
+      },
+      "result_sha256": "71ef5532ccd25b0f89a09fcf2e5619a2927b996e2972e820191fa2d9c81dc8aa",
+      "human_review": "pending",
+      "raw_input_sha256": "d88ed0870309770cf6490b61e42852978464caac98a5b399df0143e1377ada7a"
+    },
+    {
+      "framework_version": "0.1.0",
+      "operation": "alignment",
+      "input_sha256": "0eabb85e01bb9cc2b170b12284decab3abb9432a3b50a45012d837e4c2140e8a",
+      "parameters": {
+        "reference_id": "synthetic-cds-001.1",
+        "records": {
+          "synthetic-cds-001.1": "ATGGCT-TTT",
+          "001": "ATGGCC-TTT",
+          "002": "ATGGATATTT"
+        },
+        "ungapped_reference": "ATGGCTTTT"
+      },
+      "result": {
+        "status": "VALID",
+        "findings": [],
+        "reference_coordinate_map": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          null,
+          7,
+          8,
+          9
+        ],
+        "differences": [
+          {
+            "sample_id": "002",
+            "alignment_column": 5,
+            "reference_position": 5,
+            "reference_base": "C",
+            "sample_base": "A",
+            "kind": "substitution"
+          },
+          {
+            "sample_id": "001",
+            "alignment_column": 6,
+            "reference_position": 6,
+            "reference_base": "T",
+            "sample_base": "C",
+            "kind": "substitution"
+          },
+          {
+            "sample_id": "002",
+            "alignment_column": 7,
+            "reference_position": null,
+            "reference_base": "-",
+            "sample_base": "A",
+            "kind": "gap"
+          }
+        ],
+        "coordinates": "1-based alignment and ungapped reference; inserted columns have null reference position",
+        "limitation": "Checks an existing alignment; does not optimize alignment or normalize indels"
+      },
+      "result_sha256": "ba704e972e7d3c8f17313076db79b46d74f30f366a6d1afc59c05eb67b9715a0",
+      "human_review": "pending",
+      "raw_input_sha256": "52bcbd49c471b9d79779af7916cdd69db32e6fe0ccb1cea27822afb7ed070db4"
+    },
+    {
+      "framework_version": "0.1.0",
+      "operation": "pcr",
+      "input_sha256": "709b7db12222949369b64db39cc66651c58674da190eeb4183dbe90e694094ce",
+      "parameters": {
+        "sequence": "AAAGGGCCC",
+        "forward_primer": "AAA",
+        "reverse_primer": "GGG",
+        "min_product_length": 1,
+        "max_product_length": 100
+      },
+      "result": {
+        "status": "PREDICTED_PRODUCTS",
+        "findings": [],
+        "products": [
+          {
+            "start": 1,
+            "end": 9,
+            "strand": "+",
+            "length": 9,
+            "sequence": "AAAGGGCCC",
+            "ambiguous": false
+          }
+        ],
+        "limitation": "Linear local templates; zero incompatible bases, IUPAC-compatible possible matches, inward non-overlapping primers, both orientations. No mismatches, thermodynamics, genome-wide specificity or experimental validation."
+      },
+      "result_sha256": "194ec40d46c5575ea39b491303af3dd2ac7841e250de0f00ebf4d7d44afa6f60",
+      "human_review": "pending",
+      "raw_input_sha256": "d0e9b8affbe0a9f83ec12d0e5f7e7535de133c780aa64ba8605e9644f0db449a"
+    },
+    {
+      "framework_version": "0.1.0",
+      "operation": "restriction",
+      "input_sha256": "705e7c8636ddfbe9c9f51d8044548cd6841f1d1fd9d0b722781631522871e537",
+      "parameters": {
+        "sequence": "AAGAATTCTTGAATTC",
+        "recognition_site": "GAATTC"
+      },
+      "result": {
+        "status": "PREDICTED_SITES",
+        "findings": [],
+        "sites": [
+          {
+            "start": 3,
+            "end": 8,
+            "orientations": [
+              "+",
+              "-"
+            ]
+          },
+          {
+            "start": 11,
+            "end": 16,
+            "orientations": [
+              "+",
+              "-"
+            ]
+          }
+        ],
+        "limitation": "User-supplied recognition motif only; possible IUPAC matches. No enzyme database, cleavage offsets, methylation or digest fragments inferred."
+      },
+      "result_sha256": "d57ad5f07c0a88861d9712a06a568c64419e42d7d30095520d66cbba9cc46488",
+      "human_review": "pending",
+      "raw_input_sha256": "f66896ae0d9c82385f146901fd8bca21bb38b91c29fe6a093039397201263b51"
+    },
+    {
+      "framework_version": "0.1.0",
+      "operation": "summary",
+      "input_sha256": "ba628190f6e0cb40fea08fb7a47f33bed087c79622657798e94501735ba8e7b9",
+      "parameters": {
+        "values": [
+          1.2,
+          1.11,
+          0.8,
+          1.5,
+          1.3
+        ],
+        "units": "synthetic response units"
+      },
+      "result": {
+        "status": "DESCRIPTIVE_ONLY",
+        "findings": [],
+        "n": 5,
+        "mean": 1.182,
+        "median": 1.2,
+        "sample_sd": 0.25810850431553006,
+        "minimum": 0.8,
+        "maximum": 1.5,
+        "limitation": "Descriptive numbers; no independence, model assumptions, confidence interval or hypothesis test asserted"
+      },
+      "result_sha256": "6e682e6f765ee89c6ef8d87f1daee9aba7abe0d6a4c64e69b3f0a9e3eb867a3e",
+      "human_review": "pending",
+      "raw_input_sha256": "75f584af5e469b2b8e2767b34041e3b324cebd4dca8971a5eefcaf536428246b"
+    },
+    {
+      "framework_version": "0.1.0",
+      "operation": "evidence",
+      "input_sha256": "d306a3d61852e1db771e642037f71ec5edc19fd0e4cc2cffd814ef7f08e97a8d",
+      "parameters": {
+        "sources": {
+          "synthetic-study-001": {
+            "doi": "10.5555/arf.fixture.001",
+            "access_level": "provided_excerpt_only",
+            "text": "Growth was reduced in agar plates. Field efficacy was not evaluated."
+          }
+        },
+        "claims": [
+          {
+            "claim_id": "C001",
+            "claim": "The treatment prevents field infection.",
+            "source_id": "synthetic-study-001",
+            "quotation": "Field efficacy was not evaluated.",
+            "locator": "Synthetic excerpt, sentence 2",
+            "support_verdict": "unsupported"
+          },
+          {
+            "claim_id": "C002",
+            "claim": "An independent study replicated the effect.",
+            "source_id": "missing-source",
+            "support_verdict": "unverified"
+          }
+        ]
+      },
+      "result": {
+        "status": "INCOMPLETE",
+        "findings": [
+          "SOURCE_MISSING"
+        ],
+        "claims": [
+          {
+            "claim_id": "C001",
+            "findings": []
+          },
+          {
+            "claim_id": "C002",
+            "findings": [
+              "SOURCE_MISSING"
+            ]
+          }
+        ],
+        "limitation": "Quotation presence does not establish entailment. Assess original evidence independently; human review pending."
+      },
+      "result_sha256": "c258d2ab19024a6e8fa0082ce6be4c69d1c4866c2479b5f7acc74e4bb1ca2f88",
+      "human_review": "pending",
+      "raw_input_sha256": "df3ebdfc44071be9e45478fd61ee3f2fb332719d5d17cbb152d2d9114a4cb2b9"
+    }
+  ]
+}

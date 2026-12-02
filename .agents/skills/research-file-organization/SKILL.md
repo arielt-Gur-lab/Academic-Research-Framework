@@ -3,7 +3,7 @@ name: research-file-organization
 description: "Organize research files with explicit inventories, provenance and reversible mappings while protecting original data."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Authorized directory scope, current inventory, project/sample identifiers, desir
 ## Expected outputs
 
 File inventory, organization plan or authorized reorganized files, path mapping and integrity verification.
+
+## Reporting contract
+
+Keep Inventory and reversible path plan in the requested native format. Preserve CSV/Excel inventory; JSON hashes/path mapping; Markdown plan. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 

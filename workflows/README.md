@@ -1,6 +1,6 @@
 # Coordinated research workflows
 
-These seven JSON definitions specify artifact handoffs between the canonical portable roles in `agents/portable-definitions`. The `agent` values use native role identifiers with underscores. They are execution plans, not claims that every specialized tool is installed or every workflow has passed an end-to-end scientific evaluation.
+These eight JSON definitions specify artifact handoffs between the canonical portable roles in `agents/portable-definitions`. The `agent` values use native role identifiers with underscores. They are execution plans, not claims that every specialized tool is installed or every workflow has passed an end-to-end scientific evaluation.
 
 ## Inputs and execution
 
@@ -43,3 +43,7 @@ Use PASS, FAIL, PARTIAL and NOT TESTED for executed validation results. Keep exe
 | `published-study-replication.json` | Attempt a bounded computational replication | Reproducibility report; limitations; follow-up plan |
 
 For small tasks, use an individual skill rather than forcing a full workflow. Parallel execution is optional and should only be used when independent work justifies the coordination cost.
+
+## Biotechnology product development
+
+`biotechnology-product-development.json` starts with the intended user, biological function and requirements. It compares mechanisms and budgets before prototype planning. Its specialist routing map is conditional and does not automatically run every assay, sequence or fluidic skill. Preserve unresolved specialist questions as gates. The SNP scenario in `references/instrument-free-genotyping.md` is optional illustration only; no target, instrument constraint, cost ceiling or readout is inherited from it.

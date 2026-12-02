@@ -7,17 +7,17 @@ ARF is a repository-scoped research assistant framework. Its scientific decision
 | Component | Canonical source | Responsibility |
 | --- | --- | --- |
 | Scientific policy | Root `AGENTS.md` and policy documentation | Evidence classification, raw-data protection, human review, routing |
-| 44 skills | `.agents/skills/<name>/SKILL.md` and adjacent referenced resources | Task-specific activation, methodology, expected outputs, verification and failure handling |
-| 12 agent roles | `agents/portable-definitions/` | Scope, inputs, outputs, assigned skills, permissions, limitations and handoffs |
+| 52 skills | `.agents/skills/<name>/SKILL.md` and adjacent referenced resources | Task-specific activation, methodology, expected outputs, verification and failure handling |
+| 13 agent roles | `agents/portable-definitions/` | Scope, inputs, outputs, assigned skills, permissions, limitations and handoffs |
 | Native Codex configuration | Generated `.codex/agents/*.toml` | Render portable roles into the documented native schema |
-| Seven coordinated workflows | `workflows/` | Order work, define acceptance gates and independent review boundaries |
+| Eight coordinated workflows | `workflows/` | Order work, define acceptance gates and independent review boundaries |
 | Deterministic analysis | `tools/` | Parse and validate data, compute reproducible results, export framework artifacts |
 | Provenance registry | `registry/` | Version, origin, upstream decisions, skill/agent mappings and validation status |
 | Tests and benchmarks | `tests/`, `benchmarks/`, `fixtures/` | Public or synthetic inputs, expected outcomes and executable regression checks |
 | Evidence of execution | `reports/` | Actual commands, observations, failures, unresolved checks and limitations |
 | ChatGPT and plugin distributions | Generated export/package directories | Derived artifacts, never separately edited source copies |
 
-The 44 skills comprise nine P0 integrity skills, seventeen P1 bioinformatics/molecular biology skills, twelve P2 research-development skills and six P3 operations skills. Skill availability does not imply that every external engine or scientific workflow was executed. An instruction-only skill is a reusable procedure, not a substitute for the software or evidence it requires.
+The current 52 skills span scientific integrity, molecular biology, bioinformatics, research development, reporting, operations and biotechnology product engineering. Read registry/skills.json for current priorities and mappings. Skill availability does not imply that every external engine or scientific workflow was executed. An instruction-only skill is a reusable procedure, not a substitute for the software or evidence it requires.
 
 The Python runtime baseline is 3.11 or later. The deterministic core uses the standard library, keeping installation offline and dependency-free. Optional scientific engines must be separately inspected, version-pinned, and documented before use. Their absence must produce a disclosed limitation, not an improvised equivalent calculation.
 

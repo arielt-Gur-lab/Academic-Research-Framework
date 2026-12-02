@@ -3,7 +3,7 @@ name: academic-writing-improvement
 description: "Improve scientific English and argument clarity while preserving the author's evidence, meaning and uncertainty."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Original text, intended audience/journal, desired edit depth, terminology prefer
 ## Expected outputs
 
 Edited passage with concise rationale for meaning-sensitive changes and unresolved scientific questions.
+
+## Reporting contract
+
+Keep Markdown or DOCX edited text and rationale in the requested native format. Preserve JSON change ledger. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 

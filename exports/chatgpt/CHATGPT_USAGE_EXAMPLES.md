@@ -1,5 +1,5 @@
-ARF version: 0.1.0
-Canonical SHA-256: 926d42b420f5351b79eab75ccf75dc1ea75800d6124daad3e8f735c3faa404b0
+ARF version: 0.2.0
+Canonical SHA-256: ce3336c8a713a6f8ba1e906563f1a7c89445f851180a329c7b2c5682afcbb2bf
 Generated snapshot; no automatic synchronization.
 
 # Everyday use
@@ -15,6 +15,13 @@ Generated snapshot; no automatic synchronization.
   before interpreting substitutions. Execute calculations only if a suitable tool is available."
 - Experimental review: "Use experimental-design-review and statistical-assumption-validation.
   Identify my treatment assignment unit, missing controls and biological replication."
+- Biotechnology product: "Use biotechnology_product_engineer and the biotechnology-product-development
+  workflow. Start with my intended user, biological function and product requirements.
+  Compare architectures, quantify the limiting assumptions and plan staged prototypes.
+  Apply assay, sequence or microfluidic skills only when relevant to this product."
+- Consensus discovery: "Use scientific-literature-search with Consensus when accessible.
+  Record actual queries, filters and access limits, then verify claims in primary papers.
+  Mark Consensus NOT RUN if unavailable; do not substitute generated summaries."
 - Learning: "Use Academic Mentor with critical-paper-reading. Let me propose an interpretation,
   then challenge it using the paper's evidence and suggest one concrete reading exercise."
 - Version check: "Read the ARF version and canonical SHA-256 from uploaded files. Report

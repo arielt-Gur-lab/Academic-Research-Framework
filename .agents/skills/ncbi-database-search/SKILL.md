@@ -3,7 +3,7 @@ name: ncbi-database-search
 description: "Find and retrieve relevant public NCBI records for an explicitly defined organism, gene or accession question."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Question, target database, organism/taxid when known, locus/identifier, search c
 ## Expected outputs
 
 Search log, candidate records with accession.version and selection rationale, retrieved artifacts and unresolved record-identity questions.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include candidate records and selection rationale using searchable reference table. Retain JSON query log and candidate records; native GenBank/FASTA. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

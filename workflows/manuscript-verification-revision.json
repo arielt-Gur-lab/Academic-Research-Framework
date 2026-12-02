@@ -78,5 +78,32 @@
       "independent_review": false
     }
   ],
-  "human_review_required": true
+  "human_review_required": true,
+  "reporting": {
+    "skill": "interactive-scientific-reporting",
+    "policy": "One integrated scientific HTML report when evidence navigation, comparison or coordinate inspection adds value; retain concise narrative/native outputs otherwise.",
+    "integration_stage": "revision",
+    "preferred_outputs": [
+      "reports/final_report.html",
+      "reports/final_report.json"
+    ],
+    "preserve_existing_artifact_contracts": true,
+    "native_artifacts": "Keep FASTA, CSV, original records, figures, scripts and execution logs in their existing run locations.",
+    "required_content": [
+      "research question and principal findings",
+      "observations versus predictions and interpretations",
+      "evidence and source locators",
+      "methods, parameters and provenance",
+      "missing evidence, contradictions and limitations",
+      "next actions and human review status"
+    ],
+    "missing_evidence": "UNAVAILABLE/UNVERIFIED; never convert an absent engine or source to validated evidence.",
+    "verification": [
+      "displayed values and identifiers agree with structured results",
+      "coordinate conventions and reference versions preserved",
+      "offline interaction and actual browser view checked",
+      "print readability inspected; unperformed checks marked NOT TESTED"
+    ],
+    "ledger_compatibility": "These presentation companions are additive. Existing requires/produces keys and receipt semantics remain unchanged; the final-stage agent records companion paths and hashes in its existing report or manifest."
+  }
 }

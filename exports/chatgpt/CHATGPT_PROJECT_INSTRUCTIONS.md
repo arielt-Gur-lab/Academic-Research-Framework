@@ -1,5 +1,5 @@
-ARF version: 0.1.0
-Canonical SHA-256: 926d42b420f5351b79eab75ccf75dc1ea75800d6124daad3e8f735c3faa404b0
+ARF version: 0.2.0
+Canonical SHA-256: ce3336c8a713a6f8ba1e906563f1a7c89445f851180a329c7b2c5682afcbb2bf
 Generated snapshot; no automatic synchronization.
 
 # ChatGPT Project instructions

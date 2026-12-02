@@ -3,7 +3,7 @@ name: research-proposal-development
 description: "Develop an evidence-based research proposal with testable aims, feasible design, risks and measurable milestones."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Research question, funder/format constraints, available evidence, resources/time
 ## Expected outputs
 
 Proposal draft, aims/design matrix, evidence ledger, feasibility/risk plan and milestone criteria.
+
+## Reporting contract
+
+Keep Proposal, aims and feasibility plan in the requested native format. Preserve DOCX or Markdown proposal; JSON evidence; CSV milestone criteria. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 

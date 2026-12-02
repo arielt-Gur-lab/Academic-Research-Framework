@@ -3,7 +3,7 @@ name: fasta-quality-control
 description: "Inspect DNA FASTA files for structural, alphabet, identifier and length problems before analysis."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Original FASTA file, expected molecule type, identifier convention and any expli
 ## Expected outputs
 
 Per-record QC summary, file hash, preserved IDs, issues and disposition for downstream use.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include per-record qc and disposition using sequence table; QC findings. Retain JSON QC; original FASTA; derived FASTA only after authorized transformation. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

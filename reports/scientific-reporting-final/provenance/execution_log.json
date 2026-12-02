@@ -1,0 +1,202 @@
+[
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\arf.py",
+      "analyze",
+      "fasta",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\inputs\\fasta.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\fasta.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\arf.py",
+      "analyze",
+      "variant",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\inputs\\variant.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\variant.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\arf.py",
+      "analyze",
+      "reference",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\inputs\\reference.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\reference.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\arf.py",
+      "analyze",
+      "alignment",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\inputs\\alignment.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\alignment.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\arf.py",
+      "analyze",
+      "pcr",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\inputs\\pcr.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\pcr.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\arf.py",
+      "analyze",
+      "restriction",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\inputs\\restriction.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\restriction.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\arf.py",
+      "analyze",
+      "summary",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\inputs\\summary.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\summary.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\arf.py",
+      "analyze",
+      "evidence",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\inputs\\evidence.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\evidence.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\report.py",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\fasta.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\reference.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\variant.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\alignment.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\pcr.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\restriction.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\reports\\sequence_findings.html",
+      "--title",
+      "Sequence Findings",
+      "--synthetic"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"html\": \"C:\\\\Users\\\\Ariel\\\\OneDrive\\\\\\u05de\\u05e1\\u05de\\u05db\\u05d9\\u05dd\\\\ChatGPT\\\\academic skills\\\\Academic-Research-Framework\\\\reports\\\\scientific-reporting-final\\\\reports\\\\sequence_findings.html\", \"json\": \"C:\\\\Users\\\\Ariel\\\\OneDrive\\\\\\u05de\\u05e1\\u05de\\u05db\\u05d9\\u05dd\\\\ChatGPT\\\\academic skills\\\\Academic-Research-Framework\\\\reports\\\\scientific-reporting-final\\\\reports\\\\sequence_findings.json\", \"html_sha256\": \"5fcebe9240d6ffe0872d0324e7d5e1ca5c10ee70bd9c06152d395bdaea2c74a5\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\report.py",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\evidence.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\reports\\literature_evidence.html",
+      "--title",
+      "Literature Evidence",
+      "--synthetic"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"html\": \"C:\\\\Users\\\\Ariel\\\\OneDrive\\\\\\u05de\\u05e1\\u05de\\u05db\\u05d9\\u05dd\\\\ChatGPT\\\\academic skills\\\\Academic-Research-Framework\\\\reports\\\\scientific-reporting-final\\\\reports\\\\literature_evidence.html\", \"json\": \"C:\\\\Users\\\\Ariel\\\\OneDrive\\\\\\u05de\\u05e1\\u05de\\u05db\\u05d9\\u05dd\\\\ChatGPT\\\\academic skills\\\\Academic-Research-Framework\\\\reports\\\\scientific-reporting-final\\\\reports\\\\literature_evidence.json\", \"html_sha256\": \"61de4ef4d5105a3b0e728c81056e55bf268d8cdb9a247330e04375403b863a7f\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\report.py",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\interpretation.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\fasta.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\variant.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\reference.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\alignment.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\pcr.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\restriction.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\summary.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\evidence.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\reports\\integrated_research.html",
+      "--title",
+      "Integrated Research",
+      "--synthetic"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"html\": \"C:\\\\Users\\\\Ariel\\\\OneDrive\\\\\\u05de\\u05e1\\u05de\\u05db\\u05d9\\u05dd\\\\ChatGPT\\\\academic skills\\\\Academic-Research-Framework\\\\reports\\\\scientific-reporting-final\\\\reports\\\\integrated_research.html\", \"json\": \"C:\\\\Users\\\\Ariel\\\\OneDrive\\\\\\u05de\\u05e1\\u05de\\u05db\\u05d9\\u05dd\\\\ChatGPT\\\\academic skills\\\\Academic-Research-Framework\\\\reports\\\\scientific-reporting-final\\\\reports\\\\integrated_research.json\", \"html_sha256\": \"371b986e74f2b1f8f45e9ddd718a5752f957ed5c4683407ed4ca676c172a427a\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "-B",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\tools\\report.py",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\interpretation.json",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\results\\variant.json",
+      "--output",
+      "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\reports\\scientific-reporting-final\\reports\\rtl_example.html",
+      "--title",
+      "Rtl Example",
+      "--synthetic",
+      "--lang",
+      "he"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"html\": \"C:\\\\Users\\\\Ariel\\\\OneDrive\\\\\\u05de\\u05e1\\u05de\\u05db\\u05d9\\u05dd\\\\ChatGPT\\\\academic skills\\\\Academic-Research-Framework\\\\reports\\\\scientific-reporting-final\\\\reports\\\\rtl_example.html\", \"json\": \"C:\\\\Users\\\\Ariel\\\\OneDrive\\\\\\u05de\\u05e1\\u05de\\u05db\\u05d9\\u05dd\\\\ChatGPT\\\\academic skills\\\\Academic-Research-Framework\\\\reports\\\\scientific-reporting-final\\\\reports\\\\rtl_example.json\", \"html_sha256\": \"dca64d58a98893fef8c1b9e878d5a4853b03d43d5b67c6324a84cf74bbba905c\"}\n",
+    "stderr": ""
+  }
+]

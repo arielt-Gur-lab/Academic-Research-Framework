@@ -3,7 +3,7 @@ name: phylogenetic-analysis
 description: "Plan, run with available vetted engines, or review a phylogenetic analysis with alignment, model and support checks."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Homologous sequences and IDs, provenance, taxon sampling, outgroup rationale, al
 ## Expected outputs
 
 Tree files, alignment and provenance, model/support settings, annotated interpretation, sensitivity findings and unresolved branches.
+
+## Reporting contract
+
+Use HTML only when actual externally produced data and a suitable viewer are available; unavailable visualization remains NOT TESTED. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include tree interpretation and uncertain branches using tree visualization only from executed external analysis. Retain Newick/Nexus tree; alignment FASTA; JSON settings/support; SVG/PDF figure. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

@@ -3,7 +3,7 @@ name: experimental-design-review
 description: "Review experimental designs for interpretable comparisons, controls, biological replication, confounding and feasibility."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Hypotheses, organism/system, interventions, outcomes, experimental units, alloca
 ## Expected outputs
 
 Design review with unit/replicate map, control matrix, confounders, analysis compatibility, priority changes and provisional acceptance.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include units, controls and design limitations using control matrix; design diagram when supported. Retain JSON design and assumptions; CSV groups/replicates; Markdown protocol. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

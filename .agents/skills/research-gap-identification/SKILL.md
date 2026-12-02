@@ -3,7 +3,7 @@ name: research-gap-identification
 description: "Identify defensible research gaps from a mapped body of evidence rather than from unsupported claims of novelty."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -25,9 +25,15 @@ Research scope, completed search log, evidence map, competing findings, methodol
 
 Gap table with supporting evidence/search boundary, uncertainty, candidate question, value, feasibility and next verification search.
 
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include research gaps and feasibility using evidence/decision table. Retain JSON gap ledger; CSV candidates; Markdown rationale. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
+
 ## Verification and tools
 
 Check the strongest novelty statement against current primary literature and record what was inaccessible. A missing search hit is not proof no work exists.
+
+Consensus may generate candidate gaps or surface adjacent mechanisms; use `references/consensus-literature-discovery.md` from the ARF root when doing so. Challenge every candidate with alternative terminology, relevant subject databases and backward/forward citation searches. An empty ranked result set, sparse generated gap matrix or absent Meter cannot establish novelty. Bound statements to the searches actually executed and the studies actually screened.
 
 Use actual available tools and retain execution records. For supported offline operations, inspect `python tools/arf.py --help` and the documented input schema from the ARF repository root. Do not substitute an imagined calculation or tool run.
 

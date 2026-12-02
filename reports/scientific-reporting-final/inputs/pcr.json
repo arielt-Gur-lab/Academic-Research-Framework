@@ -1,0 +1,7 @@
+{
+  "sequence": "AAAGGGCCC",
+  "forward_primer": "AAA",
+  "reverse_primer": "GGG",
+  "min_product_length": 1,
+  "max_product_length": 100
+}

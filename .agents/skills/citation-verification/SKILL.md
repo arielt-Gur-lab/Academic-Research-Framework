@@ -3,7 +3,7 @@ name: citation-verification
 description: "Check whether cited primary sources support specific manuscript or report statements, including quotations and context."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -21,9 +21,15 @@ Claim text with stable IDs, cited references/DOIs, accessible source passages or
 3. Extract a short exact supporting passage only if accessible; retain its locator. Mark abstract-only access explicitly and avoid presenting it as full-text verification.
 4. Classify supported, partially supported, contradicted, unsupported or inaccessible. Explain each judgment and propose a narrower statement where warranted.
 
+For Consensus-derived citations, carry the discovery URL separately from the original source URL/DOI. Verify citation identity independently, then inspect the actual supporting passage and its context. A generated answer, Meter classification or linked citation is not a verified claim; even a displayed grounding quote needs source/locator verification. Mark unverifiable wording UNVERIFIED rather than reconstructing it from a summary.
+
 ## Expected outputs
 
 Claim-by-citation matrix with DOI when available, exact short quotation and locator, access level, support classification and suggested corrections.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include claim support and corrections using evidence matrix. Retain JSON claim-source ledger; CSV matrix. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

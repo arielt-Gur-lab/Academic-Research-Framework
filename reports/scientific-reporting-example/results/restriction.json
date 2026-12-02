@@ -1,0 +1,35 @@
+{
+  "framework_version": "0.1.0",
+  "operation": "restriction",
+  "input_sha256": "705e7c8636ddfbe9c9f51d8044548cd6841f1d1fd9d0b722781631522871e537",
+  "parameters": {
+    "sequence": "AAGAATTCTTGAATTC",
+    "recognition_site": "GAATTC"
+  },
+  "result": {
+    "status": "PREDICTED_SITES",
+    "findings": [],
+    "sites": [
+      {
+        "start": 3,
+        "end": 8,
+        "orientations": [
+          "+",
+          "-"
+        ]
+      },
+      {
+        "start": 11,
+        "end": 16,
+        "orientations": [
+          "+",
+          "-"
+        ]
+      }
+    ],
+    "limitation": "User-supplied recognition motif only; possible IUPAC matches. No enzyme database, cleavage offsets, methylation or digest fragments inferred."
+  },
+  "result_sha256": "d57ad5f07c0a88861d9712a06a568c64419e42d7d30095520d66cbba9cc46488",
+  "human_review": "pending",
+  "raw_input_sha256": "f66896ae0d9c82385f146901fd8bca21bb38b91c29fe6a093039397201263b51"
+}

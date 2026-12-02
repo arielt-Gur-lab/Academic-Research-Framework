@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0 — 2026-12-02
+
+- Added interactive scientific reporting, offline HTML/JSON rendering,
+  analysis CLI integration, synthetic examples and report regression checks.
+- Added seven biotechnology product skills, a product-engineer role and a development workflow;
+  the framework now contains 52 skills, 13 roles and eight workflows.
+- Added an offline framework dashboard, searchable skill catalog and linked source readers.
+- Added generated Claude Code skills/subagents and Claude Projects bundles from canonical sources.
+- Updated skill, role and workflow reporting guidance and Consensus discovery references.
+- Reworked the main README around the HTML overview, capability summary and navigation;
+  corrected remote-repository information and refreshed versioned export instructions.
+- Regenerated host exports and dashboard for 0.2.0. See reports/release-0.2.0.md for checks
+  performed on this release; earlier execution reports remain historical evidence.
+
 ## 0.1.0 — 2026-12-02
 
 - Added 44 original P0–P3 skills, 12 portable agents with generated native Codex configurations,

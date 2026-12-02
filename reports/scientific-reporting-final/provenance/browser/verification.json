@@ -1,0 +1,69 @@
+{
+  "browser": "151.0.7922.34",
+  "offline": true,
+  "checks": [
+    {
+      "report": "sequence_findings",
+      "status": "PASS",
+      "checks": [
+        "embedded JSON equality",
+        "offline load",
+        "filter/reset",
+        "sort state",
+        "JSON download equality",
+        "mobile overflow",
+        "whole words on mobile and print",
+        "print restores hidden rows and methods",
+        "screenshots and PDF"
+      ]
+    },
+    {
+      "report": "literature_evidence",
+      "status": "PASS",
+      "checks": [
+        "embedded JSON equality",
+        "offline load",
+        "filter/reset",
+        "sort state",
+        "JSON download equality",
+        "mobile overflow",
+        "whole words on mobile and print",
+        "print restores hidden rows and methods",
+        "screenshots and PDF"
+      ]
+    },
+    {
+      "report": "integrated_research",
+      "status": "PASS",
+      "checks": [
+        "embedded JSON equality",
+        "offline load",
+        "filter/reset",
+        "sort state",
+        "JSON download equality",
+        "mobile overflow",
+        "whole words on mobile and print",
+        "print restores hidden rows and methods",
+        "screenshots and PDF"
+      ]
+    },
+    {
+      "report": "rtl_example",
+      "status": "PASS",
+      "checks": [
+        "embedded JSON equality",
+        "offline load",
+        "filter/reset",
+        "sort state",
+        "JSON download equality",
+        "mobile overflow",
+        "whole words on mobile and print",
+        "print restores hidden rows and methods",
+        "screenshots and PDF"
+      ]
+    }
+  ],
+  "javascript_errors": [],
+  "network_requests": [],
+  "status": "PASS"
+}

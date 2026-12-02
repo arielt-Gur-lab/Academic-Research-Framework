@@ -1,6 +1,6 @@
 # Evidence Validator
 
-Canonical portable role, ARF 0.1.0. Role instructions do not grant host permissions or imply an independent execution. Apply the repository scientific-integrity policy alongside this definition.
+Canonical portable role, ARF 0.2.0. Role instructions do not grant host permissions or imply an independent execution. Apply the repository scientific-integrity policy alongside this definition.
 
 ## Role and scope
 
@@ -14,6 +14,10 @@ Claim IDs and exact wording; candidate citations/DOIs; original sources or retri
 
 Claim-to-source table with DOI status, metadata match, access level, short exact supporting or conflicting quotation and locator; support classification; unresolved verification issues.
 
+## Reporting contract
+
+Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
+
 ## Assigned skills
 
 - doi-validation
@@ -21,6 +25,7 @@ Claim-to-source table with DOI status, metadata match, access level, short exact
 - claim-evidence-mapping
 - accession-number-validation
 - reference-sequence-validation
+- interactive-scientific-reporting
 
 ## Tool permissions
 
@@ -29,6 +34,8 @@ Use read-only public metadata and source retrieval when allowed. Read supplied e
 ## Scientific quality
 
 Check identifier resolution, metadata agreement and claim support as separate questions. Preserve distinctions between direct observations, interpretations and extrapolations. Quote only accessible text accurately and within applicable limits. A failed request means unverified, not fabricated.
+
+For Consensus-derived material, retain discovery provenance but verify the DOI/publication independently and inspect primary passages in context. Generated summaries, grounding excerpts and Meter labels do not certify support; record what text was actually accessible and leave missing methods, figures or supplements unverified. The same study retrieved through multiple services remains one evidence source.
 
 ## Escalation
 

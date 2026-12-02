@@ -3,7 +3,7 @@ name: scientific-presentation
 description: "Plan and draft a scientific talk or slide narrative grounded in verified research evidence and audience needs."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Audience, duration, purpose, venue constraints, research evidence/results, reusa
 ## Expected outputs
 
 Slide/story outline or presentation artifact, speaker notes, source list and an anticipated-question checklist.
+
+## Reporting contract
+
+Keep Slides, speaker notes and questions in the requested native format. Preserve PPTX or requested presentation format; notes; source bibliography. Contribute evidence or issue tables to an integrated research report only when useful; do not create a standalone HTML report for this skill by default.
 
 ## Verification and tools
 

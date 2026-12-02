@@ -1,9 +1,44 @@
-# Academic Research Framework (ARF)
+<div align="center">
 
-ARF 0.1.0 is a local, versioned research-support framework for molecular biology, bioinformatics,
-plant pathology and related doctoral research. It combines 44 reusable skills, 12 specialized
-agent definitions, seven coordinated workflows and 15 bounded deterministic analysis operations.
-Scientific conclusions require human review. It does not certify assays or replace primary evidence.
+# Academic Research Framework
+### Your research, connected.
+
+Move from a question to a reviewable result. Find the right capability,
+follow its handoffs, and keep uncertainty visible.
+
+**Version 0.2.0 · Local research support · Python 3.11+**
+
+[Explore the dashboard](dashboard/index.html) · [Browse skills](dashboard/skills.html) · [Quick start](#start-using-it) · [Changelog](CHANGELOG.md)
+
+</div>
+
+---
+
+| 52 registered skills | 13 agent definitions | 8 research workflows | 15 local operations |
+|:---:|:---:|:---:|:---:|
+| Reusable scientific procedures | Roles, boundaries and handoffs | Explicit artifact contracts | Bounded deterministic utilities |
+
+ARF connects literature, molecular biology, bioinformatics, plant pathology and related
+doctoral research in one versioned framework. Use it in **Codex**, **ChatGPT Projects**,
+**Claude Code** or **Claude Projects**, with canonical instructions and generated adapters.
+
+## Explore the framework
+
+| Start here | What you will find |
+|---|---|
+| [Framework overview](dashboard/index.html) | An offline HTML introduction, capability counts and recorded validation evidence |
+| [Skill catalog](dashboard/skills.html) | Searchable scientific procedures and their scope |
+| [Sequence, reference and variants](dashboard/sequence-reference-variants.html) | QC → reference → variants → audit → integration |
+| [Scientific HTML reports](documentation/scientific-reporting.md) | Interactive evidence tables and sequence views with JSON companions |
+| [Architecture](documentation/architecture.md) | How skills, roles, workflows and deterministic tools fit together |
+
+Open `dashboard/index.html` locally after cloning to use the HTML interface. GitHub displays
+the HTML source; the README provides a GitHub-compatible overview of the same project.
+The dashboard is a presentation prototype: it does not launch agents or execute analyses.
+
+> **Human judgment stays in the loop.** Review original evidence, unresolved contradictions
+> and the limits of each operation before accepting a scientific conclusion. Registered
+> capabilities and passing synthetic tests do not certify assays or establish scientific validity.
 
 ## Start using it
 
@@ -52,10 +87,29 @@ On other systems: `python3 -m venv --without-pip .venv`, then run the Python scr
 | Manuscript verification and revision | `workflows/manuscript-verification-revision.json` |
 | Project gaps and next actions | `workflows/research-status-action-plan.json` |
 | Published-study computational replication | `workflows/published-study-replication.json` |
+| Biotechnology product requirements, feasibility and prototypes | `workflows/biotechnology-product-development.json` |
 
 The workflow ledger verifies handoff artifacts and their hashes; the host performs actual agent
 delegation. It does not launch models or certify the content of a report. See `workflows/README.md`
 and `documentation/tool-reference.md` for state/receipt commands and schemas.
+
+## Biotechnology products and Consensus
+
+Use `biotechnology_product_engineer` to work backward from the intended user and biological
+function to requirements, architecture, quantitative feasibility, manufacturing cost and
+staged prototypes. Its seven new skills cover feasibility, biosensors, molecular assays,
+fluidics, prototyping, cost and assay user experience. Select only relevant mechanisms;
+SNP/home-genotyping is an optional illustration, not the agent's scope or a default brief.
+
+> Use Biotechnology Product Engineer on my product brief. Compare feasible architectures,
+> expose limiting assumptions, and plan measurable prototype gates before detailed design.
+
+Literature Researcher and seven literature/evidence skills now support Consensus discovery
+through actually available connectors, authorized browsing or supplied results. Preserve queries,
+filters and access limits, and verify claims in original papers. This update does not connect
+an account or add a bundled Consensus client. See `references/consensus-literature-discovery.md`.
+
+See `reports/biotechnology-consensus-update.md` for validation and remaining limits.
 
 ## What is automated
 
@@ -80,20 +134,36 @@ and may contain sensitive data: use a private run directory. No raw research dat
 4. Ask: “Read the ARF version and canonical hash, then use the citation-verification skill.”
 5. Supply the evidence you want analyzed. Require actual source/tool access to be disclosed.
 
-The core file contains all 44 full skill instructions; the agent registry contains all 12 roles.
+The core file contains all 52 full skill instructions and shared references; the agent registry contains all 13 roles.
 This works as portable context and does not require access to your Codex filesystem. It does not
 install native agents, guarantee tools or synchronize automatically. See
 `exports/chatgpt/CHATGPT_COMPATIBILITY.md` for file-limit fallbacks, direct-import uncertainty,
-role use, and version checking. `exports/chatgpt-arf-0.1.0.zip` is a convenience bundle to extract.
+role use, and version checking. `exports/chatgpt-arf-0.2.0.zip` is a convenience bundle to extract.
 
 After editing canonical sources, run `.\tools\update.ps1`. Replace old Project files and instructions
-manually. A private GitHub remote can become the shared source after you authorize publication;
-this release has no remote. `exports/plugin-arf-0.1.0.zip` and the generated local marketplace are
+manually. The shared source is the
+[GitHub repository](https://github.com/arielt-Gur-lab/Academic-Research-Framework).
+Uploaded Project files do not synchronize automatically. `exports/plugin-arf-0.2.0.zip` and the generated local marketplace are
 optional native packaging, not a published or globally installed plugin.
 
-## Evidence, audits and maintenance
+## Use the same framework in Claude
 
-- `reports/release-report.md`: implemented, installed, executed and unverified capabilities.
+Claude Code: open this repository root. Generated `CLAUDE.md`, `.claude/skills` and
+`.claude/agents` provide 52 skills and 13 native role definitions. Invoke
+`/fasta-quality-control`, or request the `evidence-validator` subagent.
+
+Claude Projects: extract `exports/claude-arf-0.2.0.zip`, paste
+`CLAUDE_PROJECT_INSTRUCTIONS.md` into project instructions, and add the other five
+`CLAUDE_*.md` files to project knowledge. These are portable context, not native agents.
+
+See [Claude setup and verification](documentation/claude.md). Regenerate all hosts with
+`python tools/export.py`; replace uploaded Project files manually. Live Claude execution
+and authenticated Project upload have not been tested.
+
+## Evidence before confidence
+
+- [0.2.0 release checks](reports/release-0.2.0.md): checks run for this update.
+- `reports/release-report.md`: historical 0.1.0 implementation and execution evidence.
 - `reports/benchmark-results.md`: actual deterministic acceptance checks.
 - `reports/behavioral-evaluation.md`: independent with/without-skill outputs and rubric assessment.
 - `reports/upstream-audit.md`: all nine upstream repositories, pinned sources, licenses and decisions.
@@ -103,7 +173,27 @@ optional native packaging, not a published or globally installed plugin.
 - `documentation/versioning.md`: change, update and release procedure.
 - `registry/skills.json` and `registry/agents.json`: provenance and agent-to-skill mapping.
 
-All 44 canonical skills and core code were developed for ARF. No upstream executable or instruction
+All 52 canonical skills and core code were developed for ARF. No upstream executable or instruction
 text was copied or installed; two public indexes were adopted as discovery references. Selected
 upstream candidates remain eligible for future reviewed adaptation. Tests do not establish all
 skills' effectiveness, and passing synthetic examples does not demonstrate real assay performance.
+
+## Scientific HTML research reports
+
+Use `interactive-scientific-reporting` for substantial research outputs where comparison,
+coordinate inspection or evidence navigation helps. Keep native data and machine-readable results.
+The shared renderer works offline and combines multiple analyses without creating a report per skill:
+
+```powershell
+python tools/arf.py analyze variant input.json --output result.json --html variant-report.html
+python tools/report.py result.json reference-result.json --output final-report.html --title "Research findings"
+```
+
+All paths must be fresh. Each HTML has a same-stem JSON companion; analysis results use a distinct
+filename. Use `--synthetic` for demonstrations and `--lang he` on `report.py` for RTL layout.
+Cells expand to preserve complete words and identifiers; wide tables scroll on screen and scale
+together for print. See `documentation/scientific-reporting.md` for external evidence tables,
+supported components and limitations. Reproduce the labeled demonstration with
+`python tools/report_examples.py NEW_RUN_DIRECTORY`. The renderer does not decode AB1, infer
+trees or supply missing scientific engines. See `reports/scientific-reporting-status.md` for stages
+and executed verification. The framework dashboard introduces ARF; scientific reports present analysis-specific findings.

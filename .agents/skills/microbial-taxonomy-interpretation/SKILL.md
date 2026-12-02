@@ -3,7 +3,7 @@ name: microbial-taxonomy-interpretation
 description: "Interpret microbial taxonomic evidence from markers, similarity searches or phylogenies without equating similarity with definitive identification."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Organism context, marker/locus, original sequence quality, reference/database ve
 ## Expected outputs
 
 Qualified identification statement with marker/database context, competing taxa, confidence rationale and unresolved limitations.
+
+## Reporting contract
+
+Use HTML when multi-record comparison or evidence navigation adds value; a short narrative remains Markdown. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include qualified identification and competing taxa using comparison table; evidence matrix. Retain Markdown identification statement; JSON evidence and parameters. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

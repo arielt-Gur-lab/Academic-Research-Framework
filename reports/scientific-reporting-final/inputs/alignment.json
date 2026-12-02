@@ -1,0 +1,9 @@
+{
+  "reference_id": "synthetic-cds-001.1",
+  "records": {
+    "synthetic-cds-001.1": "ATGGCT-TTT",
+    "001": "ATGGCC-TTT",
+    "002": "ATGGATATTT"
+  },
+  "ungapped_reference": "ATGGCTTTT"
+}

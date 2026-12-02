@@ -1,0 +1,30 @@
+{
+  "framework_version": "0.1.0",
+  "operation": "pcr",
+  "input_sha256": "709b7db12222949369b64db39cc66651c58674da190eeb4183dbe90e694094ce",
+  "parameters": {
+    "sequence": "AAAGGGCCC",
+    "forward_primer": "AAA",
+    "reverse_primer": "GGG",
+    "min_product_length": 1,
+    "max_product_length": 100
+  },
+  "result": {
+    "status": "PREDICTED_PRODUCTS",
+    "findings": [],
+    "products": [
+      {
+        "start": 1,
+        "end": 9,
+        "strand": "+",
+        "length": 9,
+        "sequence": "AAAGGGCCC",
+        "ambiguous": false
+      }
+    ],
+    "limitation": "Linear local templates; zero incompatible bases, IUPAC-compatible possible matches, inward non-overlapping primers, both orientations. No mismatches, thermodynamics, genome-wide specificity or experimental validation."
+  },
+  "result_sha256": "194ec40d46c5575ea39b491303af3dd2ac7841e250de0f00ebf4d7d44afa6f60",
+  "human_review": "pending",
+  "raw_input_sha256": "d0e9b8affbe0a9f83ec12d0e5f7e7535de133c780aa64ba8605e9644f0db449a"
+}

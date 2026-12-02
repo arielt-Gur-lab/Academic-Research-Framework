@@ -1,0 +1,403 @@
+"""Build the ARF interface prototype and reviewed skill catalog from local sources.
+
+Presentation only: no execution, agent dispatch, report grading, or network access.
+Full navigation/catalog rollout and maintenance-hook integration await design approval.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+from html import escape
+import json
+from pathlib import Path
+import re
+from urllib.parse import quote, unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = Path("tools/dashboard_assets")
+FLOW = "sequence-reference-variants"
+
+
+def e(value):
+    return escape(str(value), quote=True)
+
+
+def human(value):
+    return value.replace("_", " ").replace("-", " ").capitalize()
+
+
+def skill_title(name):
+    title = human(name)
+    for term in ('fasta', 'doi', 'ncbi', 'pcr', 'ab1', 'blast'):
+        title = re.sub(r'\b' + term + r'\b', term.upper(), title, flags=re.I)
+    return title
+
+
+def inline(value):
+    """Restricted Markdown: escape everything, then render only literal code spans."""
+    value = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", str(value))
+    value = re.sub(r"`([^`]+)`", r'<code dir="ltr">\1</code>', e(value))
+    return re.sub(r"\*\*([^*]+)\*\*", r'<strong>\1</strong>', value)
+
+
+class Sources:
+    def __init__(self, root):
+        self.root = Path(root).resolve()
+        self.hashes = {}
+
+    def text(self, name):
+        path = self.root / name
+        path.resolve().relative_to(self.root)
+        if path.is_symlink():
+            raise ValueError(f"Linked source refused: {name}")
+        data = path.read_bytes()
+        self.hashes[name] = hashlib.sha256(data).hexdigest()
+        return data.decode("utf-8-sig")
+
+    def json(self, name):
+        return json.loads(self.text(name))
+
+
+def section(text, heading):
+    return text.split("## " + heading + "\n", 1)[1].split("\n## ", 1)[0].strip()
+
+
+def source_link(path, label="Read source"):
+    # Local repository paths only. Never turn arbitrary source content into a URL.
+    if Path(path).is_absolute() or ".." in Path(path).parts or ":" in path:
+        raise ValueError("Unsafe source link")
+    return f'<a class="source-link" href="../{quote(path, safe="/.-")}">{e(label)} <span aria-hidden="true">↗</span></a>'
+
+
+def tag(label, kind="neutral"):
+    return f'<span class="tag {e(kind)}">{e(label)}</span>'
+
+
+def chips(items, kind="neutral"):
+    return '<ul class="chips">' + ''.join(f'<li class="{kind}" dir="auto">{e(human(x))}</li>' for x in items) + '</ul>'
+
+
+def shell(title, content, version, active):
+    sources = [("Skills", "registry/skills.json"), ("Agents", "registry/agents.json"),
+               ("Architecture", "documentation/architecture.md"), ("Tools", "documentation/tool-reference.md"),
+               ("Services", "documentation/service-access.md"), ("Validation", "reports/release-report.md"),
+               ("Benchmarks", "reports/benchmark-results.md"), ("Audits", "reports/upstream-audit.md"),
+               ("User guide", "README.md")]
+    links = ''.join(f'<a href="../{path}"' + (' aria-current="page"' if active == 'skills' and label == 'Skills' else '') + f'>{label}<span>{"Catalog" if label == "Skills" else "Read →"}</span></a>' for label, path in sources)
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light"><title>{e(title)} · ARF</title>
+<link rel="stylesheet" href="assets/dashboard.css"><link rel="stylesheet" href="assets/catalog.css"><script src="assets/dashboard.js" defer></script></head>
+<body class="page-{e(active)}"><a class="skip" href="#main">Skip to content</a>
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">ARF</span><span>Academic Research<br>Framework</span></a>
+<div class="version">VERSION {e(version)} <span>LOCAL EDITION</span></div>
+<nav aria-label="Framework"><p class="nav-label">RESEARCH COMPANION</p>
+<a href="index.html" {'aria-current="page"' if active == 'overview' else ''}>Overview <span>01</span></a>
+<a href="sequence-reference-variants.html" {'aria-current="page"' if active == 'workflow' else ''}>Workflows <span>02</span></a>
+<p class="nav-label">SOURCE LIBRARY</p>{links}</nav>
+<div class="sidebar-note"><strong>Phase A · design prototype</strong><p>Two HTML pages. Library links open existing Markdown or JSON sources.</p></div></aside>
+<div class="workspace"><header class="topbar"><span>ARF <span class="slash">/</span> {e(title)}</span><span>Offline · no data sent</span></header>
+<main id="main" tabindex="-1">{content}</main>
+<footer><span>Generated from local ARF sources · scientific conclusions require human review.</span><a href="manifest.json">Build provenance</a></footer></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div></body></html>'''
+
+
+def load(root):
+    src = Sources(root)
+    version = src.text("VERSION").strip()
+    skills = src.json("registry/skills.json")["skills"]
+    agents = src.json("registry/agents.json")["agents"]
+    flows = [src.json(p.relative_to(root).as_posix()) for p in sorted((root / "workflows").glob("*.json"))]
+    skill_map = {s["name"]: s for s in skills}
+    agent_map = {a["name"]: a for a in agents}
+    for flow in flows:
+        seen, outputs = set(), set()
+        for st in flow["stages"]:
+            if not re.fullmatch(r"[a-z][a-z0-9_-]*", st["id"]) or st["id"] in seen:
+                raise ValueError("Invalid or duplicate stage identifier")
+            seen.add(st["id"])
+            if st["agent"] not in agent_map or not set(st["skills"]) <= skill_map.keys():
+                raise ValueError("Unknown workflow relationship")
+            if outputs.intersection(st["produces"]):
+                raise ValueError("Ambiguous artifact producer")
+            outputs.update(st["produces"])
+    flow = next(f for f in flows if f["id"] == FLOW)
+    role_text = {a: src.text(agent_map[a]["source"]) for a in {s["agent"] for s in flow["stages"]}}
+    tool_md = src.text("documentation/tool-reference.md")
+    tool_rows = {}
+    for line in tool_md.splitlines():
+        if line.startswith("| `"):
+            op, required, scope = [part.strip() for part in line.split("|")[1:4]]
+            tool_rows[op.strip('`')] = (required, scope)
+    for skill in skills:
+        if skill["operation"] and skill["operation"] not in tool_rows:
+            raise ValueError("Registry operation has no documented scope")
+    return src, dict(version=version, skills=skills, agents=agents, flows=flows, flow=flow,
+                     skill_map=skill_map, agent_map=agent_map, role_text=role_text, tools=tool_rows,
+                     readme=src.text("README.md"), policy=src.text("workflows/README.md"),
+                     benchmark=src.json("reports/benchmark-results.json"),
+                     behavior=src.json("reports/behavioral-evaluation.json"),
+                     release=src.json("reports/release-test-results.json"),
+                     native=src.json("reports/native-role-assessment.json"))
+
+
+def overview(d):
+    stats = [(len(d['skills']), 'Registered skills', 'Reusable scientific procedures'),
+             (len(d['agents']), 'Agent definitions', 'Roles, boundaries & handoffs'),
+             (len(d['flows']), 'Research workflows', 'Explicit artifact contracts'),
+             (len(d['tools']), 'Local operations', 'Bounded deterministic utilities')]
+    strip = ''.join(f'<div><strong>{n:02}</strong><span>{label}</span><small>{hint}</small></div>' for n, label, hint in stats)
+    command = re.search(r'^> (Use \$fasta-quality-control.*)$', d['readme'], re.M).group(1)
+    steps = ''.join(f'<li><span>{i:02}</span>{e(human(s["id"]))}</li>' for i, s in enumerate(d['flow']['stages'], 1))
+    bench, behavior, release = d['benchmark'], d['behavior'], d['release']
+    counts = bench['counts']
+    behavior_rows = ''.join(f'<li>{e(x)}</li>' for x in behavior['limitations'])
+    rows = [
+        ('Deterministic fixtures', f"{counts['PASS']} PASS · {counts['FAIL']} FAIL · {counts['PARTIAL']} PARTIAL · {counts['NOT TESTED']} NOT TESTED",
+         'Offline synthetic fixtures; the runner does not score behavioral reasoning.', 'reports/benchmark-results.json'),
+        ('Behavioral evaluation', ' / '.join(str(behavior['counts'][k]['PASS']) + ' of ' + str(sum(behavior['counts'][k].values())) for k in ('with_skills', 'without_skills')) + ' passed',
+         'With skills / without skills, respectively. One batch per condition.', 'reports/behavioral-evaluation.json'),
+        ('Recorded release tests', f"{release['counts']['PASS']} PASS · {release['counts']['FAIL']} FAIL · {release['counts']['ERROR']} ERROR · {release['counts']['NOT TESTED']} NOT TESTED",
+         'Stored release evidence, not a test run performed by this dashboard.', 'reports/release-test-results.json'),
+        ('Native role execution', d['native']['status'],
+         'Captured evidence does not establish the native spawn target or child identity.', 'reports/native-role-assessment.json')]
+    evidence = ''.join(f'<tr><th scope="row">{e(name)}</th><td><strong>{e(result)}</strong><p>{e(note)}</p></td><td>{source_link(path, "Evidence")}</td></tr>' for name, result, note, path in rows)
+    return f'''<div class="eyebrow">RESEARCH, WITH TRACEABLE EVIDENCE</div><h1>Your research, connected.</h1>
+<p class="lede">Move from a question to a reviewable result. Find the right capability,<br class="wide-only"> follow its handoffs, and keep uncertainty visible.</p>
+<div class="stats">{strip}</div>
+<div class="overview-grid"><section class="featured"><div class="section-kicker">EXPLORE A WORKFLOW <span>01 / {len(d['flows']):02}</span></div>
+<h2>Sequence, reference &amp; variants</h2><p>Follow the defined path from sequence quality control to interpretation and reproducibility review.</p>
+<ol class="mini-flow">{steps}</ol>
+<div class="inline-meta">{tag(str(sum(s['independent_review'] for s in d['flow']['stages'])) + ' independent review stages', 'agent')}{tag('Human review required', 'warning')}</div>
+<a class="button primary" href="sequence-reference-variants.html">Explore this workflow <span aria-hidden="true">→</span></a></section>
+<section class="quick-start"><div class="section-kicker">QUICK START</div><h2>Start with one skill</h2><p>Open the ARF repository in Codex. Supply your original inputs, then use this example from the README.</p>
+<div class="command"><code id="quick-command" dir="ltr">{e(command)}</code><button type="button" data-copy="quick-command">Copy invocation</button></div>
+<p class="small">A skill provides a procedure. Tool availability and execution must be checked separately.</p>{source_link('README.md', 'Setup & usage')}</section></div>
+<section class="section"><div class="section-heading"><div><div class="eyebrow">EVIDENCE BEFORE CONFIDENCE</div><h2>What has actually been checked?</h2></div>{source_link('reports/release-report.md', 'Full release record')}</div>
+<p class="small">Recorded evidence · deterministic run {e(bench['executed_at_utc'])}. A registered capability is not scientific validation.</p>
+<div class="table-scroll"><table><caption class="sr-only">Recorded ARF validation evidence and its limitations</caption><thead><tr><th scope="col">Check</th><th scope="col">Result &amp; scope</th><th scope="col">Source</th></tr></thead><tbody>{evidence}</tbody></table></div>
+<details class="evidence-details"><summary>Behavioral comparison: conclusion &amp; evaluation limitations</summary><p>{e(behavior['conclusion'])}</p><ul>{behavior_rows}</ul></details></section>
+<section class="closing-note"><strong>Human judgment stays in the loop.</strong><p>Review original evidence, unresolved contradictions and the limits of each operation before accepting a scientific conclusion.</p>{source_link('references/scientific-integrity.md', 'Scientific integrity policy')}</section>'''
+
+
+def workflow(d, src):
+    flow, skills, agents = d['flow'], d['skill_map'], d['agent_map']
+    produced = {a: st['id'] for st in flow['stages'] for a in st['produces']}
+    initial = sorted({a for st in flow['stages'] for a in st['requires'] if a not in produced})
+    stages = []
+    details = []
+    for index, st in enumerate(flow['stages'], 1):
+        sid = st['id']
+        role = d['role_text'][st['agent']].splitlines()[0].lstrip('# ')
+        review = '<span class="review-mark">Independent review</span>' if st['independent_review'] else '<span class="stage-kind">Analysis / integration</span>'
+        ops = sorted({skills[s]['operation'] for s in st['skills'] if skills[s]['operation']})
+        stages.append(f'''<li class="flow-node"><a class="stage-title" href="#stage-{sid}"><span>{index:02}</span><h3>{e(human(sid))}</h3></a>
+{review}<p class="agent-label"><span>AGENT</span>{e(role)}</p>
+<a class="skill-count" href="#stage-{sid}">{len(st['skills'])} skills <span aria-hidden="true">↗</span></a>
+<div class="node-output"><span class="tiny-label">PRODUCES</span>{chips(st['produces'], 'output')}</div></li>''')
+        inputs = ''.join(f'<tr><td dir="auto">{e(human(a))}<small><code>{e(a)}</code></small></td><td>' +
+                         (f'<a href="#stage-{produced[a]}">From {e(human(produced[a]))}</a>' if a in produced else '<a href="#inputs">Initial input</a>') + '</td></tr>' for a in st['requires'])
+        required_skills = ''.join(f'<li><a class="skill-link" href="#skill-{e(s)}">{e(s)}</a></li>' for s in st['skills'])
+        operations = ''.join(f'<li><code>{e(op)}</code> — {inline(d["tools"][op][1])}</li>' for op in ops)
+        details.append(f'''<details class="stage-detail" id="stage-{sid}"><summary><span class="step-number">{index:02}</span><span>{e(human(sid))}</span><span class="summary-role">{e(role)}</span></summary>
+<div class="detail-body"><p class="agent-label">AGENT · {e(role)}</p><p dir="auto">{e(section(d['role_text'][st['agent']], 'Role and scope'))}</p>{source_link(agents[st['agent']]['source'], 'Role responsibilities & boundaries')}
+{'<p class="review-note">Independent review required by the plan. Actual host delegation and original-evidence review must be recorded; this diagram is not an execution record.</p>' if st['independent_review'] else ''}
+<div class="detail-grid"><div><h4>Receives</h4><table><caption class="sr-only">Inputs and their producers</caption><thead><tr><th scope="col">Artifact</th><th scope="col">Origin</th></tr></thead><tbody>{inputs}</tbody></table></div>
+<div><h4>Produces</h4>{chips(st['produces'], 'output')}<h4>Assigned skills</h4><ul class="skill-list">{required_skills}</ul></div></div>
+<h4>Available bounded operations</h4><ul class="operation-list">{operations if operations else '<li>No computational operation mapped in the skill registry; procedural guidance.</li>'}</ul>
+<p class="small">These are registry mappings, not commands already run. Skills without a mapped operation may require external tools.</p></div></details>''')
+    cards = []
+    names = sorted({s for st in flow['stages'] for s in st['skills']})
+    for name in names:
+        skill = skills[name]
+        canonical = src.text(skill['path'])
+        operation = skill['operation']
+        related = [st['id'] for st in flow['stages'] if name in st['skills']]
+        links = ' · '.join(f'<a href="#stage-{sid}">{e(human(sid))}</a>' for sid in related)
+        command_id = 'invoke-' + name
+        tool = ''
+        if operation:
+            required, scope = d['tools'][operation]
+            tool = f'<div class="tool-block"><h4>TOOL · <code>{e(operation)}</code></h4><p><strong>Required inputs:</strong> {inline(required)}</p><p><strong>Scope:</strong> {inline(scope)}</p>{source_link("documentation/tool-reference.md", "Full tool schema")}</div>'
+        cards.append(f'''<details class="skill-detail" id="skill-{e(name)}" data-skill data-search="{e(name + ' ' + skill['description'])}" data-priority="{e(skill['priority'])}" data-operation="{'implemented' if operation else 'procedural'}">
+<summary><span class="skill-link">{e(name)}</span><span class="skill-meta">{tag(skill['priority'])}{tag('Tool + procedure' if operation else 'Procedure', 'tool' if operation else 'neutral')}</span></summary>
+<div class="detail-body"><p dir="auto">{e(skill['description'])}</p><p class="small">{e(skill['validation'])}</p>
+<p><strong>Workflow stages:</strong> {links}</p><p><strong>Required inputs:</strong> <span dir="auto">{e(section(canonical, 'Required inputs'))}</span></p>
+{tool}<p><strong>Limitations:</strong> <span dir="auto">{e(section(canonical, 'Limitations'))}</span></p>
+<div class="command compact"><code id="{command_id}" dir="ltr">${e(name)}</code><button type="button" data-copy="{command_id}">Copy invocation</button></div>{source_link(skill['path'], 'Full canonical skill')}</div></details>''')
+    # Gates come from the canonical workflow policy, not extra workflow-JSON fields.
+    gate_text = section(d['policy'], 'Gates and failures').split('\n\n')[0]
+    return f'''<div class="breadcrumb"><a href="index.html">Overview</a><span>/</span> Workflow explorer</div>
+<div class="eyebrow">SEQUENCE RESEARCH</div><h1>Sequence, reference &amp; variants</h1>
+<p class="lede">Trace the inputs, specialist responsibilities and review boundaries<br class="wide-only"> before beginning an analysis.</p>
+<div class="workflow-meta">{tag(str(len(flow['stages'])) + ' stages')}{tag(str(len(names)) + ' skills', 'skill')}{tag(str(sum(s['independent_review'] for s in flow['stages'])) + ' independent reviews', 'agent')}{tag('Plan · not a live run', 'warning')}{source_link('workflows/' + FLOW + '.json', 'Workflow JSON')}</div>
+<section class="flow-section" aria-labelledby="flow-heading"><div class="section-heading"><h2 id="flow-heading">From original inputs to human review</h2><button type="button" data-print>Print workflow</button></div>
+<p class="small">Arrows show the defined stage order. Expand a stage for exact input dependencies, skills and tool limits.</p>
+<div id="inputs" class="input-band"><span class="tiny-label">INITIAL INPUTS · {len(initial)}</span>{chips(initial)}</div>
+<ol class="flow-diagram" aria-label="Workflow stage order">{''.join(stages)}</ol>
+<div class="gate"><span class="gate-symbol" aria-hidden="true">◇</span><div><strong>Decision gate · stop the affected branch when prerequisites are unresolved</strong><details><summary>Acceptance and blocking conditions</summary><p>{e(gate_text)}</p>{source_link('workflows/README.md', 'Workflow gate policy')}</details></div></div>
+<div class="human-gate"><span class="tiny-label">FINAL OUTPUTS</span>{chips(flow['stages'][-1]['produces'], 'output')}<span class="human-arrow" aria-hidden="true">→</span><div><strong>Human review {'required' if flow['human_review_required'] else 'not specified'}</strong><p>Scientific conclusions remain pending a researcher’s disposition.</p></div></div>
+<div class="legend" aria-label="Entity legend">{tag('Input / artifact')}{tag('Agent', 'agent')}{tag('Skill', 'skill')}{tag('Computational tool', 'tool')}{tag('Output', 'output')}{tag('Gate / uncertainty', 'warning')}{tag('Blocked', 'blocked')}</div></section>
+<section class="section" id="technical"><div class="section-heading"><div><div class="eyebrow">EXACT HANDOFFS</div><h2>Inside each stage</h2></div><button type="button" data-expand="stage-detail" aria-expanded="false">Expand all stages</button></div>
+{''.join(details)}</section>
+<section class="section" id="skills"><div class="section-heading"><div><div class="eyebrow">CAPABILITIES IN THIS WORKFLOW</div><h2>Skills &amp; computational boundaries</h2></div><span class="small" id="skill-count" role="status">{len(names)} skills</span></div>
+<p class="small">Search this workflow’s skills. “Tool + procedure” means a bounded operation is mapped; it does not establish scientific validation.</p>
+<div class="filters"><label>Find a skill<input type="search" id="skill-search" placeholder="Name or description" dir="auto"></label><label>Priority<select id="priority"><option value="">All priorities</option>{''.join(f'<option>{e(p)}</option>' for p in sorted({skills[n]['priority'] for n in names}))}</select></label>
+<label>Implementation<select id="operation"><option value="">All capabilities</option><option value="implemented">Tool + procedure</option><option value="procedural">Procedure only</option></select></label><button type="button" id="reset-filters">Reset</button></div>
+<noscript><p>Search and filters require JavaScript. All skills and expandable details remain readable below.</p></noscript>
+<p id="no-results" hidden>No matching skills. Clear the search or reset the filters.</p>{''.join(cards)}</section>
+<section class="closing-note"><strong>A workflow definition is not evidence of execution.</strong><p>Host delegation, installed engines, original evidence and actual results must be recorded for each research run.</p>{source_link('workflows/README.md', 'Execution & receipt requirements')}</section>'''
+
+
+def skills_catalog(d, src):
+    """A task-oriented catalog; metadata stays in progressive disclosures."""
+    rows = []
+    priorities = sorted({s['priority'] for s in d['skills']})
+    tool_count = sum(bool(s['operation']) for s in d['skills'])
+    for skill in sorted(d['skills'], key=lambda s: s['name']):
+        name, op = skill['name'], skill['operation']
+        text = src.text(skill['path'])
+        assigned = [a for a in d['agents'] if name in a['skills']]
+        flows = [f for f in d['flows'] if any(name in st['skills'] for st in f['stages'])]
+        role_buttons = ''.join(f'<button class="role-filter" type="button" data-agent-filter="{e(a["name"])}">{e(human(a["name"]))}</button>' for a in assigned)
+        flow_links = ''.join('<li>' + (f'<a href="{FLOW}.html#skill-{e(name)}">{e(f["name"])}</a>' if f['id'] == FLOW else source_link('workflows/' + f['id'] + '.json', f['name'])) + '</li>' for f in flows)
+        steps = ''.join('<li>' + inline(re.sub(r'^\d+\.\s*', '', line)) + '</li>' for line in section(text, 'Method').splitlines() if line.strip())
+        tool = ('<div class="catalog-tool"><span class="catalog-label">LOCAL OPERATION</span><h3><code>' + e(op) + '</code></h3><p>' + inline(d['tools'][op][1]) + '</p><details><summary>Required tool input fields</summary><p>' + inline(d['tools'][op][0]) + '</p></details></div>') if op else '<div class="catalog-procedure"><span class="catalog-label">EXECUTION BOUNDARY</span><p>This skill provides a scientific procedure. No local computational operation is mapped in the registry; external tools may be needed.</p></div>'
+        rows.append(f'''<details class="catalog-entry" id="skill-{e(name)}" data-skill data-search="{e(name + ' ' + skill['description'])}" data-priority="{e(skill['priority'])}" data-operation="{'implemented' if op else 'procedural'}" data-agents="{e(' '.join(a['name'] for a in assigned))}">
+<summary><span class="catalog-name"><strong>{e(skill_title(name))}</strong><span class="catalog-description" dir="auto">{e(skill['description'])}</span></span><span class="catalog-execution {'has-tool' if op else ''}"><span>{'Local tool + procedure' if op else 'Guided procedure'}</span><small>{'Operation: ' + e(op) if op else 'External tools may be required'}</small></span><span class="catalog-priority">{e(skill['priority'])}</span><span class="catalog-chevron" aria-hidden="true">+</span></summary>
+<div class="catalog-expanded"><div class="catalog-detail-main"><div class="catalog-invocation"><div><span class="catalog-label">INVOKE THIS SKILL</span><code id="invoke-{e(name)}" dir="ltr">${e(name)}</code></div><button type="button" data-copy="invoke-{e(name)}">Copy invocation</button></div>
+<div class="catalog-io"><section><h3>What to provide</h3><p dir="auto">{e(section(text, 'Required inputs'))}</p></section><section><h3>What you receive</h3><p dir="auto">{e(section(text, 'Expected outputs'))}</p></section></div>
+<details class="catalog-method"><summary>Method · {len(re.findall(r'^\d+\.', section(text, 'Method'), re.M))} steps</summary><ol>{steps}</ol></details>
+<section class="catalog-limits"><h3>Scientific limitations</h3><p dir="auto">{e(section(text, 'Limitations'))}</p></section>
+<details class="catalog-method"><summary>Failure and escalation</summary><p>{e(section(text, 'Failure and escalation'))}</p></details>
+<details class="catalog-provenance"><summary>Technical provenance</summary><dl><dt>Canonical source</dt><dd><code>{e(skill['path'])}</code></dd><dt>Version</dt><dd>{e(skill['version'])}</dd><dt>SHA-256</dt><dd><code>{e(skill['sha256'])}</code></dd><dt>Origin</dt><dd>{e(skill['provenance'])}</dd></dl></details></div>
+<aside class="catalog-detail-side">{tool}<section><h3>Assigned agents <span>{len(assigned)}</span></h3><p class="catalog-help">Select an agent to see its assigned skills.</p><div class="role-buttons">{role_buttons or '<p>No registry assignment.</p>'}</div></section><section><h3>Used in workflows <span>{len(flows)}</span></h3><ul class="catalog-workflows">{flow_links or '<li>No workflow assignment recorded.</li>'}</ul></section><p class="catalog-validation">{e(skill['validation'])}</p></aside></div></details>''')
+    agent_options = ''.join(f'<option value="{e(a["name"])}">{e(human(a["name"]))}</option>' for a in d['agents'])
+    return f'''<div class="catalog-heading"><div><div class="eyebrow">CAPABILITY LIBRARY</div><h1>Find the right research skill.</h1><p class="lede">Choose a capability, check its requirements, and copy its invocation. <br>Every skill keeps its scientific scope and limitations visible.</p></div><span class="catalog-version">ARF {e(d['version'])}<br>Local catalog</span></div>
+<div class="catalog-overview"><div><strong>{len(d['skills'])}</strong> skills</div><div><strong>{tool_count}</strong> with a local tool</div><div><strong>{len(d['skills']) - tool_count}</strong> guided procedures</div><div><strong>{len(d['agents'])}</strong> assigned agent roles</div></div>
+<div class="catalog-controls"><label class="catalog-search"><span>Search skills</span><input id="skill-search" type="search" placeholder="Try sequence, citation, or experimental design…" dir="auto" aria-controls="catalog-list"></label><div class="catalog-filter-row"><label>Priority<select id="priority"><option value="">All priorities</option>{''.join(f'<option value="{p}">{p}</option>' for p in priorities)}</select></label><label>Execution<select id="operation"><option value="">All capabilities</option><option value="implemented">Local tool + procedure</option><option value="procedural">Guided procedure</option></select></label><label>Assigned agent<select id="agent-filter"><option value="">All agents</option>{agent_options}</select></label><button id="reset-filters" type="button">Clear filters</button></div></div>
+<div class="catalog-results"><span id="skill-count" role="status" aria-live="polite">{len(d['skills'])} of {len(d['skills'])} skills</span><span>Alphabetical · select a skill to explore</span></div>
+<div class="catalog-columns" aria-hidden="true"><span>SKILL &amp; PURPOSE</span><span>EXECUTION</span><span>PRIORITY</span><span></span></div>
+<div id="catalog-list">{''.join(rows)}</div><div id="no-results" class="catalog-empty" hidden><h2>No skills match these filters.</h2><p>Try a broader term or clear the filters above.</p></div>
+<noscript><p>All skills are available below. Search and filters require JavaScript.</p></noscript>
+<div class="catalog-footnote"><strong>Availability is not scientific validation.</strong><p>“Local tool” means a bounded operation is implemented. It does not certify the full skill, the workflow, or a scientific conclusion. Per-skill validation grades are not supplied by the registry.</p></div>'''
+
+
+def document_html(text, json_document=False):
+    if json_document:
+        def tree(value):
+            if isinstance(value, dict):
+                return '<dl>' + ''.join('<dt><strong>' + e(human(k)) + '</strong></dt><dd>' + tree(v) + '</dd>' for k, v in value.items()) + '</dl>'
+            if isinstance(value, list):
+                return '<ul>' + ''.join('<li>' + tree(v) + '</li>' for v in value) + '</ul>'
+            return '<p dir="auto">' + e(value if value is not None else 'Not specified') + '</p>'
+        return tree(json.loads(text))
+    blocks, rows, code = [], [], None
+    def flush():
+        if rows:
+            blocks.append('<div class="table-scroll"><table>' + ''.join('<tr>' + ''.join('<td>' + inline(c.strip()) + '</td>' for c in row.strip('|').split('|')) + '</tr>' for row in rows) + '</table></div>')
+            rows.clear()
+    for line in text.splitlines():
+        if line.startswith('```'):
+            if code is None:
+                code = []
+            else:
+                blocks.append('<pre class="command"><code>' + e('\n'.join(code)) + '</code></pre>')
+                code = None
+            continue
+        if code is not None:
+            code.append(line)
+            continue
+        if line.startswith('|'):
+            if not re.fullmatch(r'[| :\-]+', line):
+                rows.append(line)
+            continue
+        flush()
+        heading = re.match(r'^(#{1,6}) (.*)', line)
+        if heading:
+            level = min(len(heading[1]) + 1, 6)
+            blocks.append(f'<h{level}>' + inline(heading[2]) + f'</h{level}>')
+        elif line.strip():
+            blocks.append('<p dir="auto">' + inline(line) + '</p>')
+    flush()
+    return ''.join(blocks)
+
+
+def render(root=ROOT):
+    root = Path(root).resolve()
+    src, data = load(root)
+    catalog = shell('Skills', skills_catalog(data, src), data['version'], 'skills')
+    output = {'skills.html': catalog, 'index.html': shell('Overview', overview(data), data['version'], 'overview'),
+              FLOW + '.html': shell('Workflows', workflow(data, src), data['version'], 'workflow')}
+    # Every repository-source link gets a readable local HTML companion.
+    pending = list(output)
+    def page_name(path):
+        if path == 'registry/skills.json':
+            return 'skills.html'
+        return 'read-' + hashlib.sha256(path.encode()).hexdigest()[:16] + '.html'
+    while pending:
+        name = pending.pop()
+        def rewrite(match):
+            path = unquote(match[1])
+            destination = page_name(path)
+            if destination not in output:
+                text = src.text(path)
+                title = human(Path(path).stem)
+                body = '<div class="eyebrow">ARF LIBRARY</div><h1>' + e(title) + '</h1><article class="document">' + document_html(text, path.endswith('.json')) + '</article>'
+                output[destination] = shell(title, body, data['version'], 'library')
+                pending.append(destination)
+            return 'href="' + destination + '"'
+        output[name] = re.sub(r'href="\.\./([^"#]+)"', rewrite, output[name])
+        output[name] = output[name].replace('Two HTML pages. Library links open existing Markdown or JSON sources.', 'Local HTML library generated from canonical sources.').replace('Source ↗', 'Read →')
+    # Preserve existing bookmarks to the formerly generic registry view.
+    output['read-' + hashlib.sha256(b'registry/skills.json').hexdigest()[:16] + '.html'] = output['skills.html']
+    for name in ('dashboard.css', 'catalog.css', 'dashboard.js'):
+        output['assets/' + name] = src.text((ASSETS / name).as_posix())
+    src.text('tools/build_dashboard.py')
+    output = {name: (body.rstrip() + '\n').encode('utf-8') for name, body in output.items()}
+    manifest = {'scope': 'Phase A design prototype; no scientific or execution status inferred',
+                'framework_version': data['version'], 'sources': dict(sorted(src.hashes.items())),
+                'outputs': {name: hashlib.sha256(body).hexdigest() for name, body in sorted(output.items())}}
+    output['manifest.json'] = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+    return output
+
+
+def build(root=ROOT, check=False):
+    root = Path(root).resolve()
+    output = render(root)
+    stale = []
+    # Preflight every destination before writing anything; never follow redirected outputs.
+    for name in output:
+        path = root / 'dashboard' / name
+        path.resolve().relative_to(root)
+        for parent in (path, *path.parents):
+            if parent == root:
+                break
+            if parent.is_symlink() or (hasattr(parent, 'is_junction') and parent.is_junction()):
+                raise ValueError(f'Linked dashboard destination refused: {parent}')
+    for name, body in output.items():
+        path = root / 'dashboard' / name
+        if check:
+            if not path.is_file() or path.read_bytes() != body:
+                stale.append(name)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(body)
+    return stale
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='Compare sources with generated bytes without writing')
+    args = parser.parse_args()
+    try:
+        stale = build(check=args.check)
+    except (OSError, ValueError, KeyError, IndexError) as error:
+        parser.exit(1, f'Dashboard build failed: {error}\n')
+    print(json.dumps({'status': 'STALE' if stale else 'PASS', 'mode': 'check' if args.check else 'build', 'stale': stale}))
+    return bool(stale)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

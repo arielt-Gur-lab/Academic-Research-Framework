@@ -3,7 +3,7 @@ name: sequence-alignment-validation
 description: "Validate a supplied sequence alignment for preserved identities, coordinate mapping and biologically plausible comparison."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Unaligned originals, aligned output, molecule type, reference identity, aligner/
 ## Expected outputs
 
 Alignment QC, preserved identifier mapping, reference/alignment coordinate map, questionable regions and justified exclusions.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include alignment qc and coordinate mapping using color-coded alignment; variable-position table. Retain Alignment FASTA; JSON coordinate map/QC; CSV exclusions. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

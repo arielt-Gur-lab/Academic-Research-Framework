@@ -3,7 +3,7 @@ name: pcr-troubleshooting
 description: "Diagnose reported PCR failure or unexpected bands using experimental evidence and prioritized control-based explanations."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Assay purpose, supplied primers, target context, protocol/reagent history, gel/q
 ## Expected outputs
 
 Troubleshooting matrix linking observation, plausible cause, evidence, missing control, next discriminating step and expected interpretation.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include ranked diagnostic actions and missing controls using troubleshooting table; decision branches when supplied. Retain JSON observation-cause-action matrix; Markdown protocol. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

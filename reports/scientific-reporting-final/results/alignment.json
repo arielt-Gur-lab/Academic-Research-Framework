@@ -1,0 +1,61 @@
+{
+  "framework_version": "0.1.0",
+  "operation": "alignment",
+  "input_sha256": "0eabb85e01bb9cc2b170b12284decab3abb9432a3b50a45012d837e4c2140e8a",
+  "parameters": {
+    "reference_id": "synthetic-cds-001.1",
+    "records": {
+      "synthetic-cds-001.1": "ATGGCT-TTT",
+      "001": "ATGGCC-TTT",
+      "002": "ATGGATATTT"
+    },
+    "ungapped_reference": "ATGGCTTTT"
+  },
+  "result": {
+    "status": "VALID",
+    "findings": [],
+    "reference_coordinate_map": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      null,
+      7,
+      8,
+      9
+    ],
+    "differences": [
+      {
+        "sample_id": "002",
+        "alignment_column": 5,
+        "reference_position": 5,
+        "reference_base": "C",
+        "sample_base": "A",
+        "kind": "substitution"
+      },
+      {
+        "sample_id": "001",
+        "alignment_column": 6,
+        "reference_position": 6,
+        "reference_base": "T",
+        "sample_base": "C",
+        "kind": "substitution"
+      },
+      {
+        "sample_id": "002",
+        "alignment_column": 7,
+        "reference_position": null,
+        "reference_base": "-",
+        "sample_base": "A",
+        "kind": "gap"
+      }
+    ],
+    "coordinates": "1-based alignment and ungapped reference; inserted columns have null reference position",
+    "limitation": "Checks an existing alignment; does not optimize alignment or normalize indels"
+  },
+  "result_sha256": "ba704e972e7d3c8f17313076db79b46d74f30f366a6d1afc59c05eb67b9715a0",
+  "human_review": "pending",
+  "raw_input_sha256": "52bcbd49c471b9d79779af7916cdd69db32e6fe0ccb1cea27822afb7ed070db4"
+}

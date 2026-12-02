@@ -1,0 +1,100 @@
+"use strict";
+// Progressive enhancement only; data and navigation are already in the HTML.
+const feedback = document.getElementById("feedback");
+let feedbackTimer;
+function announce(message) {
+  feedback.textContent = message;
+  clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(() => { feedback.textContent = ""; }, 5000);
+}
+document.querySelectorAll("[data-copy]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const target = document.getElementById(button.dataset.copy);
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(target.textContent);
+      announce("Invocation copied.");
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      announce("Text selected. Press Ctrl+C (or ⌘C) to copy.");
+    }
+  });
+});
+const skills = [...document.querySelectorAll("[data-skill]")];
+const search = document.getElementById("skill-search");
+const priority = document.getElementById("priority");
+const operation = document.getElementById("operation");
+const agentFilter = document.getElementById("agent-filter");
+function filterSkills() {
+  if (!search) return;
+  const query = search.value.toLocaleLowerCase().trim();
+  skills.forEach(skill => {
+    skill.hidden = !(skill.dataset.search.toLocaleLowerCase().includes(query)
+      && (!priority.value || priority.value === skill.dataset.priority)
+      && (!operation.value || operation.value === skill.dataset.operation)
+      && (!agentFilter?.value || (skill.dataset.agents || "").split(" ").includes(agentFilter.value)));
+  });
+  const shown = skills.filter(skill => !skill.hidden).length;
+  document.getElementById("skill-count").textContent = `${shown} of ${skills.length} skills`;
+  document.getElementById("no-results").hidden = shown !== 0;
+}
+if (search) {
+  search.addEventListener("input", filterSkills);
+  priority.addEventListener("change", filterSkills);
+  operation.addEventListener("change", filterSkills);
+  agentFilter?.addEventListener("change", filterSkills);
+  document.getElementById("reset-filters").addEventListener("click", () => {
+    search.value = priority.value = operation.value = "";
+    if (agentFilter) agentFilter.value = "";
+    filterSkills();
+  });
+}
+document.querySelectorAll("[data-agent-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    search.value = priority.value = operation.value = "";
+    agentFilter.value = button.dataset.agentFilter;
+    filterSkills();
+    agentFilter.focus();
+    agentFilter.scrollIntoView({block: "center"});
+  });
+});
+function revealHash() {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target) return;
+  if (target.matches("[data-skill]") && target.hidden) {
+    search.value = priority.value = operation.value = "";
+    if (agentFilter) agentFilter.value = "";
+    filterSkills();
+  }
+  if (target.tagName === "DETAILS") target.open = true;
+  target.scrollIntoView({block: "start"});
+}
+window.addEventListener("hashchange", revealHash);
+// Also reveal already-selected anchors when a disclosure has subsequently been closed.
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) revealHash();
+});
+document.querySelectorAll("[data-expand]").forEach(button => {
+  button.addEventListener("click", () => {
+    const details = [...document.getElementsByClassName(button.dataset.expand)];
+    const open = !details.every(item => item.open);
+    details.forEach(item => { item.open = open; });
+    button.textContent = open ? "Collapse all stages" : "Expand all stages";
+    button.setAttribute("aria-expanded", String(open));
+  });
+});
+let printState = [];
+window.addEventListener("beforeprint", () => {
+  printState = [...document.querySelectorAll("details")].map(item => [item, item.open]);
+  printState.forEach(([item]) => { item.open = true; });
+});
+window.addEventListener("afterprint", () => {
+  printState.forEach(([item, open]) => { item.open = open; });
+});
+document.querySelectorAll("[data-print]").forEach(button => button.addEventListener("click", () => window.print()));
+if (location.hash) revealHash();

@@ -3,7 +3,7 @@ name: sanger-ab1-quality-control
 description: "Review Sanger AB1 trace quality, base calls and mixed peaks using a vetted trace reader and original chromatogram."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Original AB1 files, sample IDs, sequencing direction/primer, expected target/ref
 ## Expected outputs
 
 Trace QC report, retained intervals, quality/mixed-peak findings, derived sequence provenance and unresolved calls.
+
+## Reporting contract
+
+Use HTML only when actual externally produced data and a suitable viewer are available; unavailable visualization remains NOT TESTED. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include trace quality, retained regions and unresolved calls using chromatogram only from decoded channels; quality and call table. Retain Original AB1; decoded trace/quality JSON; derived FASTA; trim/correction ledger. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

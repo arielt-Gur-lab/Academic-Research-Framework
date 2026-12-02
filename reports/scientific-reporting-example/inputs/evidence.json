@@ -1,0 +1,25 @@
+{
+  "sources": {
+    "synthetic-study-001": {
+      "doi": "10.5555/arf.fixture.001",
+      "access_level": "provided_excerpt_only",
+      "text": "Growth was reduced in agar plates. Field efficacy was not evaluated."
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "C001",
+      "claim": "The treatment prevents field infection.",
+      "source_id": "synthetic-study-001",
+      "quotation": "Field efficacy was not evaluated.",
+      "locator": "Synthetic excerpt, sentence 2",
+      "support_verdict": "unsupported"
+    },
+    {
+      "claim_id": "C002",
+      "claim": "An independent study replicated the effect.",
+      "source_id": "missing-source",
+      "support_verdict": "unverified"
+    }
+  ]
+}

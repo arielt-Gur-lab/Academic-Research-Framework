@@ -3,7 +3,7 @@ name: primer-specificity-validation
 description: "Evaluate whether supplied PCR primers are plausibly specific in a declared biological and database context."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Exact supplied primers in 5′→3′ orientation, target accession/version and 
 ## Expected outputs
 
 Primer-pair assessment with target evidence, search settings/database date, candidate off-target products, unresolved cases and assay limitations.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include target and off-target evidence with assay limitations using product map; candidate table. Retain JSON search settings/results; CSV candidates; native search output. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

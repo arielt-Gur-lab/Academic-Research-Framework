@@ -3,7 +3,7 @@ name: in-silico-pcr
 description: "Predict bounded PCR products on supplied local sequences and report orientation, coordinates and ambiguity."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Forward/reverse primers exactly as supplied, both written 5′→3′, reference
 ## Expected outputs
 
 Predicted product table, sequence or hash, primer-site coordinates, matching assumptions and unresolved ambiguity.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include predicted products and matching assumptions using primer/product map; product table. Retain JSON parameters/results; CSV products; amplicon FASTA when produced. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

@@ -3,7 +3,7 @@ name: nucleotide-variant-analysis
 description: "Describe nucleotide differences against a validated reference while preserving strand, positions and uncertainty."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Sample sequence/read evidence, reference accession.version and sequence, alignme
 ## Expected outputs
 
 Variant table with sample, reference.version, position/interval, alleles, mapping/quality evidence and unresolved calls.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include variants, coordinates and unresolved calls using variant table; nucleotide map. Retain JSON results; CSV variants; native alignment/read evidence. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 

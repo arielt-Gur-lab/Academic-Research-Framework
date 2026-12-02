@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "agents": [
     {
       "name": "academic_mentor",
@@ -13,7 +13,7 @@
         "scientific-presentation"
       ],
       "native_config": ".codex/agents/academic-mentor.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "bioinformatics_specialist",
@@ -32,10 +32,29 @@
         "restriction-enzyme-analysis",
         "microbial-taxonomy-interpretation",
         "protein-functional-annotation",
-        "phylogenetic-analysis"
+        "phylogenetic-analysis",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/bioinformatics-specialist.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
+    },
+    {
+      "name": "biotechnology_product_engineer",
+      "source": "agents/portable-definitions/biotechnology-product-engineer.md",
+      "skills": [
+        "assay-user-experience-design",
+        "technology-feasibility-assessment",
+        "biosensor-development",
+        "molecular-assay-development",
+        "microfluidic-system-design",
+        "biotechnology-prototyping",
+        "product-cost-optimization",
+        "experimental-design-review",
+        "research-proposal-development",
+        "interactive-scientific-reporting"
+      ],
+      "native_config": ".codex/agents/biotechnology-product-engineer.toml",
+      "version": "0.2.0"
     },
     {
       "name": "evidence_validator",
@@ -45,10 +64,11 @@
         "citation-verification",
         "claim-evidence-mapping",
         "accession-number-validation",
-        "reference-sequence-validation"
+        "reference-sequence-validation",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/evidence-validator.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "experimental_designer",
@@ -57,10 +77,13 @@
         "hypothesis-development",
         "experimental-design-review",
         "statistical-assumption-validation",
-        "research-proposal-development"
+        "research-proposal-development",
+        "technology-feasibility-assessment",
+        "biotechnology-prototyping",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/experimental-designer.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "literature_researcher",
@@ -70,10 +93,11 @@
         "systematic-literature-review",
         "critical-paper-reading",
         "research-gap-identification",
-        "ncbi-database-search"
+        "ncbi-database-search",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/literature-researcher.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "molecular_biology_specialist",
@@ -84,10 +108,15 @@
         "pcr-troubleshooting",
         "restriction-enzyme-analysis",
         "reference-sequence-validation",
-        "experimental-design-review"
+        "experimental-design-review",
+        "molecular-assay-development",
+        "biosensor-development",
+        "scientific-literature-search",
+        "research-proposal-development",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/molecular-biology-specialist.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "reproducibility_auditor",
@@ -96,10 +125,11 @@
         "reproducibility-audit",
         "research-code-review",
         "reference-sequence-validation",
-        "data-integrity-validation"
+        "data-integrity-validation",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/reproducibility-auditor.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research_data_manager",
@@ -112,7 +142,7 @@
         "research-task-management"
       ],
       "native_config": ".codex/agents/research-data-manager.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research_director",
@@ -122,10 +152,11 @@
         "research-progress-review",
         "research-gap-identification",
         "research-report-generation",
-        "claim-evidence-mapping"
+        "claim-evidence-mapping",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/research-director.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "scientific_reviewer",
@@ -135,10 +166,11 @@
         "critical-paper-reading",
         "manuscript-review",
         "claim-evidence-mapping",
-        "experimental-design-review"
+        "experimental-design-review",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/scientific-reviewer.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "scientific_writer",
@@ -150,10 +182,11 @@
         "research-proposal-development",
         "scientific-presentation",
         "academic-writing-improvement",
-        "citation-verification"
+        "citation-verification",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/scientific-writer.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "statistical_analyst",
@@ -162,10 +195,11 @@
         "statistical-assumption-validation",
         "statistical-analysis",
         "scientific-visualization",
-        "data-integrity-validation"
+        "data-integrity-validation",
+        "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/statistical-analyst.toml",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

@@ -57,11 +57,13 @@ class ExportIntegrity(unittest.TestCase):
         core = (self.repo / "exports/chatgpt/CHATGPT_CORE_SKILLS.md").read_text(encoding="utf-8")
         for source in (self.repo / ".agents/skills").glob("*/SKILL.md"):
             self.assertIn(source.read_text(encoding="utf-8"), core)
+        for source in (self.repo / "references").glob("*.md"):
+            self.assertIn(source.read_text(encoding="utf-8"), core)
         self.assertEqual(val.validate()["status"], "PASS")
 
     def test_repeated_build_produces_identical_archive_bytes(self):
         before = {p.name: p.read_bytes() for p in (self.repo / "exports").glob("*.zip")}
-        self.assertEqual(len(before), 2)
+        self.assertEqual(len(before), 3)
         self.build()
         after = {p.name: p.read_bytes() for p in (self.repo / "exports").glob("*.zip")}
         self.assertEqual(after, before)
@@ -72,6 +74,41 @@ class ExportIntegrity(unittest.TestCase):
         got = val.validate()
         self.assertEqual(got["status"], "FAIL")
         self.assertTrue(any("stale" in p or "hash" in p for p in got["problems"]))
+
+    def test_claude_roles_preload_assigned_skills_and_preserve_bodies(self):
+        roles=json.loads((self.repo/"registry/agents.json").read_text())["agents"]
+        portable=(self.repo/"exports/claude/CLAUDE_AGENT_REGISTRY.md").read_text(encoding="utf-8")
+        for role in roles:
+            original=(self.repo/role["source"]).read_text(encoding="utf-8")
+            native=(self.repo/".claude/agents"/(role["name"].replace("_","-")+".md")).read_text(encoding="utf-8")
+            header,body=native[4:].split("\n---\n\n",1)
+            self.assertEqual(body,original)
+            self.assertIn(original,portable)
+            self.assertEqual(header.split("skills:\n",1)[1].splitlines(),["  - "+s for s in role["skills"]])
+            self.assertNotIn("permissionMode",header)
+
+    def test_modified_claude_skill_is_detected(self):
+        path=next((self.repo/".claude/skills").glob("*/SKILL.md"))
+        path.write_text(path.read_text(encoding="utf-8")+"\nTampered\n",encoding="utf-8")
+        self.assertEqual(val.validate()["status"],"FAIL")
+
+    def test_unexpected_claude_file_is_not_packaged(self):
+        path=self.repo/"exports/claude/private.txt"
+        path.write_text("Synthetic unexpected content",encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_historical_archive_does_not_invalidate_current_release(self):
+        archive = self.repo / "exports/chatgpt-arf-0.0.0.zip"
+        with zipfile.ZipFile(archive, "w") as handle:
+            handle.writestr("historical.txt", "Previous release")
+        self.assertEqual(val.validate()["status"], "PASS")
+
+    def test_missing_current_archive_is_reported(self):
+        (self.repo / f"exports/chatgpt-arf-{exp.VERSION}.zip").unlink()
+        result = val.validate()
+        self.assertEqual(result["status"], "FAIL")
+        self.assertTrue(any("missing current archive" in item for item in result["problems"]))
 
     def test_changed_template_requires_regeneration(self):
         path = self.repo / "templates/claim-evidence.csv"

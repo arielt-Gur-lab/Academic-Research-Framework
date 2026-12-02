@@ -3,7 +3,7 @@ name: research-progress-review
 description: "Assess current research progress against evidence-based milestones and produce a prioritized, feasible next-action plan."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -24,6 +24,10 @@ Project aims, dated milestones, completed artifacts/results, current tasks/resou
 ## Expected outputs
 
 Progress report with verified milestones, evidence links, blockers, revised priorities and concrete next acceptance criteria.
+
+## Reporting contract
+
+Prefer an HTML contribution for substantive results with multiple records, comparisons or evidence links. Apply `interactive-scientific-reporting` and combine related skills in one task report. Include verified milestones, blockers and next actions using milestone table; evidence links. Retain JSON milestone/evidence ledger; Markdown short update. Show missing evidence as UNAVAILABLE/UNVERIFIED, preserve limitations and compare displayed IDs, values and coordinates against structured results before delivery.
 
 ## Verification and tools
 
