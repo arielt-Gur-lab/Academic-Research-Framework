@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Simplified ChatGPT/Claude onboarding to a repository-or-files entry point and one setup prompt;
+  moved manual project setup and persistence details to dedicated documentation.
+
 - Moved detailed biotechnology/Consensus usage out of the main README into dedicated documentation.
 
 - Added the dashboard Agents catalog with search, workflow/review filters, role details,

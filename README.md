@@ -109,39 +109,29 @@ Their skills provide procedures and acceptance checks; absence of an engine rema
 Read the limits and input fields in `documentation/tool-reference.md`. Results retain parameters
 and may contain sensitive data: use a private run directory. No raw research data belongs in Git.
 
-## Use the same framework in ChatGPT Classic
+## Use in ChatGPT or Claude
 
-1. Create a ChatGPT Project named Academic Research Framework.
-2. Paste `exports/chatgpt/CHATGPT_PROJECT_INSTRUCTIONS.md` into Project settings → Instructions.
-3. Upload the other five `CHATGPT_*.md` files from `exports/chatgpt/`.
-4. Ask: “Read the ARF version and canonical hash, then use the citation-verification skill.”
-5. Supply the evidence you want analyzed. Require actual source/tool access to be disclosed.
+**Share the repository, then ask the assistant to set it up for your project.**
 
-The core file contains all 52 full skill instructions and shared references; the agent registry contains all 13 roles.
-This works as portable context and does not require access to your Codex filesystem. It does not
-install native agents, guarantee tools or synchronize automatically. See
-`exports/chatgpt/CHATGPT_COMPATIBILITY.md` for file-limit fallbacks, direct-import uncertainty,
-role use, and version checking. `exports/chatgpt-arf-0.2.0.zip` is a convenience bundle to extract.
+1. Give the assistant [this repository link](https://github.com/arielt-Gur-lab/Academic-Research-Framework)
+   through its GitHub connection, or [download the repository](https://github.com/arielt-Gur-lab/Academic-Research-Framework/archive/refs/heads/main.zip)
+   and extract it. For file upload, use the Markdown files in
+   [exports/chatgpt](exports/chatgpt) or [exports/claude](exports/claude).
+2. Send this message:
 
-After editing canonical sources, run `.\tools\update.ps1`. Replace old Project files and instructions
-manually. The shared source is the
-[GitHub repository](https://github.com/arielt-Gur-lab/Academic-Research-Framework).
-Uploaded Project files do not synchronize automatically. `exports/plugin-arf-0.2.0.zip` and the generated local marketplace are
-optional native packaging, not a published or globally installed plugin.
+> Set up Academic Research Framework for this project using the repository or files I supplied.
+> Read README.md and the exports for this platform. Apply the project instructions and use the
+> relevant skills and roles for my research tasks. If you cannot save project instructions or
+> knowledge yourself, give me the exact text and files to add. Confirm the version and files
+> you actually read, then ask what research task I want to work on.
 
-## Use the same framework in Claude
+A link gives access only when the assistant can open it. For continued use across project chats,
+save the instructions and knowledge in the project; the assistant may need your help with that step.
+See the [short manual setup and platform details](documentation/chat-project-setup.md) if needed.
 
-Claude Code: open this repository root. Generated `CLAUDE.md`, `.claude/skills` and
-`.claude/agents` provide 52 skills and 13 native role definitions. Invoke
-`/fasta-quality-control`, or request the `evidence-validator` subagent.
-
-Claude Projects: extract `exports/claude-arf-0.2.0.zip`, paste
-`CLAUDE_PROJECT_INSTRUCTIONS.md` into project instructions, and add the other five
-`CLAUDE_*.md` files to project knowledge. These are portable context, not native agents.
-
-See [Claude setup and verification](documentation/claude.md). Regenerate all hosts with
-`python tools/export.py`; replace uploaded Project files manually. Live Claude execution
-and authenticated Project upload have not been tested.
+**Claude Code or Codex:** download/clone the repository, open its root as your working project,
+and use the same message. The repository includes the platform's local instructions and roles.
+Host permissions and available tools still apply.
 
 ## Evidence before confidence
 
