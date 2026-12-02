@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 
 from arf import VERSION, canonical, digest, load_json
+from content_contract import validate_contracts, validate_output
 
 
 def artifact(path):
@@ -27,6 +28,7 @@ def initial_keys(spec):
 
 
 def initialize(spec, inputs):
+    validate_contracts(spec)
     required = initial_keys(spec)
     missing = required-inputs.keys()
     if missing:
@@ -47,6 +49,7 @@ def verify_artifacts(state):
 def submit(state, stage_id, receipt):
     state = copy.deepcopy(state)
     verify_artifacts(state)
+    validate_contracts(state["workflow"])
     stages = state["workflow"]["stages"]
     if len(state["completed_stages"]) >= len(stages):
         raise ValueError("all stages already complete; human scientific review remains pending")
@@ -81,9 +84,26 @@ def submit(state, stage_id, receipt):
         raise ValueError("each output artifact requires its own path")
     if any(key in state["artifacts"] for key in outputs):
         raise ValueError("artifact names are immutable; use new output identifiers")
+    presentation_hashes = {}
+    if "content_contract" in state["workflow"]:
+        contracts = stage["output_contracts"]
+        for key, path in outputs.items():
+            validate_output(path, key, contracts[key])
+            new_artifacts[key]["content_contract"] = contracts[key]
+        human = {key for key, c in contracts.items() if c["audience"] == "human"}
+        sources = receipt.get("presentation_sources", {})
+        if not isinstance(sources, dict) or set(sources) != human:
+            raise ValueError("presentation_sources must identify exactly the human outputs")
+        eligible = set(stage["requires"]) | {key for key, c in contracts.items() if c["audience"] == "machine"}
+        available = {**state["artifacts"], **new_artifacts}
+        for key, ids in sources.items():
+            if not isinstance(ids, list) or not ids or any(not isinstance(x, str) for x in ids) or not set(ids) <= eligible:
+                raise ValueError("human presentation requires valid source artifact IDs")
+            presentation_hashes[key] = {source: available[source]["sha256"] for source in ids}
     state["artifacts"].update(new_artifacts)
     state["completed_stages"].append(stage_id)
     state["handoffs"].append({**receipt,"stage_id":stage_id,
+                              "presentation_source_hashes":presentation_hashes,
                               "input_hashes":{key:state["artifacts"][key]["sha256"] for key in stage["requires"]},
                               "independence_status":"recorded_separate_run" if mode=="actual_subagent" else "not_independent",
                               "record_limit":"Caller-supplied host run ID/attestation; ledger does not authenticate model execution or scientific correctness"})

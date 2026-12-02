@@ -1,0 +1,51 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Fasta tool example",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [
+    {
+      "file": "fixtures/examples/fasta-ambiguous.json",
+      "sha256": "148ce42d09d44caed08de5c29f34e3a3bd25b722735bd06db3aaf04825129834"
+    }
+  ],
+  "analyses": [
+    {
+      "framework_version": "0.3.0",
+      "operation": "fasta",
+      "input_sha256": "3df80f05a01baa7e3d67422914e1645cee75c51c417896f2cef08e83b62c5e41",
+      "parameters": {
+        "fasta": ">001 synthetic sample\nATGRYN\n",
+        "alphabet": "IUPAC_DNA",
+        "ambiguity_policy": "report_preserve"
+      },
+      "result": {
+        "status": "VALID_WITH_AMBIGUITY",
+        "findings": [],
+        "records": [
+          {
+            "id": "001",
+            "header": "001 synthetic sample",
+            "sequence": "ATGRYN"
+          }
+        ],
+        "sample_ids": [
+          "001"
+        ],
+        "sequences": [
+          "ATGRYN"
+        ],
+        "lengths": [
+          6
+        ],
+        "invalid_symbols": [],
+        "invalid_base_count": 0,
+        "ambiguous_base_count": 3,
+        "transformations": "line wrapping removed; sequence case and full headers preserved"
+      },
+      "result_sha256": "1f8a5054fd4ea000067058aa46d2ac195746f34ccf9e69715086fc794e02f8db",
+      "human_review": "pending"
+    }
+  ]
+}

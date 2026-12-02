@@ -21,7 +21,7 @@ Only actual delegated runs count as independent execution; preserve evidence and
 
 ## Claude Projects
 
-1. Extract exports/claude-arf-0.2.0.zip, or open exports/claude in the repository.
+1. Extract exports/claude-arf-0.3.0.zip, or open exports/claude in the repository.
 2. Create a private Claude Project named Academic Research Framework.
 3. Paste CLAUDE_PROJECT_INSTRUCTIONS.md into the project's instructions.
 4. Add the other five CLAUDE_*.md files to project knowledge. Do not upload the ZIP

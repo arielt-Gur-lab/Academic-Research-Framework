@@ -1,5 +1,9 @@
 # Research report
 
+Human-facing presentation; derive from canonical evidence, not from agent instructions.
+Machine source artifact paths and hashes:
+Audience and requested language:
+
 Framework version:
 Question and scope:
 Evidence cutoff and search coverage:

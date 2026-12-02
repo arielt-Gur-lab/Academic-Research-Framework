@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "agents": [
     {
       "name": "academic_mentor",
@@ -13,7 +13,8 @@
         "scientific-presentation"
       ],
       "native_config": ".codex/agents/academic-mentor.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "bioinformatics_specialist",
@@ -36,7 +37,8 @@
         "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/bioinformatics-specialist.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "biotechnology_product_engineer",
@@ -54,7 +56,8 @@
         "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/biotechnology-product-engineer.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "evidence_validator",
@@ -68,7 +71,8 @@
         "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/evidence-validator.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "experimental_designer",
@@ -83,7 +87,8 @@
         "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/experimental-designer.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "literature_researcher",
@@ -97,7 +102,8 @@
         "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/literature-researcher.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "molecular_biology_specialist",
@@ -116,7 +122,8 @@
         "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/molecular-biology-specialist.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "reproducibility_auditor",
@@ -129,7 +136,8 @@
         "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/reproducibility-auditor.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "research_data_manager",
@@ -142,7 +150,8 @@
         "research-task-management"
       ],
       "native_config": ".codex/agents/research-data-manager.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "research_director",
@@ -156,7 +165,8 @@
         "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/research-director.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "scientific_reviewer",
@@ -170,7 +180,8 @@
         "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/scientific-reviewer.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "scientific_writer",
@@ -186,7 +197,8 @@
         "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/scientific-writer.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     },
     {
       "name": "statistical_analyst",
@@ -199,7 +211,8 @@
         "interactive-scientific-reporting"
       ],
       "native_config": ".codex/agents/statistical-analyst.toml",
-      "version": "0.2.0"
+      "version": "0.3.0",
+      "content_policy": "references/content-audiences.md"
     }
   ]
 }

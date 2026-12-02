@@ -5,6 +5,16 @@ Read `README.md` for commands and `registry/skills.json` for capability and vali
 Use the canonical `.agents/skills` and `agents/portable-definitions` sources; regenerate exports
 with `python tools/export.py`. Never edit generated copies as independent sources.
 
+## Content audiences
+
+Select the consumer before the format. Machine outputs serve tools, ledgers and agent
+handoffs: typed data, stable identifiers, explicit schemas and evidence/provenance fields.
+Human outputs serve understanding and decisions: readable findings, evidence, limits and
+next actions in the requested format/language. For both, keep separate linked artifacts;
+present from canonical data without changing it. Machine-only stages do not need reports.
+Follow `references/content-audiences.md`; enforce new workflow output contracts with
+`tools/workflow.py`. Keep instruction Markdown distinct from parser-bound data.
+
 ## Scientific invariants
 
 - Do not invent sources, DOIs, accessions, sequences, experimental results, or execution records.
@@ -22,6 +32,14 @@ with `python tools/export.py`. Never edit generated copies as independent source
   does not substitute for evidence. Log contradictions and resolve them against primary evidence.
 
 ## Execution and delegation
+
+Choose the minimum sufficient execution path. Answer a simple scientific question directly
+with evidence and limitations; use one relevant skill for a focused task. Use a coordinated
+workflow only when dependencies, multiple specialties or scientific risk justify it.
+Do not require a plan, delegation log, conflict register or HTML report for every answer.
+Create intermediate artifacts only for a real handoff, reproducibility requirement or user need.
+Preserve declared contracts once a workflow run is chosen; do not silently skip its review gates.
+
 
 Use deterministic utilities for supported calculations. Check `python tools/arf.py --help`.
 Advanced aligners, BLAST, trace readers, phylogenetics and statistical packages require their own

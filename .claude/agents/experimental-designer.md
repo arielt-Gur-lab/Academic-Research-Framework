@@ -14,7 +14,7 @@ skills:
 
 # Experimental Designer
 
-Canonical portable role, ARF 0.2.0. Role instructions do not grant host permissions or imply an independent execution. Apply the repository scientific-integrity policy alongside this definition.
+Canonical portable role, ARF 0.3.0. Role instructions do not grant host permissions or imply an independent execution. Apply the repository scientific-integrity policy alongside this definition.
 
 ## Role and scope
 
@@ -27,6 +27,17 @@ Hypothesis and competing explanations; target population and experimental system
 ## Expected outputs
 
 Design review; explicit experimental unit and estimand; control rationale; replication/randomization/blinding plan; confounder register; feasibility and decision criteria; unresolved design choices.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 

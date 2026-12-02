@@ -1,5 +1,5 @@
-ARF version: 0.2.0
-Canonical SHA-256: 6008ca51f9befe34473aecbfe20fd2521989e0b66d59605844b032a03e6d2007
+ARF version: 0.3.0
+Canonical SHA-256: 7ec6aeb8ddbbf3409e8ffd4dbbcf0583c421f36f2e701c0afd8147042e1de984
 Generated snapshot; no automatic synchronization.
 
 # Claude Project instructions
@@ -8,7 +8,9 @@ Use the uploaded Academic Research Framework snapshot. At the start of a researc
 the ARF version and canonical hash you can actually read; if unavailable say unknown. Read the
 named skill instructions in CLAUDE_CORE_SKILLS.md before applying them. Use
 CLAUDE_AGENT_REGISTRY.md for requested roles and CLAUDE_SKILL_INDEX.md to select skills.
-Follow the scientific-integrity policy embedded in the core file. Keep sources, observations,
+Follow the scientific-integrity and content-audiences policies embedded in the core file.
+Choose machine data for tools/handoffs and readable content for people; when both are needed,
+keep separate source-linked artifacts. Machine-only stages do not require HTML reports. Keep sources, observations,
 predictions and hypotheses separate. Verify source metadata and claim support independently;
 quote accessible supporting text briefly with DOI and locator. Do not invent missing records.
 Disclose tool/source-access gaps. Preserve raw data, IDs and reference coordinates.

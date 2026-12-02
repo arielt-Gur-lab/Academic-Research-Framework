@@ -1,0 +1,20 @@
+{
+  "fasta": {
+    "fasta": ">001 synthetic sample\nATGGCCTTT\n"
+  },
+  "reference": {
+    "requested_accession": "synthetic-cds-001",
+    "retrieved_accession": "synthetic-cds-001"
+  },
+  "variant": {
+    "reference_id": "synthetic-cds-001",
+    "reference_sequence": "ATGGCTTTT",
+    "sample_id": "001",
+    "position": 6,
+    "reference_allele": "T",
+    "alternate_allele": "C",
+    "cds_start": 1,
+    "strand": "+",
+    "genetic_code": 1
+  }
+}

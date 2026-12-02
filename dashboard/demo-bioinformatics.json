@@ -1,0 +1,124 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Bioinformatics: sequence to a bounded variant interpretation",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [
+    {
+      "file": "demo-bioinformatics-input.json",
+      "sha256": "d77e285c5ce2702ecfdd060c58778f45c608e5e211ddc5648a50e8fc7b699436"
+    }
+  ],
+  "analyses": [
+    {
+      "framework_version": "0.3.0",
+      "operation": "fasta",
+      "input_sha256": "b31de6029be53996451fd5e40fa7abc7b5cb88f2e3a2983774f32dac7049c306",
+      "parameters": {
+        "fasta": ">001 synthetic sample\nATGGCCTTT\n"
+      },
+      "result": {
+        "status": "VALID",
+        "findings": [],
+        "records": [
+          {
+            "id": "001",
+            "header": "001 synthetic sample",
+            "sequence": "ATGGCCTTT"
+          }
+        ],
+        "sample_ids": [
+          "001"
+        ],
+        "sequences": [
+          "ATGGCCTTT"
+        ],
+        "lengths": [
+          9
+        ],
+        "invalid_symbols": [],
+        "invalid_base_count": 0,
+        "ambiguous_base_count": 0,
+        "transformations": "line wrapping removed; sequence case and full headers preserved"
+      },
+      "result_sha256": "9bf3aaeb792cd561db98984cb1bfbe01d74b4040faafb0c1359c2e5418c323bd",
+      "human_review": "pending"
+    },
+    {
+      "framework_version": "0.3.0",
+      "operation": "reference",
+      "input_sha256": "931585ca2dc9eafb9e7eab918aa7947917dd802d4020202839d5e88142501ea5",
+      "parameters": {
+        "requested_accession": "synthetic-cds-001",
+        "retrieved_accession": "synthetic-cds-001"
+      },
+      "result": {
+        "status": "BLOCKED",
+        "findings": [
+          "REFERENCE_VERSION_MISSING"
+        ],
+        "reference_accession": "synthetic-cds-001",
+        "limitation": "Local consistency only, not live accession existence or biological suitability validation"
+      },
+      "result_sha256": "35f00a52977965f3878f7844d5b9b3987e6938e8b1b571ff067809835f14dbcc",
+      "human_review": "pending"
+    },
+    {
+      "framework_version": "0.3.0",
+      "operation": "variant",
+      "input_sha256": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1",
+      "parameters": {
+        "reference_id": "synthetic-cds-001",
+        "reference_sequence": "ATGGCTTTT",
+        "sample_id": "001",
+        "position": 6,
+        "reference_allele": "T",
+        "alternate_allele": "C",
+        "cds_start": 1,
+        "strand": "+",
+        "genetic_code": 1
+      },
+      "result": {
+        "status": "VALID",
+        "findings": [],
+        "consequence": "synonymous",
+        "codon_number": 2,
+        "reference_codon": "GCT",
+        "alternate_codon": "GCC",
+        "reference_amino_acid": "A",
+        "alternate_amino_acid": "A",
+        "sample_id": "001",
+        "reference_id": "synthetic-cds-001",
+        "reference_sha256": "3a6cabb2b555a9afd6b098edf1b8d9cc33f2a12597d582b27bcd34d58dbae04d",
+        "position": 6,
+        "cds_start": 1,
+        "cds_end": 9,
+        "strand": "+",
+        "genetic_code": 1,
+        "coordinates": "1-based inclusive on supplied reference",
+        "limitation": "Consequence only; no phenotype, resistance or pathogenicity inference. Contiguous CDS and SNVs only."
+      },
+      "result_sha256": "19a7d133a4996d87950d440f0c25b25d3633eeeeaf10a47371a8702721d79ce0",
+      "human_review": "pending"
+    },
+    {
+      "schema": "arf-report-section/1",
+      "title": "Interpretation and decision",
+      "status": "HUMAN_REVIEW_PENDING",
+      "kind": "interpretation",
+      "provenance": {
+        "execution": "Interpretation authored for this example; preceding checks are computed at build time."
+      },
+      "notes": [
+        "Question: can this supplied coding change be interpreted on the named reference?",
+        "Sample 001 is preserved. The local accession-label check agrees; it does not retrieve or authenticate a database reference.",
+        "The supplied plus-strand standard-code variant changes GCT to GCC: both encode alanine. The bounded result is synonymous, not proof of a neutral phenotype.",
+        "Next: verify reference suitability and original sequence quality before accepting a biological interpretation."
+      ],
+      "limitations": [
+        "Synthetic input only; no trace inspection, remote reference retrieval or independent scientific review was performed."
+      ]
+    }
+  ]
+}

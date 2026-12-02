@@ -1,7 +1,8 @@
-"""Build the ARF interface prototype and reviewed skill catalog from local sources.
+"""Build the ARF research guide and catalogs from canonical local sources.
 
-Presentation only: no execution, agent dispatch, report grading, or network access.
-Full navigation/catalog rollout and maintenance-hook integration await design approval.
+The browser does not execute analyses, dispatch agents, or access the network.
+The build computes labeled public fixtures for the demonstration reports.
+All registered workflows are rendered without executing their instructions.
 """
 from __future__ import annotations
 
@@ -11,6 +12,11 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import textwrap
+import math
+
+from arf import analyze
+from report import build_report
 from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,7 +58,7 @@ class Sources:
             raise ValueError(f"Linked source refused: {name}")
         data = path.read_bytes()
         self.hashes[name] = hashlib.sha256(data).hexdigest()
-        return data.decode("utf-8-sig")
+        return data.decode("utf-8-sig").replace("\r\n", "\n")
 
     def json(self, name):
         return json.loads(self.text(name))
@@ -91,12 +97,12 @@ def shell(title, content, version, active):
 <link rel="stylesheet" href="assets/dashboard.css"><link rel="stylesheet" href="assets/catalog.css"><script src="assets/dashboard.js" defer></script></head>
 <body class="page-{e(active)}"><a class="skip" href="#main">Skip to content</a>
 <aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">ARF</span><span>Academic Research<br>Framework</span></a>
-<div class="version">VERSION {e(version)} <span>LOCAL EDITION</span></div>
+<div class="version">VERSION {e(version)} <span>RESEARCH GUIDE</span></div>
 <nav aria-label="Framework"><p class="nav-label">RESEARCH COMPANION</p>
 <a href="index.html" {'aria-current="page"' if active == 'overview' else ''}>Overview <span>01</span></a>
-<a href="sequence-reference-variants.html" {'aria-current="page"' if active == 'workflow' else ''}>Workflows <span>02</span></a>
-<p class="nav-label">SOURCE LIBRARY</p>{links}</nav>
-<div class="sidebar-note"><strong>Phase A · design prototype</strong><p>Two HTML pages. Library links open existing Markdown or JSON sources.</p></div></aside>
+<a href="workflows.html" {'aria-current="page"' if active == 'workflow' else ''}>Research tasks <span>02</span></a>
+<a href="showcase.html">Demonstrations</a><a href="skills.html">Skills</a><a href="agents.html">Agents</a><details class="secondary-nav"><summary>Documentation &amp; evidence</summary>{links}</details></nav>
+<div class="sidebar-note"><strong>Research guide</strong><p>Browse procedures and examples. Execution requires your research environment.</p></div></aside>
 <div class="workspace"><header class="topbar"><span>ARF <span class="slash">/</span> {e(title)}</span><span>Offline · no data sent</span></header>
 <main id="main" tabindex="-1">{content}</main>
 <footer><span>Generated from local ARF sources · scientific conclusions require human review.</span><a href="manifest.json">Build provenance</a></footer></div>
@@ -123,7 +129,7 @@ def load(root):
                 raise ValueError("Ambiguous artifact producer")
             outputs.update(st["produces"])
     flow = next(f for f in flows if f["id"] == FLOW)
-    role_text = {a: src.text(agent_map[a]["source"]) for a in {s["agent"] for s in flow["stages"]}}
+    role_text = {a: src.text(agent_map[a]["source"]) for a in agent_map}
     tool_md = src.text("documentation/tool-reference.md")
     tool_rows = {}
     for line in tool_md.splitlines():
@@ -163,9 +169,9 @@ def overview(d):
         ('Native role execution', d['native']['status'],
          'Captured evidence does not establish the native spawn target or child identity.', 'reports/native-role-assessment.json')]
     evidence = ''.join(f'<tr><th scope="row">{e(name)}</th><td><strong>{e(result)}</strong><p>{e(note)}</p></td><td>{source_link(path, "Evidence")}</td></tr>' for name, result, note, path in rows)
-    return f'''<div class="eyebrow">RESEARCH, WITH TRACEABLE EVIDENCE</div><h1>Your research, connected.</h1>
+    return f'''<div class="eyebrow">RESEARCH, WITH TRACEABLE EVIDENCE</div><h1>Choose your next research task.</h1>
 <p class="lede">Move from a question to a reviewable result. Find the right capability,<br class="wide-only"> follow its handoffs, and keep uncertainty visible.</p>
-<div class="stats">{strip}</div>
+<p><a class="button primary" href="workflows.html">Browse all research tasks</a> · <a href="showcase.html">See example results</a></p><details><summary>Framework inventory</summary><div class="stats">{strip}</div></details>
 <div class="overview-grid"><section class="featured"><div class="section-kicker">EXPLORE A WORKFLOW <span>01 / {len(d['flows']):02}</span></div>
 <h2>Sequence, reference &amp; variants</h2><p>Follow the defined path from sequence quality control to interpretation and reproducibility review.</p>
 <ol class="mini-flow">{steps}</ol>
@@ -179,6 +185,25 @@ def overview(d):
 <div class="table-scroll"><table><caption class="sr-only">Recorded ARF validation evidence and its limitations</caption><thead><tr><th scope="col">Check</th><th scope="col">Result &amp; scope</th><th scope="col">Source</th></tr></thead><tbody>{evidence}</tbody></table></div>
 <details class="evidence-details"><summary>Behavioral comparison: conclusion &amp; evaluation limitations</summary><p>{e(behavior['conclusion'])}</p><ul>{behavior_rows}</ul></details></section>
 <section class="closing-note"><strong>Human judgment stays in the loop.</strong><p>Review original evidence, unresolved contradictions and the limits of each operation before accepting a scientific conclusion.</p>{source_link('references/scientific-integrity.md', 'Scientific integrity policy')}</section>'''
+
+
+def workflow_catalog(d):
+    rows = []
+    for flow in d['flows']:
+        produced = {a for st in flow['stages'] for a in st['produces']}
+        initial = sorted({a for st in flow['stages'] for a in st['requires']} - produced)
+        names = sorted({s for st in flow['stages'] for s in st['skills']})
+        rows.append(f'''<article class="workflow-entry" data-workflow data-search="{e(flow['name'] + ' ' + ' '.join(names))}">
+<h2><a href="{e(flow['id'])}.html">{e(flow['name'])}</a></h2>
+<p><strong>Bring:</strong> {e(', '.join(human(x) for x in initial))}</p>
+<p><strong>Receive:</strong> {e(', '.join(human(x) for x in flow['stages'][-1]['produces']))}</p>
+<details><summary>Execution requirements</summary><p>{len(flow['stages'])} defined stages. Check each skill's tools and source access before starting. Independent review requires actual host delegation; unavailable tools and single-model review must remain explicit. Human review is required before accepting conclusions.</p></details></article>''')
+    return f'''<h1>Find a research workflow</h1><p class="lede">Choose a task, inspect its inputs and outputs, then follow the procedure in your research environment.</p>
+<p>For a simple question, answer directly. For a focused analysis, start with <a href="skills.html">one skill</a>. Use a full workflow when its handoffs and review stages serve the task.</p>
+<div class="filters"><label>Search tasks or skills<input id="workflow-search" type="search" aria-controls="workflow-list" placeholder="Try literature, primer, or manuscript"></label><button id="reset-workflows" type="button">Clear search</button></div>
+<p id="workflow-count" role="status">{len(rows)} workflows</p><p id="no-workflows" hidden>No matching tasks. Clear the search or try a broader term.</p>
+<noscript>All workflows are listed below; search requires JavaScript.</noscript><div id="workflow-list">{''.join(rows)}</div>
+<section class="closing-note"><strong>Reproducible examples</strong><p>Inspect the supplied synthetic inputs and generate scientific reports locally with <code>python tools/report_examples.py NEW_RUN_DIRECTORY</code>. These demonstrations are not experimental validation.</p>{source_link('documentation/scientific-reporting.md', 'Examples and reporting instructions')}</section>'''
 
 
 def workflow(d, src):
@@ -228,10 +253,10 @@ def workflow(d, src):
 <div class="command compact"><code id="{command_id}" dir="ltr">${e(name)}</code><button type="button" data-copy="{command_id}">Copy invocation</button></div>{source_link(skill['path'], 'Full canonical skill')}</div></details>''')
     # Gates come from the canonical workflow policy, not extra workflow-JSON fields.
     gate_text = section(d['policy'], 'Gates and failures').split('\n\n')[0]
-    return f'''<div class="breadcrumb"><a href="index.html">Overview</a><span>/</span> Workflow explorer</div>
-<div class="eyebrow">SEQUENCE RESEARCH</div><h1>Sequence, reference &amp; variants</h1>
+    return f'''<div class="breadcrumb"><a href="workflows.html">Research tasks</a><span>/</span> Workflow explorer</div>
+<div class="eyebrow">RESEARCH WORKFLOW</div><h1>{e(flow["name"])}</h1>
 <p class="lede">Trace the inputs, specialist responsibilities and review boundaries<br class="wide-only"> before beginning an analysis.</p>
-<div class="workflow-meta">{tag(str(len(flow['stages'])) + ' stages')}{tag(str(len(names)) + ' skills', 'skill')}{tag(str(sum(s['independent_review'] for s in flow['stages'])) + ' independent reviews', 'agent')}{tag('Plan · not a live run', 'warning')}{source_link('workflows/' + FLOW + '.json', 'Workflow JSON')}</div>
+<div class="workflow-meta">{tag(str(len(flow['stages'])) + ' stages')}{tag(str(len(names)) + ' skills', 'skill')}{tag(str(sum(s['independent_review'] for s in flow['stages'])) + ' independent reviews', 'agent')}{tag('Plan · not a live run', 'warning')}{source_link('workflows/' + flow['id'] + '.json', 'Workflow JSON')}</div>
 <section class="flow-section" aria-labelledby="flow-heading"><div class="section-heading"><h2 id="flow-heading">From original inputs to human review</h2><button type="button" data-print>Print workflow</button></div>
 <p class="small">Arrows show the defined stage order. Expand a stage for exact input dependencies, skills and tool limits.</p>
 <div id="inputs" class="input-band"><span class="tiny-label">INITIAL INPUTS · {len(initial)}</span>{chips(initial)}</div>
@@ -267,7 +292,7 @@ def agents_catalog(d, src):
         skill_links = ''.join(f'<li><a href="skills.html#skill-{e(skill)}"><strong>{e(skill_title(skill))}</strong><span>{e(d["skill_map"][skill]["description"])}</span></a></li>' for skill in agent['skills'])
         workflow_rows = []
         for fid, flow in flows.items():
-            link = f'<a href="{FLOW}.html">{e(flow["name"])}</a>' if fid == FLOW else source_link('workflows/' + fid + '.json', flow['name'])
+            link = f'<a href="{e(fid)}.html">{e(flow["name"])}</a>'
             assignments = ', '.join(human(st['id']) + (' (independent review)' if st['independent_review'] else '') for f, st in stages if f['id'] == fid)
             workflow_rows.append(f'<li>{link}<small>{e(assignments)}</small></li>')
         prompt = f"Use the {name} role for my supplied research task. Read its canonical role and relevant skills, check required inputs, and report limitations. Record whether actual delegation was available; do not label a single-model role pass as independent review."
@@ -304,7 +329,7 @@ def skills_catalog(d, src):
         assigned = [a for a in d['agents'] if name in a['skills']]
         flows = [f for f in d['flows'] if any(name in st['skills'] for st in f['stages'])]
         role_buttons = ''.join(f'<a class="role-filter" href="agents.html#agent-{e(a["name"])}">{e(human(a["name"]))}</a>' for a in assigned)
-        flow_links = ''.join('<li>' + (f'<a href="{FLOW}.html#skill-{e(name)}">{e(f["name"])}</a>' if f['id'] == FLOW else source_link('workflows/' + f['id'] + '.json', f['name'])) + '</li>' for f in flows)
+        flow_links = ''.join('<li>' + (f'<a href="{e(f["id"])}.html#skill-{e(name)}">{e(f["name"])}</a>') + '</li>' for f in flows)
         steps = ''.join('<li>' + inline(re.sub(r'^\d+\.\s*', '', line)) + '</li>' for line in section(text, 'Method').splitlines() if line.strip())
         tool = ('<div class="catalog-tool"><span class="catalog-label">LOCAL OPERATION</span><h3><code>' + e(op) + '</code></h3><p>' + inline(d['tools'][op][1]) + '</p><details><summary>Required tool input fields</summary><p>' + inline(d['tools'][op][0]) + '</p></details></div>') if op else '<div class="catalog-procedure"><span class="catalog-label">EXECUTION BOUNDARY</span><p>This skill provides a scientific procedure. No local computational operation is mapped in the registry; external tools may be needed.</p></div>'
         rows.append(f'''<details class="catalog-entry" id="skill-{e(name)}" data-skill data-search="{e(name + ' ' + skill['description'])}" data-priority="{e(skill['priority'])}" data-operation="{'implemented' if op else 'procedural'}" data-agents="{e(' '.join(a['name'] for a in assigned))}">
@@ -327,6 +352,130 @@ def skills_catalog(d, src):
 <div class="catalog-footnote"><strong>Availability is not scientific validation.</strong><p>“Local tool” means a bounded operation is implemented. It does not certify the full skill, the workflow, or a scientific conclusion. Per-skill validation grades are not supplied by the registry.</p></div>'''
 
 
+def flowchart_html(source):
+    """Render the documented TD node/edge subset offline; reject unsupported syntax."""
+    lines = [line.strip() for line in source.splitlines() if line.strip()]
+    if not lines or lines[0] != 'flowchart TD':
+        raise ValueError('Expected flowchart TD')
+    labels, edges = {}, []
+    node = r'([A-Za-z][A-Za-z0-9_]*)(?:\[([^\[\]]+)\])?'
+    for line in lines[1:]:
+        match = re.fullmatch(node + r'\s*-->\s*' + node, line)
+        if not match:
+            raise ValueError('Unsupported flowchart syntax: ' + line)
+        a, alabel, b, blabel = match.groups()
+        for key, label in ((a, alabel), (b, blabel)):
+            if label:
+                if key in labels and labels[key] != label:
+                    raise ValueError('Conflicting node label')
+                labels[key] = label
+        edges.append((a, b))
+    if not edges or any(key not in labels for edge in edges for key in edge):
+        raise ValueError('Flowchart requires labeled nodes')
+    levels = {}
+    while len(levels) < len(labels):
+        ready = [key for key in labels if key not in levels and all(a in levels for a,b in edges if b == key)]
+        if not ready:
+            raise ValueError('Cyclic flowcharts are unsupported')
+        for key in ready:
+            levels[key] = max((levels[a] + 1 for a,b in edges if b == key), default=0)
+    width, step, box_w, box_h = 1000, 115, 280, 76
+    positions = {}
+    for level in sorted(set(levels.values())):
+        keys = [key for key in labels if levels[key] == level]
+        for i,key in enumerate(keys):
+            positions[key] = (width * (i + 1) / (len(keys) + 1), 30 + level * step)
+    height = max(y for x,y in positions.values()) + box_h + 30
+    svg = [f'<svg class="evidence-flow" viewBox="0 0 {width} {height}" role="img" aria-label="Execution and evidence flow; equivalent connections listed below" xmlns="http://www.w3.org/2000/svg">']
+    for a,b in edges:
+        x1,y1 = positions[a]; x2,y2 = positions[b]
+        y1 += box_h
+        if levels[b] - levels[a] > 1:
+            route = f'M{x1+box_w/2},{y1-box_h/2} H960 V{y2-16} H{x2} V{y2}'
+            angle = math.pi / 2
+        else:
+            route = f'M{x1},{y1} L{x2},{y2}'
+            angle = math.atan2(y2-y1,x2-x1)
+        svg.append(f'<path d="{route}" fill="none" stroke="#718595" stroke-width="2"/>')
+        # An explicit triangular arrowhead avoids duplicate marker IDs in multi-diagram documents.
+        points = [(x2,y2)] + [(x2-10*math.cos(angle+d),y2-10*math.sin(angle+d)) for d in (-.4,.4)]
+        svg.append('<polygon points="' + ' '.join(f'{x},{y}' for x,y in points) + '" fill="#718595"/>')
+    for key,label in labels.items():
+        x,y = positions[key]
+        svg.append(f'<rect x="{x-box_w/2}" y="{y}" width="{box_w}" height="{box_h}" rx="4" fill="#f4f7f9" stroke="#9cafb9"/>')
+        wrapped = textwrap.wrap(label, 30)
+        for i,line in enumerate(wrapped):
+            svg.append(f'<text x="{x}" y="{y+box_h/2+(i-(len(wrapped)-1)/2)*20}" text-anchor="middle" dominant-baseline="middle" fill="#233d4e" font-family="sans-serif" font-size="16">{e(line)}</text>')
+    svg.append('</svg>')
+    connections = ''.join('<li>' + e(labels[a]) + ' → ' + e(labels[b]) + '</li>' for a,b in edges)
+    return '<figure class="flow-figure"><div class="diagram-scroll">' + ''.join(svg) + '</div><figcaption>Execution and evidence flow</figcaption><details><summary>Read diagram as text</summary><ul>' + connections + '</ul></details></figure>'
+
+
+def showcase(d, src):
+    """Combine explicit authored reasoning examples with computed synthetic analyses."""
+    output, entries = {}, []
+    source = 'fixtures/showcase.json'
+    examples = src.json(source)
+    for case in examples['cases']:
+        name = 'demo-' + case['id']
+        inputs = {'question':case['question'], 'records':case['inputs'], 'synthetic':True}
+        raw = json.dumps(inputs, ensure_ascii=False, indent=2) + '\n'
+        section = {'schema':'arf-report-section/1', 'title':case['title'],
+            'status':'ILLUSTRATIVE_REVIEW', 'kind':'interpretation',
+            'provenance':{'source':source, 'source_sha256':src.hashes[source],
+                          'execution':'Authored educational walkthrough; not an independent agent run.',
+                          'relevant_skills':case['skills']},
+            'notes':['Research question: ' + case['question'], 'Worked deliverable: ' + case['deliverable']],
+            'tables':[{'caption':'Supplied synthetic evidence', 'rows':case['inputs']},
+                      {'caption':'Reasoning and consequences', 'rows':case['findings']},
+                      {'caption':'Next actions and completion criteria', 'rows':case['next_actions']}],
+            'limitations':case['limits']}
+        page, document = build_report([section], title=case['title'], synthetic=True,
+            sources=[{'file':name+'-input.json','sha256':hashlib.sha256(raw.encode()).hexdigest()}])
+        output[name+'.html'] = page.replace('<main>', '<main><nav aria-label="Demonstration navigation"><a href="showcase.html">Back to demonstrations</a></nav>',1)
+        output[name+'.json'] = json.dumps(document, ensure_ascii=False, indent=2)
+        output[name+'-input.json'] = raw
+        links = ' · '.join(f'<a href="skills.html#skill-{e(skill)}">{e(human(skill))}</a>' for skill in case['skills'])
+        entries.append(f'''<article class="workflow-entry"><h2><a href="{name}.html">{e(case['title'])}</a></h2><p>{e(case['question'])}</p><p><strong>What you can inspect:</strong> supplied evidence, reasoning, a finished deliverable and next decisions.</p><p class="small">Authored educational walkthrough · no independent agent execution</p><p>{links}</p><p><a href="{name}-input.json">Input scenario</a> · <a href="{name}.json">Worked output and provenance</a></p></article>''')
+    # Retain old report URLs as focused detail views, while featuring one integrated case.
+    computed = []
+    for operation, fixture in [('fasta','fasta-ambiguous'),('variant','variant-synonymous'),('pcr','local-pcr')]:
+        source = 'fixtures/examples/' + fixture + '.json'
+        raw = src.text(source)
+        envelope = analyze(operation, json.loads(raw))
+        name = 'demo-' + operation
+        page, document = build_report([envelope], title=human(operation)+' tool example', synthetic=True,
+            sources=[{'file':source,'sha256':hashlib.sha256((raw.rstrip()+'\n').encode()).hexdigest()}])
+        output[name+'.html'] = page.replace('<main>', '<main><nav><a href="showcase.html">Back to demonstrations</a></nav>',1)
+        output[name+'.json'] = json.dumps(document,ensure_ascii=False,indent=2)
+        output[name+'-input.json'] = raw
+    # One coherent reference/sample pair for the combined bioinformatics demonstration.
+    inputs = {'fasta':{'fasta':'>001 synthetic sample\nATGGCCTTT\n'},
+              'reference':{'requested_accession':'synthetic-cds-001','retrieved_accession':'synthetic-cds-001'},
+              'variant':src.json('fixtures/examples/variant-synonymous.json')}
+    computed = [analyze(operation, value) for operation,value in inputs.items()]
+    computed.append({'schema':'arf-report-section/1','title':'Interpretation and decision',
+        'status':'HUMAN_REVIEW_PENDING','kind':'interpretation',
+        'provenance':{'execution':'Interpretation authored for this example; preceding checks are computed at build time.'},
+        'notes':['Question: can this supplied coding change be interpreted on the named reference?',
+                 'Sample 001 is preserved. The local accession-label check agrees; it does not retrieve or authenticate a database reference.',
+                 'The supplied plus-strand standard-code variant changes GCT to GCC: both encode alanine. The bounded result is synonymous, not proof of a neutral phenotype.',
+                 'Next: verify reference suitability and original sequence quality before accepting a biological interpretation.'],
+        'limitations':['Synthetic input only; no trace inspection, remote reference retrieval or independent scientific review was performed.']})
+    raw = json.dumps(inputs,ensure_ascii=False,indent=2)+'\n'
+    page, document = build_report(computed,title='Bioinformatics: sequence to a bounded variant interpretation',synthetic=True,
+        sources=[{'file':'demo-bioinformatics-input.json','sha256':hashlib.sha256(raw.encode()).hexdigest()}])
+    output['demo-bioinformatics.html'] = page.replace('<main>','<main><nav><a href="showcase.html">Back to demonstrations</a></nav>',1)
+    output['demo-bioinformatics.json'] = json.dumps(document,ensure_ascii=False,indent=2)
+    output['demo-bioinformatics-input.json'] = raw
+    entries.append('<article class="workflow-entry"><h2><a href="demo-bioinformatics.html">Bioinformatics: sequence to a bounded variant interpretation</a></h2><p>Connect sample quality, reference-label consistency and codon consequences in one reviewable result.</p><p class="small">Three computations executed at build time · interpretation authored separately</p><p><a href="demo-bioinformatics-input.json">Input data</a> · <a href="demo-bioinformatics.json">Results and provenance</a></p></article>')
+    for source in ('tools/arf.py','tools/report.py','tools/report_assets/report.css','tools/report_assets/report.js'):
+        src.text(source)
+    content = '<h1>From a research question to a useful result</h1><p class="lede">Five worked examples show how evidence changes a summary, an experiment, a manuscript, a research plan and a sequence interpretation.</p><p class="review-note"><strong>All examples use synthetic teaching data.</strong> The first four are authored reasoning walkthroughs, not recorded agent runs. The bioinformatics example includes local computations executed during the build and a separately authored interpretation. None demonstrates real-world validation or superiority over a baseline model.</p><p>Open an example to inspect its inputs, reasoning, finished output, limitations and next actions. The dashboard does not execute agents or upload data.</p>' + ''.join(entries) + '<section class="closing-note"><strong>Reproduce and inspect</strong><p>Run <code>python tools/build_dashboard.py</code> to rebuild these examples. For an authored walkthrough, rebuilding reproduces its presentation, not an independent scientific review. To test reasoning, give only the input scenario to an assistant and evaluate the new response separately.</p></section>'
+    output['showcase.html'] = shell('Demonstrations',content,d['version'],'showcase')
+    return output
+
+
 def document_html(text, json_document=False):
     if json_document:
         def tree(value):
@@ -336,7 +485,7 @@ def document_html(text, json_document=False):
                 return '<ul>' + ''.join('<li>' + tree(v) + '</li>' for v in value) + '</ul>'
             return '<p dir="auto">' + e(value if value is not None else 'Not specified') + '</p>'
         return tree(json.loads(text))
-    blocks, rows, code = [], [], None
+    blocks, rows, code, code_language = [], [], None, None
     def flush():
         if rows:
             blocks.append('<div class="table-scroll"><table>' + ''.join('<tr>' + ''.join('<td>' + inline(c.strip()) + '</td>' for c in row.strip('|').split('|')) + '</tr>' for row in rows) + '</table></div>')
@@ -344,9 +493,14 @@ def document_html(text, json_document=False):
     for line in text.splitlines():
         if line.startswith('```'):
             if code is None:
+                flush()
                 code = []
+                code_language = line[3:].strip()
             else:
-                blocks.append('<pre class="command"><code>' + e('\n'.join(code)) + '</code></pre>')
+                if code_language == 'mermaid':
+                    blocks.append(flowchart_html('\n'.join(code)))
+                else:
+                    blocks.append('<pre class="command"><code>' + e('\n'.join(code)) + '</code></pre>')
                 code = None
             continue
         if code is not None:
@@ -373,8 +527,12 @@ def render(root=ROOT):
     catalog = shell('Skills', skills_catalog(data, src), data['version'], 'skills')
     output = {'agents.html': shell('Agents', agents_catalog(data, src), data['version'], 'agents'), 'skills.html': catalog, 'index.html': shell('Overview', overview(data), data['version'], 'overview'),
               FLOW + '.html': shell('Workflows', workflow(data, src), data['version'], 'workflow')}
+    output['workflows.html'] = shell('Research tasks', workflow_catalog(data), data['version'], 'workflow')
+    for flow in data['flows']:
+        output[flow['id'] + '.html'] = shell(flow['name'], workflow({**data, 'flow': flow}, src), data['version'], 'workflow')
+    output.update(showcase(data, src))
     # Every repository-source link gets a readable local HTML companion.
-    pending = list(output)
+    pending = [name for name in output if name.endswith('.html')]
     def page_name(path):
         if path == 'registry/skills.json':
             return 'skills.html'
@@ -394,7 +552,7 @@ def render(root=ROOT):
                 pending.append(destination)
             return 'href="' + destination + '"'
         output[name] = re.sub(r'href="\.\./([^"#]+)"', rewrite, output[name])
-        output[name] = output[name].replace('Two HTML pages. Library links open existing Markdown or JSON sources.', 'Local HTML library generated from canonical sources.').replace('Source ↗', 'Read →')
+        output[name] = output[name].replace('Browse procedures and examples. Execution requires your research environment.', 'Local HTML library generated from canonical sources.').replace('Source ↗', 'Read →')
     # Preserve existing bookmarks to the formerly generic registry view.
     output['read-' + hashlib.sha256(b'registry/skills.json').hexdigest()[:16] + '.html'] = output['skills.html']
     output['read-' + hashlib.sha256(b'registry/agents.json').hexdigest()[:16] + '.html'] = output['agents.html']
@@ -402,7 +560,7 @@ def render(root=ROOT):
         output['assets/' + name] = src.text((ASSETS / name).as_posix())
     src.text('tools/build_dashboard.py')
     output = {name: (body.rstrip() + '\n').encode('utf-8') for name, body in output.items()}
-    manifest = {'scope': 'Phase A design prototype; no scientific or execution status inferred',
+    manifest = {'scope': 'Research documentation; no scientific or execution status inferred',
                 'framework_version': data['version'], 'sources': dict(sorted(src.hashes.items())),
                 'outputs': {name: hashlib.sha256(body).hexdigest() for name, body in sorted(output.items())}}
     output['manifest.json'] = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8')

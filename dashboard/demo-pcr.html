@@ -1,0 +1,96 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Pcr tool example</title><style>:root{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#243347;background:#f3f5f7;--line:#dce3ea;--muted:#536579;--accent:#176c72}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:40px auto;padding:0 28px}h1{font-size:2.4rem;line-height:1.2;letter-spacing:-.035em;margin:.35em 0 .6em}h2{font-size:1.4rem;margin:.2em 0 .8em}p{max-width:85ch}section,.report-header{background:white;border:1px solid var(--line);border-radius:8px;padding:28px;margin-bottom:24px}.report-header{border-top:5px solid var(--accent)}.eyebrow{font-size:.76rem;font-weight:650;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0}.status{display:inline-block;padding:4px 10px;margin:0 0 16px;border:1px solid #b6cbd1;background:#edf4f5;font:650 .8rem ui-monospace,monospace;border-radius:4px}.notice,.synthetic{padding:12px 16px;border-inline-start:4px solid #b77921;background:#fff7e7;font-size:.92rem}.synthetic{font-weight:650}.findings{color:#8c3f1d}.actions{display:flex;gap:10px;flex-wrap:wrap}button,input{font:inherit}button{cursor:pointer;color:var(--accent);background:#f5f9f9;border:1px solid #bdced2;border-radius:4px;padding:7px 12px}button:hover{background:#e7f0f0}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3372a5;outline-offset:2px}.table-block{margin:20px 0}.filter{display:inline-flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted);max-width:100%;flex-wrap:wrap}.filter input{border:1px solid #bfcbd5;border-radius:4px;padding:7px 10px;width:230px;max-width:100%}.row-count{font-size:.8rem;color:var(--muted);margin-inline-start:14px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px;text-align:start}caption{text-align:start;font-weight:650;color:#344c61;padding:7px 0}th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top;overflow-wrap:anywhere;min-width:80px}th{background:#f0f4f7;white-space:nowrap;text-align:start}th button{border:0;background:none;color:#243347;padding:0;text-align:start;font-weight:650}tbody tr:nth-child(even){background:#fafbfd}td{max-width:440px}.missing,.empty{color:#775c36;font-style:italic}details{border-top:1px solid var(--line);padding:12px 0;margin-top:12px}summary{cursor:pointer;font-weight:600;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.77rem;background:#f6f8fa;padding:16px;max-height:400px;overflow:auto}figure{margin:20px 0}svg{display:block;width:100%;height:auto;min-width:450px;background:#fbfcfd;border:1px solid var(--line);border-radius:4px;color:var(--accent)}svg text{font:13px system-ui;fill:#344c61}.small{font-size:10px}.axis{stroke:#a6b6c5;stroke-width:2}.feature,circle{fill:#277e83}figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}.codon{font-size:1.7rem}.codon code{background:#edf4f5;padding:5px 12px}.codon span{font-size:.95rem;color:var(--muted);margin-inline-start:12px}.alignment>div{display:flex;white-space:nowrap}.alignment strong{flex:0 0 160px;font:12px ui-monospace,monospace;padding:4px}.alignment code{display:flex}.base,.coordinates span{display:inline-block;text-align:center;width:32px;flex:0 0 32px;font:13px/26px ui-monospace,monospace}.base-A{background:#e5f1e5}.base-C{background:#e4edf8}.base-G{background:#fff2ce}.base-T{background:#f8e4e4}.base-other{background:#eee}.variable{text-decoration:underline;text-decoration-thickness:2px;font-weight:700}.coordinates span{font-size:10px}footer{font-size:.8rem;color:var(--muted);padding:0 0 40px}html[dir=rtl] .scroll table{direction:rtl}html[dir=rtl] svg{direction:ltr}@media(max-width:650px){main{margin:15px auto;padding:0 12px}section,.report-header{padding:18px}h1{font-size:1.8rem}th,td{padding:8px}.row-count{display:block;margin:6px 0}}@media print{@page{size:A4;margin:14mm}:root{font-size:10pt;background:white;color:black}main{max-width:none;margin:0;padding:0}section,.report-header{border:0;border-radius:0;padding:0;margin:0 0 18pt}h1{font-size:23pt}h2{font-size:15pt;break-after:avoid}.actions,.filter,.row-count{display:none!important}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}th,td{min-width:0;padding:5pt;white-space:normal!important;word-break:break-word}thead{display:table-header-group}tr{break-inside:avoid}tr[hidden]{display:table-row!important}pre{max-height:none;overflow:visible;font-size:7pt}details::details-content{content-visibility:visible}details{break-inside:auto}svg{min-width:0;max-height:240mm}figure{break-inside:avoid}.alignment>div{white-space:normal}.alignment code{flex-wrap:wrap}.alignment strong{flex-basis:90px}.base,.coordinates span{width:20px;flex-basis:20px}a{color:black}footer{padding-bottom:0}}
+
+figure{overflow-x:auto}
+/* Scientific identifiers are indivisible; intrinsic column widths grow with their contents. */
+table{table-layout:auto}
+th,td,pre{overflow-wrap:normal;word-break:normal;hyphens:none}
+td{max-width:none}
+.word,td a{white-space:nowrap}
+@media print{
+  figure{overflow:visible}
+  table{table-layout:auto;zoom:var(--print-scale,1)}
+  th,td{word-break:normal;overflow-wrap:normal}
+}
+</style></head><body><main><nav><a href="showcase.html">Back to demonstrations</a></nav><header class="report-header"><p class="eyebrow">ARF · Scientific research output</p><h1>Pcr tool example</h1><p class="synthetic">SYNTHETIC DEMONSTRATION DATA · Not evidence about real samples, publications or assays.</p><p>Human scientific review pending. Analysis status describes the bounded check; it does not certify biological validity.</p><div class="actions"><button id="print" type="button">Print report</button><button id="reset" type="button">Reset filters</button><button id="download" type="button">Download report JSON</button></div></header><section><h2>Findings at a glance</h2><div class="table-block"><label class="filter">Filter Analysis status <input type="search" placeholder="Search all columns" /></label><span class="row-count" aria-live="polite"></span><div class="scroll"><table><caption>Analysis status</caption><thead><tr><th scope="col"><button type="button" data-sort="0">analysis<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="1">status<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="2">evidence kind<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="3">human review<span aria-hidden="true"> ↕</span></button></th></tr></thead><tbody><tr><td><span class="word">Pcr</span></td><td><span class="word">PREDICTED_PRODUCTS</span></td><td><span class="word">deterministic</span> <span class="word">check</span> <span class="word">/</span> <span class="word">prediction;</span> <span class="word">see</span> <span class="word">limitations</span></td><td><span class="word">pending</span></td></tr></tbody></table></div></div></section><section id="analysis-1"><header><p class="eyebrow">deterministic check / prediction; see limitations</p><h2>01 · Pcr</h2><p class="status">PREDICTED_PRODUCTS</p></header><figure><svg viewBox="0 0 900 94" role="img" aria-label="Predicted amplicons"><line x1="170" x2="870" y1="28" y2="28" class="axis"/><text x="170" y="18">1</text><text x="870" y="18" text-anchor="end">9</text><text x="4" y="55">Amplicon 1</text><rect x="170.000" y="43" width="700.000" height="13" class="feature"><title>Amplicon 1: 1–9; +</title></rect><text x="170.000" y="69" class="small">1–9 +</text></svg><figcaption>Predicted amplicons · 1-based inclusive coordinates</figcaption></figure><div class="table-block"><label class="filter">Filter Predicted amplicons <input type="search" placeholder="Search all columns" /></label><span class="row-count" aria-live="polite"></span><div class="scroll"><table><caption>Predicted amplicons</caption><thead><tr><th scope="col"><button type="button" data-sort="0">start<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="1">end<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="2">strand<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="3">length<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="4">sequence<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="5">ambiguous<span aria-hidden="true"> ↕</span></button></th></tr></thead><tbody><tr><td><span class="word">1</span></td><td><span class="word">9</span></td><td><span class="word">+</span></td><td><span class="word">9</span></td><td><span class="word">AAAGGGCCC</span></td><td><span class="word">False</span></td></tr></tbody></table></div></div><div class="table-block"><label class="filter">Filter Supplied primer parameters (unsupplied defaults are described in analysis methods) <input type="search" placeholder="Search all columns" /></label><span class="row-count" aria-live="polite"></span><div class="scroll"><table><caption>Supplied primer parameters (unsupplied defaults are described in analysis methods)</caption><thead><tr><th scope="col"><button type="button" data-sort="0">field<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="1">value<span aria-hidden="true"> ↕</span></button></th></tr></thead><tbody><tr><td><span class="word">forward_primer</span></td><td><span class="word">AAA</span></td></tr><tr><td><span class="word">reverse_primer</span></td><td><span class="word">GGG</span></td></tr><tr><td><span class="word">min_product_length</span></td><td><span class="word">1</span></td></tr><tr><td><span class="word">max_product_length</span></td><td><span class="word">100</span></td></tr></tbody></table></div></div><div class="table-block"><label class="filter">Filter Analysis results and limitations <input type="search" placeholder="Search all columns" /></label><span class="row-count" aria-live="polite"></span><div class="scroll"><table><caption>Analysis results and limitations</caption><thead><tr><th scope="col"><button type="button" data-sort="0">field<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="1">value<span aria-hidden="true"> ↕</span></button></th></tr></thead><tbody><tr><td><span class="word">limitation</span></td><td><span class="word">Linear</span> <span class="word">local</span> <span class="word">templates;</span> <span class="word">zero</span> <span class="word">incompatible</span> <span class="word">bases,</span> <span class="word">IUPAC-compatible</span> <span class="word">possible</span> <span class="word">matches,</span> <span class="word">inward</span> <span class="word">non-overlapping</span> <span class="word">primers,</span> <span class="word">both</span> <span class="word">orientations.</span> <span class="word">No</span> <span class="word">mismatches,</span> <span class="word">thermodynamics,</span> <span class="word">genome-wide</span> <span class="word">specificity</span> <span class="word">or</span> <span class="word">experimental</span> <span class="word">validation.</span></td></tr></tbody></table></div></div><details><summary>Complete structured result</summary><pre dir="ltr">{
+  &quot;status&quot;: &quot;PREDICTED_PRODUCTS&quot;,
+  &quot;findings&quot;: [],
+  &quot;products&quot;: [
+    {
+      &quot;start&quot;: 1,
+      &quot;end&quot;: 9,
+      &quot;strand&quot;: &quot;+&quot;,
+      &quot;length&quot;: 9,
+      &quot;sequence&quot;: &quot;AAAGGGCCC&quot;,
+      &quot;ambiguous&quot;: false
+    }
+  ],
+  &quot;limitation&quot;: &quot;Linear local templates; zero incompatible bases, IUPAC-compatible possible matches, inward non-overlapping primers, both orientations. No mismatches, thermodynamics, genome-wide specificity or experimental validation.&quot;
+}</pre></details><details><summary>Methods, parameters and provenance</summary><pre dir="ltr">{
+  &quot;framework_version&quot;: &quot;0.3.0&quot;,
+  &quot;operation&quot;: &quot;pcr&quot;,
+  &quot;input_sha256&quot;: &quot;709b7db12222949369b64db39cc66651c58674da190eeb4183dbe90e694094ce&quot;,
+  &quot;parameters&quot;: {
+    &quot;sequence&quot;: &quot;AAAGGGCCC&quot;,
+    &quot;forward_primer&quot;: &quot;AAA&quot;,
+    &quot;reverse_primer&quot;: &quot;GGG&quot;,
+    &quot;min_product_length&quot;: 1,
+    &quot;max_product_length&quot;: 100
+  },
+  &quot;result_sha256&quot;: &quot;194ec40d46c5575ea39b491303af3dd2ac7841e250de0f00ebf4d7d44afa6f60&quot;,
+  &quot;human_review&quot;: &quot;pending&quot;
+}</pre></details></section><footer>Offline report · All records are included when printing, including filtered rows and methods. Original scientific artifacts must be retained alongside this report.</footer></main><script type="application/json" id="report-data">{"schema": "arf-scientific-report/1", "title": "Pcr tool example", "synthetic": true, "language": "en", "human_review": "pending", "sources": [{"file": "fixtures/examples/local-pcr.json", "sha256": "0f23605336409669b0bf198845a8ec44e013f2e769792ff478351d203d23a615"}], "analyses": [{"framework_version": "0.3.0", "operation": "pcr", "input_sha256": "709b7db12222949369b64db39cc66651c58674da190eeb4183dbe90e694094ce", "parameters": {"sequence": "AAAGGGCCC", "forward_primer": "AAA", "reverse_primer": "GGG", "min_product_length": 1, "max_product_length": 100}, "result": {"status": "PREDICTED_PRODUCTS", "findings": [], "products": [{"start": 1, "end": 9, "strand": "+", "length": 9, "sequence": "AAAGGGCCC", "ambiguous": false}], "limitation": "Linear local templates; zero incompatible bases, IUPAC-compatible possible matches, inward non-overlapping primers, both orientations. No mismatches, thermodynamics, genome-wide specificity or experimental validation."}, "result_sha256": "194ec40d46c5575ea39b491303af3dd2ac7841e250de0f00ebf4d7d44afa6f60", "human_review": "pending"}]}</script><script>'use strict';
+const blocks = [...document.querySelectorAll('.table-block')];
+function count(block) {
+  const rows = [...block.querySelectorAll('tbody tr')];
+  block.querySelector('.row-count').textContent = `${rows.filter(r => !r.hidden).length} / ${rows.length} records`;
+}
+for (const block of blocks) {
+  const input = block.querySelector('input');
+  input.addEventListener('input', () => {
+    const term = input.value.toLocaleLowerCase();
+    for (const row of block.querySelectorAll('tbody tr')) row.hidden = !row.textContent.toLocaleLowerCase().includes(term);
+    count(block);
+  });
+  for (const button of block.querySelectorAll('[data-sort]')) button.addEventListener('click', () => {
+    const col = Number(button.dataset.sort), th = button.closest('th');
+    const asc = th.getAttribute('aria-sort') !== 'ascending';
+    for (const other of block.querySelectorAll('th')) other.removeAttribute('aria-sort');
+    th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+    const body = block.querySelector('tbody');
+    const rows = [...body.rows];
+    rows.sort((a,b) => {
+      const x = a.cells[col].textContent, y = b.cells[col].textContent;
+      const numeric = /^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i;
+      const order = numeric.test(x) && numeric.test(y) ? Number(x)-Number(y) : x.localeCompare(y, undefined, {numeric:true});
+      return (asc ? 1 : -1) * order;
+    });
+    body.append(...rows);
+  });
+  count(block);
+}
+document.querySelector('#reset').addEventListener('click', () => {
+  for (const block of blocks) { const input = block.querySelector('input'); input.value = ''; input.dispatchEvent(new Event('input')); }
+});
+let openBeforePrint;
+window.addEventListener('beforeprint', () => {
+  openBeforePrint = [...document.querySelectorAll('details')].map(el => [el,el.open]);
+  for (const [el] of openBeforePrint) el.open = true;
+  for (const table of document.querySelectorAll('table')) {
+    table.style.removeProperty('--print-scale');
+    // A4 with 14 mm margins: scale wide tables together; never split an identifier.
+    const available = Math.min(table.parentElement.clientWidth, 182 * 96 / 25.4);
+    const width = Math.max(table.getBoundingClientRect().width, table.scrollWidth);
+    table.style.setProperty('--print-scale', Math.min(1, available / width));
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const [el,open] of openBeforePrint || []) el.open = open;
+  for (const table of document.querySelectorAll('table')) table.style.removeProperty('--print-scale');
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+document.querySelector('#download').addEventListener('click', () => {
+  const blob = new Blob([document.querySelector('#report-data').textContent], {type:'application/json'});
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = 'scientific-report.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script></body></html>

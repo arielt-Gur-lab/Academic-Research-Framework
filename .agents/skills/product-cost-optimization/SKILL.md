@@ -3,7 +3,7 @@ name: product-cost-optimization
 description: "Estimate and reduce biotechnology product material and manufacturing costs with explicit scale, currency, yield and performance tradeoffs; distinguish bill of materials from price and total development cost."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -25,6 +25,17 @@ Architecture/BOM, costing unit (kit, device, batch, dose, test or another declar
 ## Expected outputs
 
 Traceable BOM table; scoped subtotals; scale and uncertainty scenarios; cost drivers; proposed changes with performance tradeoffs and unresolved vendor data.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 

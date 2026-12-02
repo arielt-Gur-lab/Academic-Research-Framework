@@ -199,9 +199,56 @@ class WorkflowGates(unittest.TestCase):
         return wf.initialize(spec, {key: self.file(key) for key in wf.initial_keys(spec)})
 
     def receipt(self, stage, run_id="run-1", mode="actual_subagent"):
+        outputs = {}
+        presentations = {}
+        for key in stage["produces"]:
+            contract = stage.get("output_contracts", {}).get(key, {})
+            content = "Synthetic handoff smoke test: " + key
+            if contract.get("encoding") == "json":
+                content = json.dumps({"schema":"arf-handoff-data/1", "audience":"machine",
+                    "artifact_id":key, "status":"NOT TESTED", "human_review":"pending",
+                    "data":{"sample_id":"001"}, "provenance":{"source":"synthetic test"},
+                    "limitations":["No scientific analysis performed"], "contradictions":[]})
+            if contract.get("audience") == "human":
+                presentations[key] = stage["requires"]
+            outputs[key] = self.file(content)
         return {"agent_role": stage["agent"], "execution_mode": mode, "agent_run_id": run_id,
                 "original_evidence_reviewed_first": True, "status": "complete",
-                "outputs": {key: self.file("Synthetic handoff smoke test: " + key) for key in stage["produces"]}}
+                "outputs": outputs, "presentation_sources":presentations}
+
+    def test_machine_output_rejects_prose_and_wrong_identity_without_advancing(self):
+        state = self.initialize()
+        stage = self.spec["stages"][0]
+        for content in ('# Looks complete', '{"schema":"arf-report/1"}'):
+            receipt = self.receipt(stage)
+            receipt["outputs"][stage["produces"][0]] = self.file(content)
+            with self.assertRaises(ValueError):
+                wf.submit(state, stage["id"], receipt)
+            self.assertEqual(state["completed_stages"], [])
+
+    def test_human_sources_required_and_hashes_recorded(self):
+        state = self.initialize()
+        for stage in self.spec["stages"][:-1]:
+            state = wf.submit(state, stage["id"], self.receipt(stage, mode="single_model"))
+        stage = self.spec["stages"][-1]
+        receipt = self.receipt(stage, mode="single_model")
+        for sources in ({}, {"scientific_summary":["invented-source"]}, {"scientific_summary":["scientific_summary"]}):
+            broken = {**receipt, "presentation_sources":sources}
+            with self.assertRaises(ValueError):
+                wf.submit(state, stage["id"], broken)
+        result = wf.submit(state, stage["id"], receipt)
+        hashes = result["handoffs"][-1]["presentation_source_hashes"]["scientific_summary"]
+        self.assertEqual(hashes, {key:state["artifacts"][key]["sha256"] for key in stage["requires"]})
+
+    def test_legacy_ledger_retains_original_semantics(self):
+        spec = copy.deepcopy(self.spec)
+        spec.pop("content_contract")
+        for stage in spec["stages"]:
+            stage.pop("output_contracts")
+        state = self.initialize(spec)
+        for stage in spec["stages"]:
+            state = wf.submit(state, stage["id"], self.receipt(stage, mode="single_model"))
+        self.assertEqual(state["status"], "AWAITING_HUMAN_REVIEW")
 
     def test_all_eight_workflows_reach_human_gate_only(self):
         paths = sorted((ROOT / "workflows").glob("*.json"))

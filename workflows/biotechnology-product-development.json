@@ -6,66 +6,267 @@
     {
       "id": "requirements",
       "agent": "biotechnology_product_engineer",
-      "skills": ["technology-feasibility-assessment"],
-      "requires": ["product_brief", "original_evidence", "resource_constraints"],
-      "produces": ["product_requirements", "user_and_function_map"],
-      "independent_review": false
+      "skills": [
+        "technology-feasibility-assessment"
+      ],
+      "requires": [
+        "product_brief",
+        "original_evidence",
+        "resource_constraints"
+      ],
+      "produces": [
+        "product_requirements",
+        "user_and_function_map"
+      ],
+      "independent_review": false,
+      "output_contracts": {
+        "product_requirements": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        },
+        "user_and_function_map": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        }
+      }
     },
     {
       "id": "search",
       "agent": "literature_researcher",
-      "skills": ["scientific-literature-search", "critical-paper-reading"],
-      "requires": ["product_requirements", "user_and_function_map", "original_evidence", "resource_constraints"],
-      "produces": ["search_log", "primary_source_records", "candidate_mechanisms"],
-      "independent_review": false
+      "skills": [
+        "scientific-literature-search",
+        "critical-paper-reading"
+      ],
+      "requires": [
+        "product_requirements",
+        "user_and_function_map",
+        "original_evidence",
+        "resource_constraints"
+      ],
+      "produces": [
+        "search_log",
+        "primary_source_records",
+        "candidate_mechanisms"
+      ],
+      "independent_review": false,
+      "output_contracts": {
+        "search_log": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        },
+        "primary_source_records": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        },
+        "candidate_mechanisms": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        }
+      }
     },
     {
       "id": "verify",
       "agent": "evidence_validator",
-      "skills": ["doi-validation", "citation-verification", "claim-evidence-mapping"],
-      "requires": ["product_requirements", "original_evidence", "primary_source_records"],
-      "produces": ["verified_evidence_map"],
-      "independent_review": true
+      "skills": [
+        "doi-validation",
+        "citation-verification",
+        "claim-evidence-mapping"
+      ],
+      "requires": [
+        "product_requirements",
+        "original_evidence",
+        "primary_source_records"
+      ],
+      "produces": [
+        "verified_evidence_map"
+      ],
+      "independent_review": true,
+      "output_contracts": {
+        "verified_evidence_map": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        }
+      }
     },
     {
       "id": "feasibility",
       "agent": "biotechnology_product_engineer",
-      "skills": ["technology-feasibility-assessment", "product-cost-optimization"],
-      "requires": ["product_requirements", "user_and_function_map", "candidate_mechanisms", "primary_source_records", "verified_evidence_map", "resource_constraints"],
-      "produces": ["architecture_comparison", "performance_and_cost_budgets", "specialist_design_questions"],
-      "independent_review": false
+      "skills": [
+        "technology-feasibility-assessment",
+        "product-cost-optimization"
+      ],
+      "requires": [
+        "product_requirements",
+        "user_and_function_map",
+        "candidate_mechanisms",
+        "primary_source_records",
+        "verified_evidence_map",
+        "resource_constraints"
+      ],
+      "produces": [
+        "architecture_comparison",
+        "performance_and_cost_budgets",
+        "specialist_design_questions"
+      ],
+      "independent_review": false,
+      "output_contracts": {
+        "architecture_comparison": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        },
+        "performance_and_cost_budgets": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        },
+        "specialist_design_questions": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        }
+      }
     },
     {
       "id": "critique",
       "agent": "scientific_reviewer",
-      "skills": ["critical-paper-reading", "experimental-design-review", "claim-evidence-mapping"],
-      "requires": ["product_requirements", "original_evidence", "primary_source_records", "architecture_comparison", "performance_and_cost_budgets", "resource_constraints"],
-      "produces": ["independent_architecture_review"],
-      "independent_review": true
+      "skills": [
+        "critical-paper-reading",
+        "experimental-design-review",
+        "claim-evidence-mapping"
+      ],
+      "requires": [
+        "product_requirements",
+        "original_evidence",
+        "primary_source_records",
+        "architecture_comparison",
+        "performance_and_cost_budgets",
+        "resource_constraints"
+      ],
+      "produces": [
+        "independent_architecture_review"
+      ],
+      "independent_review": true,
+      "output_contracts": {
+        "independent_architecture_review": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        }
+      }
     },
     {
       "id": "prototype-plan",
       "agent": "experimental_designer",
-      "skills": ["biotechnology-prototyping", "experimental-design-review", "research-proposal-development"],
-      "requires": ["product_requirements", "verified_evidence_map", "architecture_comparison", "performance_and_cost_budgets", "specialist_design_questions", "independent_architecture_review", "resource_constraints"],
-      "produces": ["staged_prototype_plan", "reference_and_validation_plan", "unresolved_design_gates"],
-      "independent_review": false
+      "skills": [
+        "biotechnology-prototyping",
+        "experimental-design-review",
+        "research-proposal-development"
+      ],
+      "requires": [
+        "product_requirements",
+        "verified_evidence_map",
+        "architecture_comparison",
+        "performance_and_cost_budgets",
+        "specialist_design_questions",
+        "independent_architecture_review",
+        "resource_constraints"
+      ],
+      "produces": [
+        "staged_prototype_plan",
+        "reference_and_validation_plan",
+        "unresolved_design_gates"
+      ],
+      "independent_review": false,
+      "output_contracts": {
+        "staged_prototype_plan": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        },
+        "reference_and_validation_plan": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        },
+        "unresolved_design_gates": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        }
+      }
     },
     {
       "id": "integrate",
       "agent": "biotechnology_product_engineer",
-      "skills": ["technology-feasibility-assessment", "biotechnology-prototyping", "interactive-scientific-reporting"],
-      "requires": ["product_requirements", "search_log", "verified_evidence_map", "architecture_comparison", "performance_and_cost_budgets", "independent_architecture_review", "staged_prototype_plan", "reference_and_validation_plan", "unresolved_design_gates"],
-      "produces": ["product_development_report", "product_decision_log"],
-      "independent_review": false
+      "skills": [
+        "technology-feasibility-assessment",
+        "biotechnology-prototyping",
+        "interactive-scientific-reporting"
+      ],
+      "requires": [
+        "product_requirements",
+        "search_log",
+        "verified_evidence_map",
+        "architecture_comparison",
+        "performance_and_cost_budgets",
+        "independent_architecture_review",
+        "staged_prototype_plan",
+        "reference_and_validation_plan",
+        "unresolved_design_gates"
+      ],
+      "produces": [
+        "product_development_report",
+        "product_decision_log"
+      ],
+      "independent_review": false,
+      "output_contracts": {
+        "product_development_report": {
+          "audience": "human",
+          "encoding": "markdown"
+        },
+        "product_decision_log": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        }
+      }
     }
   ],
   "specialist_routing": {
     "policy": "Plan and record additional relevant specialist work using actual host delegation and artifacts; this map does not execute it. Leave unresolved questions open when expertise or evidence is absent.",
-    "assay_or_biosensor": {"agent": "molecular_biology_specialist", "skills": ["molecular-assay-development", "biosensor-development"]},
-    "sequence_dependent_design": {"agent": "bioinformatics_specialist", "skills": ["ncbi-database-search", "reference-sequence-validation"]},
-    "fluidics_or_thermal_interfaces": {"agent": "biotechnology_product_engineer", "skills": ["microfluidic-system-design"]},
-    "assay_user_interface": {"agent": "biotechnology_product_engineer", "skills": ["assay-user-experience-design"]},
+    "assay_or_biosensor": {
+      "agent": "molecular_biology_specialist",
+      "skills": [
+        "molecular-assay-development",
+        "biosensor-development"
+      ]
+    },
+    "sequence_dependent_design": {
+      "agent": "bioinformatics_specialist",
+      "skills": [
+        "ncbi-database-search",
+        "reference-sequence-validation"
+      ]
+    },
+    "fluidics_or_thermal_interfaces": {
+      "agent": "biotechnology_product_engineer",
+      "skills": [
+        "microfluidic-system-design"
+      ]
+    },
+    "assay_user_interface": {
+      "agent": "biotechnology_product_engineer",
+      "skills": [
+        "assay-user-experience-design"
+      ]
+    },
     "other_specialties": "Identify needed biological, materials, process or manufacturing expertise; do not invent an installed specialist or force unrelated assay skills."
   },
   "human_review_required": true,
@@ -73,10 +274,29 @@
     "skill": "interactive-scientific-reporting",
     "integration_stage": "integrate",
     "policy": "One integrated comparative report when useful; preserve native evidence, requirements, budgets and decisions.",
-    "preferred_outputs": ["reports/product_development.html", "reports/product_development.json"],
+    "preferred_outputs": [
+      "reports/product_development.html",
+      "reports/product_development.json"
+    ],
     "preserve_existing_artifact_contracts": true,
-    "required_content": ["intended user and biological function", "requirements versus demonstrated performance", "primary evidence and access limits", "architecture alternatives and quantitative budgets", "unresolved specialist questions", "prototype and reference-validation gates", "cost scope and uncertainty", "human review status"],
+    "required_content": [
+      "intended user and biological function",
+      "requirements versus demonstrated performance",
+      "primary evidence and access limits",
+      "architecture alternatives and quantitative budgets",
+      "unresolved specialist questions",
+      "prototype and reference-validation gates",
+      "cost scope and uncertainty",
+      "human review status"
+    ],
     "missing_evidence": "UNAVAILABLE/UNVERIFIED; BLOCKED means evidence absent, FAILED means observed performance misses a criterion.",
-    "verification": ["values and units match source artifacts", "no example-specific requirements imported", "rendered report checked when generated; otherwise NOT TESTED"]
-  }
+    "verification": [
+      "values and units match source artifacts",
+      "no example-specific requirements imported",
+      "rendered report checked when generated; otherwise NOT TESTED"
+    ],
+    "audience": "human",
+    "ledger_compatibility": "Requires/produces IDs remain stable. New runs enforce output_contracts; historical ledgers without content_contract retain legacy semantics. Optional presentation companions remain additive."
+  },
+  "content_contract": "arf-content-contract/1"
 }

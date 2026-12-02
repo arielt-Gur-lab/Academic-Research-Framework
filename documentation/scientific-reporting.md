@@ -1,5 +1,9 @@
 # Scientific research reporting
 
+## Machine data and human presentation
+
+The [content audience policy](../references/content-audiences.md) defines two distinct purposes. Use contracted data for automation and handoffs; use readable narrative or interactive reports for people. Create separate source-linked artifacts when both are needed. New workflow runs validate declared output contracts; old ledger snapshots retain their original semantics. A report JSON companion is a presentation bundle, not a replacement for the domain data contract.
+
 The reporting layer presents actual research-task outputs. It does not extend the framework dashboard or supply missing scientific engines. `reports/output-format-audit.json` and its Markdown companion preserve the original Expected outputs sections of all 44 pre-upgrade skills and 12 agents, with explicit format decisions.
 
 ## Format selection

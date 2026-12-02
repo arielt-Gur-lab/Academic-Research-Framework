@@ -1,5 +1,5 @@
-ARF version: 0.2.0
-Canonical SHA-256: 6008ca51f9befe34473aecbfe20fd2521989e0b66d59605844b032a03e6d2007
+ARF version: 0.3.0
+Canonical SHA-256: 7ec6aeb8ddbbf3409e8ffd4dbbcf0583c421f36f2e701c0afd8147042e1de984
 Generated snapshot; no automatic synchronization.
 
 # ChatGPT Classic setup and compatibility

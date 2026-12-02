@@ -1,5 +1,9 @@
 # Coordinated research workflows
 
+## Machine data and human presentation
+
+The [content audience policy](../references/content-audiences.md) defines two distinct purposes. Use contracted data for automation and handoffs; use readable narrative or interactive reports for people. Create separate source-linked artifacts when both are needed. New workflow runs validate declared output contracts; old ledger snapshots retain their original semantics. A report JSON companion is a presentation bundle, not a replacement for the domain data contract.
+
 These eight JSON definitions specify artifact handoffs between the canonical portable roles in `agents/portable-definitions`. The `agent` values use native role identifiers with underscores. They are execution plans, not claims that every specialized tool is installed or every workflow has passed an end-to-end scientific evaluation.
 
 ## Inputs and execution
@@ -22,7 +26,7 @@ The sequence workflow selects FASTA or AB1 quality control according to the actu
 
 The study-replication workflow inspects source code, hooks, network calls and dependencies before execution. `execution_authorization` records the already-authorized, bounded run; it is not a request to bypass host permissions. Reproduction status is distinct from a judgment that the study's scientific conclusion is correct.
 
-All seven workflows set `human_review_required: true`. Draft outputs may be computationally complete while final scientific conclusions remain pending human review.
+All eight workflows set `human_review_required: true`. Draft outputs may be computationally complete while final scientific conclusions remain pending human review.
 
 ## Run record
 

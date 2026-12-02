@@ -18,7 +18,19 @@
         "hypothesis_set",
         "proposed_design"
       ],
-      "independent_review": false
+      "independent_review": false,
+      "output_contracts": {
+        "hypothesis_set": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        },
+        "proposed_design": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        }
+      }
     },
     {
       "id": "statistics",
@@ -36,7 +48,14 @@
       "produces": [
         "statistical_design_review"
       ],
-      "independent_review": true
+      "independent_review": true,
+      "output_contracts": {
+        "statistical_design_review": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        }
+      }
     },
     {
       "id": "critique",
@@ -54,7 +73,14 @@
       "produces": [
         "independent_design_critique"
       ],
-      "independent_review": true
+      "independent_review": true,
+      "output_contracts": {
+        "independent_design_critique": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        }
+      }
     },
     {
       "id": "revise",
@@ -73,7 +99,18 @@
         "reviewed_design",
         "design_decision_log"
       ],
-      "independent_review": false
+      "independent_review": false,
+      "output_contracts": {
+        "reviewed_design": {
+          "audience": "human",
+          "encoding": "markdown"
+        },
+        "design_decision_log": {
+          "audience": "machine",
+          "encoding": "json",
+          "schema": "arf-handoff-data/1"
+        }
+      }
     }
   ],
   "human_review_required": true,
@@ -102,6 +139,8 @@
       "offline interaction and actual browser view checked",
       "print readability inspected; unperformed checks marked NOT TESTED"
     ],
-    "ledger_compatibility": "These presentation companions are additive. Existing requires/produces keys and receipt semantics remain unchanged; the final-stage agent records companion paths and hashes in its existing report or manifest."
-  }
+    "ledger_compatibility": "Requires/produces IDs remain stable. New runs enforce output_contracts; historical ledgers without content_contract retain legacy semantics. Optional presentation companions remain additive.",
+    "audience": "human"
+  },
+  "content_contract": "arf-content-contract/1"
 }

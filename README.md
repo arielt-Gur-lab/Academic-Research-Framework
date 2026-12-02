@@ -1,32 +1,42 @@
-<div align="center">
-
 # Academic Research Framework
-### Your research, connected.
 
-Move from a question to a reviewable result. Find the right capability,
-follow its handoffs, and keep uncertainty visible.
+## [Open the ARF Dashboard →](https://arielt-gur-lab.github.io/Academic-Research-Framework/)
 
-**Version 0.2.0 · Local research support · Python 3.11+**
+**Start here:** [worked research examples](https://arielt-gur-lab.github.io/Academic-Research-Framework/showcase.html) · [research workflows](https://arielt-gur-lab.github.io/Academic-Research-Framework/workflows.html) · [installation](#start-using-it).
 
-[Explore the dashboard](dashboard/index.html) · [Browse skills](dashboard/skills.html) · [Quick start](#start-using-it) · [Changelog](CHANGELOG.md)
+Version **0.3.0** · An offline-capable research guide with inspectable examples and reusable procedures.
 
-</div>
+ARF helps researchers check evidence, inspect sequence analyses, critique study designs,
+and prepare reviewable scientific outputs. It combines reusable instructions with bounded
+local Python tools. A researcher remains responsible for final scientific conclusions.
 
----
+Start with a question or one skill; use a coordinated workflow when the task needs multiple
+specialties or independent review. The dashboard is a documentation interface, not an analysis
+service: it does not run agents, install engines, or upload your data.
 
-| 52 registered skills | 13 agent definitions | 8 research workflows | 15 local operations |
-|:---:|:---:|:---:|:---:|
-| Reusable scientific procedures | Roles, boundaries and handoffs | Explicit artifact contracts | Bounded deterministic utilities |
+## What do you want to accomplish?
 
-ARF connects literature, molecular biology, bioinformatics, plant pathology and related
-doctoral research in one versioned framework. Use it in **Codex**, **ChatGPT Projects**,
-**Claude Code** or **Claude Projects**, with canonical instructions and generated adapters.
+| Research task | Starting point |
+|---|---|
+| Check a claim against supplied evidence | `citation-verification` or `claim-evidence-mapping` |
+| Inspect sequence quality or a variant | `fasta-quality-control` or `nucleotide-variant-analysis` |
+| Critique an experiment or statistical inference | `experimental-design-review` or `statistical-assumption-validation` |
+| Review a manuscript or reproduce a study | [Research workflows](dashboard/workflows.html) |
+| Inspect sample scientific outputs | [Open worked demonstrations](dashboard/showcase.html) |
+
+[Start using ARF](#start-using-it) · [Research task explorer](dashboard/workflows.html) ·
+[Skills](dashboard/skills.html) · [Changelog](CHANGELOG.md)
+
+**Requirements:** Python 3.11+ for local utilities; an assistant with access to the supplied
+instructions for guided work. No Python packages are required for the core tools. External
+aligners, BLAST and statistical engines are separate requirements, not bundled capabilities.
+Use authorized local data and review each operation's documented limits before execution.
 
 ## Explore the framework
 
 | Start here | What you will find |
 |---|---|
-| [Framework overview](dashboard/index.html) | An offline HTML introduction, capability counts and recorded validation evidence |
+| [Framework overview](dashboard/index.html) | Task entry points, setup and recorded validation evidence |
 | [Skill catalog](dashboard/skills.html) | Searchable scientific procedures and their scope |
 | [Agent catalog](dashboard/agents.html) | Searchable roles, workflow assignments and direct links to assigned skills |
 | [Sequence, reference and variants](dashboard/sequence-reference-variants.html) | QC → reference → variants → audit → integration |
@@ -35,7 +45,7 @@ doctoral research in one versioned framework. Use it in **Codex**, **ChatGPT Pro
 
 Open `dashboard/index.html` locally after cloning to use the HTML interface. GitHub displays
 the HTML source; the README provides a GitHub-compatible overview of the same project.
-The dashboard is a presentation prototype: it does not launch agents or execute analyses.
+The dashboard does not launch agents or execute analyses. To serve the self-contained dashboard publicly, see [GitHub Pages setup](documentation/github-pages.md).
 
 > **Human judgment stays in the loop.** Review original evidence, unresolved contradictions
 > and the limits of each operation before accepting a scientific conclusion. Registered
@@ -57,27 +67,39 @@ Host trust/settings can affect discovery. See `reports/host-discovery.json` for 
 and `reports/release-report.md` for what was actually run. If a role is unavailable, use its portable
 definition and explicitly label a single-model review. Do not claim independent execution.
 
-The repository has a working isolated `.venv` on this computer. From PowerShell:
+### Windows / PowerShell
 
-```powershell
-.\.venv\Scripts\python.exe tools/arf.py analyze variant fixtures/examples/variant-synonymous.json
-.\.venv\Scripts\python.exe tools/arf.py analyze fasta fixtures/examples/fasta-ambiguous.json
-.\tools\validate.ps1
-```
-
-For a fresh checkout with Python 3.11+:
+From a fresh checkout with Python 3.11+:
 
 ```powershell
 .\tools\setup.ps1 -Python 'C:\path\to\python.exe'
 .\tools\validate.ps1
+.\.venv\Scripts\python.exe tools/arf.py analyze fasta fixtures/examples/fasta-ambiguous.json
 ```
 
-Setup creates only a local virtual environment, generated exports and native definitions. It
-downloads no packages. If `python` resolves to a nonworking Windows Store alias, pass the path
-to a working interpreter; the environment-inspection report records the runtime used here.
-On other systems: `python3 -m venv --without-pip .venv`, then run the Python scripts directly.
+Supply the path to a working interpreter if `python` resolves to a Windows Store alias.
+Setup creates a repository-local environment and generated exports; it downloads no packages.
+
+### macOS / Linux
+
+Run from the `Academic-Research-Framework` repository root:
+
+```sh
+python3 -m venv --without-pip .venv
+.venv/bin/python tools/export.py
+.venv/bin/python tools/build_dashboard.py
+.venv/bin/python tools/validate.py
+.venv/bin/python tools/arf.py analyze fasta fixtures/examples/fasta-ambiguous.json
+```
+
+### ChatGPT Projects / Claude Projects
+
+Use the [manual setup guide](documentation/chat-project-setup.md) and platform exports below.
+Uploading instructions provides guidance; local execution and independent agents depend on the host.
 
 ## Choose the workflow
+
+Browse all inputs, stages and requirements in the [workflow explorer](dashboard/workflows.html).
 
 | Research task | Workflow definition |
 |---|---|
@@ -135,7 +157,8 @@ Host permissions and available tools still apply.
 
 ## Evidence before confidence
 
-- [0.2.0 release checks](reports/release-0.2.0.md): checks run for this update.
+- [0.3.0 release checks](reports/release-0.3.0.md): checks and limitations for this release.
+- [0.2.0 release checks](reports/release-0.2.0.md): historical release evidence.
 - `reports/release-report.md`: historical 0.1.0 implementation and execution evidence.
 - `reports/benchmark-results.md`: actual deterministic acceptance checks.
 - `reports/behavioral-evaluation.md`: independent with/without-skill outputs and rubric assessment.

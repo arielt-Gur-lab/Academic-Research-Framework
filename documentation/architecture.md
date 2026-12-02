@@ -1,5 +1,9 @@
 # Architecture
 
+## Machine data and human presentation
+
+The [content audience policy](../references/content-audiences.md) defines two distinct purposes. Use contracted data for automation and handoffs; use readable narrative or interactive reports for people. Create separate source-linked artifacts when both are needed. New workflow runs validate declared output contracts; old ledger snapshots retain their original semantics. A report JSON companion is a presentation bundle, not a replacement for the domain data contract.
+
 ARF is a repository-scoped research assistant framework. Its scientific decisions remain reviewable by a researcher; passing a software test does not make a biological conclusion true. This document defines the architecture and boundaries. The release and benchmark reports establish which parts were actually executed.
 
 ## Components and source of truth
@@ -25,20 +29,20 @@ The Python runtime baseline is 3.11 or later. The deterministic core uses the st
 
 ```mermaid
 flowchart TD
-    A[Research question and authorized inputs] --> B[Research Director selects workflow]
-    B --> C[Relevant skills and specialist roles]
+    A[Research question and authorized inputs] --> B[Choose direct answer, skill or workflow]
+    B --> C[Skills and roles when justified]
     C --> D[Local deterministic tools]
     C --> E[Opt-in public metadata retrieval]
     D --> F[Results with provenance and limits]
     E --> F
-    A --> G[Independent reviewer receives original evidence]
+    A --> G[Independent review when justified]
     F --> H[Compare findings and resolve discrepancies]
     G --> H
     H --> I[Draft scientific report]
     I --> J[Human scientific review]
 ```
 
-The Research Director frames the question, required inputs and acceptance criteria. It delegates only useful, separable work. An independent Evidence Validator or Scientific Reviewer receives original records and the question before seeing another agent's interpretation where practical. A reviewer must identify missing evidence and disagreements rather than choose the majority answer.
+For a simple question, respond directly with evidence and limitations. For coordinated work, the Research Director frames the question, required inputs and acceptance criteria. It delegates only useful, separable work. An independent Evidence Validator or Scientific Reviewer receives original records and the question before seeing another agent's interpretation where practical. A reviewer must identify missing evidence and disagreements rather than choose the majority answer.
 
 Each handoff should identify the task, exact input files or source records, checksums where available, the analysis parameters, produced artifacts, evidence class, unresolved questions and remaining acceptance checks. Use stable claim identifiers to connect report statements to evidence. A disagreement record must preserve both findings and their source basis until the discrepancy is resolved or explicitly reported as unresolved.
 

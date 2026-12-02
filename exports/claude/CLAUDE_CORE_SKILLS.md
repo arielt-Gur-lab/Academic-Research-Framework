@@ -1,5 +1,5 @@
-ARF version: 0.2.0
-Canonical SHA-256: 6008ca51f9befe34473aecbfe20fd2521989e0b66d59605844b032a03e6d2007
+ARF version: 0.3.0
+Canonical SHA-256: 7ec6aeb8ddbbf3409e8ffd4dbbcf0583c421f36f2e701c0afd8147042e1de984
 Generated snapshot; no automatic synchronization.
 
 # Complete portable skill library
@@ -49,7 +49,7 @@ name: academic-writing-improvement
 description: "Improve scientific English and argument clarity while preserving the author's evidence, meaning and uncertainty."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -70,6 +70,17 @@ Original text, intended audience/journal, desired edit depth, terminology prefer
 ## Expected outputs
 
 Edited passage with concise rationale for meaning-sensitive changes and unresolved scientific questions.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -103,7 +114,7 @@ name: accession-number-validation
 description: "Validate accession syntax, database identity and record/version consistency before using a sequence or annotation."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -124,6 +135,17 @@ Original accession strings, expected database/organism/locus, supplied records a
 ## Expected outputs
 
 Accession audit table with original identifier, database, version, returned identity, organism/locus comparison and disposition.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -157,7 +179,7 @@ name: amino-acid-variant-analysis
 description: "Evaluate coding consequences of nucleotide variants using a validated CDS, frame and genetic code."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -178,6 +200,17 @@ Reference accession.version, annotated CDS boundaries/strand, genetic code, codo
 ## Expected outputs
 
 Codon-level consequence table, protein position, amino acids, reference mapping, supported classification and uncertainties.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -211,7 +244,7 @@ name: assay-user-experience-design
 description: "Translate intended users and use environments into measurable assay-product requirements, an action sequence and interpretable result states before choosing chemistry."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -235,6 +268,17 @@ An optional worked brief is `references/instrument-free-genotyping.md` in the re
 ## Expected outputs
 
 Requirement matrix; complete action map; result legend including invalid states; failure/recovery map; planned usability evaluation and assumptions requiring user input.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 
@@ -262,7 +306,7 @@ name: biosensor-development
 description: "Develop biological recognition and signal-transduction concepts for biosensors, selecting suitable receptor, reporter and readout mechanisms with explicit specificity, sensitivity and controls."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -284,6 +328,17 @@ Target/analyte and variants; matrix; concentration/copy range; candidate recogni
 ## Expected outputs
 
 Mechanism diagram; recognition/readout alternatives; evidence-linked signal budget; control-to-failure matrix; candidate validation design and decision thresholds labeled provisional.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 
@@ -311,7 +366,7 @@ name: biotechnology-prototyping
 description: "Turn a biotechnology product hypothesis into staged prototypes with measurable go/no-go gates, separate reference testing and explicit evidence required before integrated or intended-user claims."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -334,6 +389,17 @@ Product requirements; architecture candidates; evidence and uncertainty register
 ## Expected outputs
 
 Milestone table; prototype scope and interfaces; reference/controls plan; measurable gates; resource estimates; risk-reduction rationale; evidence-status and decision log.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 
@@ -361,7 +427,7 @@ name: blast-search-and-interpretation
 description: "Assess supplied BLAST results or plan an authorized BLAST analysis without overstating taxonomy or assay specificity."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -382,6 +448,17 @@ Query identity/length, BLAST program/task/version, database/release, parameters,
 ## Expected outputs
 
 Hit assessment with parameters, competing explanations, restricted interpretation, database limitations and next validation steps.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -415,7 +492,7 @@ name: citation-verification
 description: "Check whether cited primary sources support specific manuscript or report statements, including quotations and context."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -438,6 +515,17 @@ For Consensus-derived citations, carry the discovery URL separately from the ori
 ## Expected outputs
 
 Claim-by-citation matrix with DOI when available, exact short quotation and locator, access level, support classification and suggested corrections.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -471,7 +559,7 @@ name: claim-evidence-mapping
 description: "Build a traceable claim-to-evidence ledger for scientific synthesis, proposals or disputed research conclusions."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -494,6 +582,17 @@ Keep Consensus discovery provenance (query/result URL, mode and access date) sep
 ## Expected outputs
 
 Versioned ledger with claim IDs, evidence IDs, source/DOI or artifact hash, short accessible quotation, support strength, counterevidence and next verification action.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -527,7 +626,7 @@ name: critical-paper-reading
 description: "Critically read a supplied scientific paper, tracing its question, methods, results and limitations to original evidence."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -548,6 +647,17 @@ Paper identity/version, accessible full text or declared excerpt, research purpo
 ## Expected outputs
 
 Structured reading note covering question, design, evidence map, methodological strengths/weaknesses, alternative explanations and prioritized questions.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -581,7 +691,7 @@ name: data-integrity-validation
 description: "Validate research files and metadata for identifier preservation, schema consistency, missingness and traceability before downstream analysis."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -602,6 +712,17 @@ Original files, expected schema, identifier rules, units, missing-value conventi
 ## Expected outputs
 
 Integrity report with affected original IDs/rows, severity, expected/observed values, hashes, exclusions and a documented correction proposal.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -635,7 +756,7 @@ name: doi-validation
 description: "Validate supplied DOIs and publication metadata when checking a bibliography or source identity; does not establish scientific claim support."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -656,6 +777,17 @@ Supplied DOI, expected title/authors/year, source citation, and permission for p
 ## Expected outputs
 
 DOI audit table with supplied and normalized identifier, metadata comparisons, source provenance, status, reasons and unresolved checks.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -691,7 +823,7 @@ name: experimental-design-review
 description: "Review experimental designs for interpretable comparisons, controls, biological replication, confounding and feasibility."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -712,6 +844,17 @@ Hypotheses, organism/system, interventions, outcomes, experimental units, alloca
 ## Expected outputs
 
 Design review with unit/replicate map, control matrix, confounders, analysis compatibility, priority changes and provisional acceptance.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -745,7 +888,7 @@ name: fasta-quality-control
 description: "Inspect DNA FASTA files for structural, alphabet, identifier and length problems before analysis."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -766,6 +909,17 @@ Original FASTA file, expected molecule type, identifier convention and any expli
 ## Expected outputs
 
 Per-record QC summary, file hash, preserved IDs, issues and disposition for downstream use.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -799,7 +953,7 @@ name: hypothesis-development
 description: "Turn a research question or observation into testable hypotheses with competing explanations and discriminating predictions."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -820,6 +974,17 @@ Observed evidence, research system, question, plausible mechanisms, constraints 
 ## Expected outputs
 
 Hypothesis set, rationale/evidence map, competing explanations, discriminating predictions and initial decision criteria.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -853,7 +1018,7 @@ name: in-silico-pcr
 description: "Predict bounded PCR products on supplied local sequences and report orientation, coordinates and ambiguity."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -874,6 +1039,17 @@ Forward/reverse primers exactly as supplied, both written 5′→3′, reference
 ## Expected outputs
 
 Predicted product table, sequence or hash, primer-site coordinates, matching assumptions and unresolved ambiguity.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -907,7 +1083,7 @@ name: interactive-scientific-reporting
 description: "Present executed research results and evidence in an offline interactive HTML report when comparisons, coordinate inspection or evidence navigation add practical value."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -929,6 +1105,17 @@ Research question and audience; executed analysis results with parameters and pr
 ## Expected outputs
 
 An actual HTML research report when supported, its JSON companion preserving source result envelopes, unchanged native scientific artifacts, and a verification record distinguishing executed checks from unavailable checks. No standalone report is required for every contributing skill.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 
@@ -962,7 +1149,7 @@ name: laboratory-record-management
 description: "Organize and review supplied laboratory records for dated methods, observations, deviations and traceability."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -983,6 +1170,17 @@ Authorized experiment records, sample identifiers, dates/operators, protocols/ve
 ## Expected outputs
 
 Structured experiment record, linked artifact inventory, missing-information list and auditable correction history.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1016,7 +1214,7 @@ name: manuscript-review
 description: "Review a manuscript for scientific coherence, claim support, reporting completeness and consistency across sections."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -1037,6 +1235,17 @@ Manuscript/version, figures/tables/supplements, underlying evidence as available
 ## Expected outputs
 
 Review memo, annotated issue list, cross-section consistency findings and unresolved evidence requests.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1070,7 +1279,7 @@ name: manuscript-writing
 description: "Draft scientific manuscript sections from verified evidence and actual research outputs without inventing methods or results."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -1091,6 +1300,17 @@ Target journal/audience, article type, study question, validated methods/results
 ## Expected outputs
 
 Coherent manuscript draft, reference/claim ledger, unresolved-data questions and a revision checklist.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1124,7 +1344,7 @@ name: microbial-taxonomy-interpretation
 description: "Interpret microbial taxonomic evidence from markers, similarity searches or phylogenies without equating similarity with definitive identification."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1145,6 +1365,17 @@ Organism context, marker/locus, original sequence quality, reference/database ve
 ## Expected outputs
 
 Qualified identification statement with marker/database context, competing taxa, confidence rationale and unresolved limitations.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1178,7 +1409,7 @@ name: microfluidic-system-design
 description: "Plan active or passive microfluidic transport, reagent sequencing and thermal interfaces in biological devices under explicit volume, timing, materials and operating constraints."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -1201,6 +1432,17 @@ User-action map; sample/reagent properties and volumes or ranges; assay timing/t
 ## Expected outputs
 
 Fluidic/thermal schematic; volume and timing budgets; reagent/interface table; failure-mode map; testable subsystem acceptance criteria and missing physical data.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 
@@ -1228,7 +1470,7 @@ name: molecular-assay-development
 description: "Develop molecular assay strategies from specimen preparation through detection or quantification, including mechanism-specific controls and comparison with a separate reference method; add genotype calling only when relevant."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1252,6 +1494,17 @@ Intended use and reportable analyte/output; target identity and relevant interfe
 ## Expected outputs
 
 Sample-to-answer assay map; target/reference specification; control and result-interpretation tables (genotype calling only when relevant); staged analytical validation plan; evidence gaps and reference-comparison design.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 
@@ -1279,7 +1532,7 @@ name: ncbi-database-search
 description: "Find and retrieve relevant public NCBI records for an explicitly defined organism, gene or accession question."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1300,6 +1553,17 @@ Question, target database, organism/taxid when known, locus/identifier, search c
 ## Expected outputs
 
 Search log, candidate records with accession.version and selection rationale, retrieved artifacts and unresolved record-identity questions.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1333,7 +1597,7 @@ name: nucleotide-variant-analysis
 description: "Describe nucleotide differences against a validated reference while preserving strand, positions and uncertainty."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1354,6 +1618,17 @@ Sample sequence/read evidence, reference accession.version and sequence, alignme
 ## Expected outputs
 
 Variant table with sample, reference.version, position/interval, alleles, mapping/quality evidence and unresolved calls.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1387,7 +1662,7 @@ name: pcr-troubleshooting
 description: "Diagnose reported PCR failure or unexpected bands using experimental evidence and prioritized control-based explanations."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1408,6 +1683,17 @@ Assay purpose, supplied primers, target context, protocol/reagent history, gel/q
 ## Expected outputs
 
 Troubleshooting matrix linking observation, plausible cause, evidence, missing control, next discriminating step and expected interpretation.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1441,7 +1727,7 @@ name: phylogenetic-analysis
 description: "Plan, run with available vetted engines, or review a phylogenetic analysis with alignment, model and support checks."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1462,6 +1748,17 @@ Homologous sequences and IDs, provenance, taxon sampling, outgroup rationale, al
 ## Expected outputs
 
 Tree files, alignment and provenance, model/support settings, annotated interpretation, sensitivity findings and unresolved branches.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1495,7 +1792,7 @@ name: primer-specificity-validation
 description: "Evaluate whether supplied PCR primers are plausibly specific in a declared biological and database context."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1516,6 +1813,17 @@ Exact supplied primers in 5′→3′ orientation, target accession/version and 
 ## Expected outputs
 
 Primer-pair assessment with target evidence, search settings/database date, candidate off-target products, unresolved cases and assay limitations.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1549,7 +1857,7 @@ name: product-cost-optimization
 description: "Estimate and reduce biotechnology product material and manufacturing costs with explicit scale, currency, yield and performance tradeoffs; distinguish bill of materials from price and total development cost."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -1571,6 +1879,17 @@ Architecture/BOM, costing unit (kit, device, batch, dose, test or another declar
 ## Expected outputs
 
 Traceable BOM table; scoped subtotals; scale and uncertainty scenarios; cost drivers; proposed changes with performance tradeoffs and unresolved vendor data.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 
@@ -1598,7 +1917,7 @@ name: protein-functional-annotation
 description: "Evaluate protein function from validated sequences, curated records, domains and primary experimental evidence."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1619,6 +1938,17 @@ Protein sequence/identifier/version, organism, query coverage, supplied annotati
 ## Expected outputs
 
 Annotation table with accession/version, evidence type, feature coordinates, source/DOI, support level, contradictions and limitations.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1652,7 +1982,7 @@ name: reading-frame-validation
 description: "Check whether a supplied coding sequence and annotation support the intended reading frame and translation."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1673,6 +2003,17 @@ Sequence, complete/partial CDS status, reference annotation, strand, codon start
 ## Expected outputs
 
 Frame/translation QC with code, offset, strand, length, stop positions, ambiguous codons and annotation comparison.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1706,7 +2047,7 @@ name: reference-sequence-validation
 description: "Verify that a proposed reference is identifiable, versioned and biologically appropriate for the planned sequence analysis."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -1727,6 +2068,17 @@ Reference accession.version or local provenance, sequence/hash, organism/strain/
 ## Expected outputs
 
 Reference acceptance record with source/version, hash, relevant annotations, suitability rationale and unresolved mismatches.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1760,7 +2112,7 @@ name: reproducibility-audit
 description: "Audit whether a computational research result can be traced and rerun from its inputs, methods, software and reference versions."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -1781,6 +2133,17 @@ Input/output artifacts, commands or scripts, environment/dependency records, ref
 ## Expected outputs
 
 Audit report with artifact manifest, command/environment record, rerun comparison, discrepancies, unresolved dependencies and acceptance decision.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1812,7 +2175,7 @@ name: research-code-review
 description: "Review research code for scientific correctness, data handling, reproducibility and meaningful verification."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -1833,6 +2196,17 @@ Code/version/diff, scientific method specification, sample inputs, expected outp
 ## Expected outputs
 
 Prioritized review, executed-test evidence, scientific-method concerns, reproducibility gaps and acceptance recommendation.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1866,7 +2240,7 @@ name: research-file-organization
 description: "Organize research files with explicit inventories, provenance and reversible mappings while protecting original data."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -1887,6 +2261,17 @@ Authorized directory scope, current inventory, project/sample identifiers, desir
 ## Expected outputs
 
 File inventory, organization plan or authorized reorganized files, path mapping and integrity verification.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1920,7 +2305,7 @@ name: research-gap-identification
 description: "Identify defensible research gaps from a mapped body of evidence rather than from unsupported claims of novelty."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -1941,6 +2326,17 @@ Research scope, completed search log, evidence map, competing findings, methodol
 ## Expected outputs
 
 Gap table with supporting evidence/search boundary, uncertainty, candidate question, value, feasibility and next verification search.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -1976,7 +2372,7 @@ name: research-progress-review
 description: "Assess current research progress against evidence-based milestones and produce a prioritized, feasible next-action plan."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -1997,6 +2393,17 @@ Project aims, dated milestones, completed artifacts/results, current tasks/resou
 ## Expected outputs
 
 Progress report with verified milestones, evidence links, blockers, revised priorities and concrete next acceptance criteria.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2030,7 +2437,7 @@ name: research-proposal-development
 description: "Develop an evidence-based research proposal with testable aims, feasible design, risks and measurable milestones."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -2051,6 +2458,17 @@ Research question, funder/format constraints, available evidence, resources/time
 ## Expected outputs
 
 Proposal draft, aims/design matrix, evidence ledger, feasibility/risk plan and milestone criteria.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2084,7 +2502,7 @@ name: research-report-generation
 description: "Assemble a research report from traceable evidence, executed analyses and explicit limitations."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -2105,6 +2523,17 @@ Reporting purpose/audience, source artifacts, evidence/claim ledger, actual exec
 ## Expected outputs
 
 Self-contained report, evidence/provenance appendix, unresolved issues and a clear status distinction for each deliverable.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2138,7 +2567,7 @@ name: research-task-management
 description: "Convert a research objective or status update into trackable tasks with scientific acceptance criteria and dependencies."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -2151,7 +2580,7 @@ Research objective, existing task list, evidence/status artifacts, priorities, r
 
 ## Method
 
-1. Break work into concrete actions tied to questions, artifacts or decisions rather than vague activity labels.
+1. Use a short action list for focused tasks; do not introduce a workflow, tracker, delegation or separate report unless dependencies or the requested destination require it. Break work into concrete actions tied to questions, artifacts or decisions rather than vague activity labels.
 2. Define completion evidence, dependencies, owner when known and realistic priority; distinguish experiments from administrative tasks.
 3. Update status from actual evidence, retaining blocked/failed outcomes and reasons. Avoid treating an agent's promise as completion.
 4. Present the next feasible actions and decisions; write to an external tracker only when the user's request authorizes that destination/action.
@@ -2159,6 +2588,17 @@ Research objective, existing task list, evidence/status artifacts, priorities, r
 ## Expected outputs
 
 Task plan or authorized tracker update with dependencies, status evidence, acceptance criteria and next actions.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2192,7 +2632,7 @@ name: restriction-enzyme-analysis
 description: "Predict restriction recognition sites on local DNA and assess cleavage only when verified definitions and a suitable external engine are available."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -2213,6 +2653,17 @@ DNA sequence and topology, verified enzyme or supplied motif/cut definitions, st
 ## Expected outputs
 
 Recognition-site table, definition provenance, topology assumptions and assay limitations. Add cuts/fragments only when a suitable external calculation was actually executed and documented.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2246,7 +2697,7 @@ name: sample-metadata-management
 description: "Validate and maintain research sample metadata while preserving exact identifiers and experimental relationships."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P3"
   provenance: "original-arf"
 ---
@@ -2267,6 +2718,17 @@ Original sample sheet, schema/codebook, sample-ID rules, biological/technical re
 ## Expected outputs
 
 Validated metadata table or issue report, codebook, identifier relationship map and change/provenance record.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2300,7 +2762,7 @@ name: sanger-ab1-quality-control
 description: "Review Sanger AB1 trace quality, base calls and mixed peaks using a vetted trace reader and original chromatogram."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -2321,6 +2783,17 @@ Original AB1 files, sample IDs, sequencing direction/primer, expected target/ref
 ## Expected outputs
 
 Trace QC report, retained intervals, quality/mixed-peak findings, derived sequence provenance and unresolved calls.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2354,7 +2827,7 @@ name: scientific-literature-search
 description: "Search scientific literature through relevant databases and Consensus when available, preserving an auditable search record; use the systematic-review skill for exhaustive review protocols."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -2381,6 +2854,17 @@ Start with a focused question or concept query and vary mechanism, outcome and a
 ## Expected outputs
 
 Search log, deduplicated candidate bibliography, screening decisions, accessible-source summary and gaps requiring further search.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2414,7 +2898,7 @@ name: scientific-peer-review
 description: "Perform a skeptical scientific review of a study, analysis or research conclusion with actionable evidence-based findings."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -2435,6 +2919,17 @@ Original evidence, methods, claims, target review scope and any journal or proje
 ## Expected outputs
 
 Prioritized review with evidence locations, impact, requested correction, unresolved disagreements and a provisional acceptance recommendation.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2466,7 +2961,7 @@ name: scientific-presentation
 description: "Plan and draft a scientific talk or slide narrative grounded in verified research evidence and audience needs."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -2487,6 +2982,17 @@ Audience, duration, purpose, venue constraints, research evidence/results, reusa
 ## Expected outputs
 
 Slide/story outline or presentation artifact, speaker notes, source list and an anticipated-question checklist.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2520,7 +3026,7 @@ name: scientific-visualization
 description: "Create or review scientific figures that faithfully represent data, uncertainty, units and biological replication."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -2541,6 +3047,17 @@ Data with provenance, intended comparison/message, experimental units, variable 
 ## Expected outputs
 
 Figure artifact, source data/code, reproducibility metadata and a self-contained caption.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2574,7 +3091,7 @@ name: sequence-alignment-validation
 description: "Validate a supplied sequence alignment for preserved identities, coordinate mapping and biologically plausible comparison."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -2595,6 +3112,17 @@ Unaligned originals, aligned output, molecule type, reference identity, aligner/
 ## Expected outputs
 
 Alignment QC, preserved identifier mapping, reference/alignment coordinate map, questionable regions and justified exclusions.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2628,7 +3156,7 @@ name: statistical-analysis
 description: "Conduct or plan reproducible statistical analyses that match the biological design and report effect sizes and uncertainty."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -2649,6 +3177,17 @@ Question/hypotheses, original data and codebook, experimental units, design, pla
 ## Expected outputs
 
 Analysis script, environment/parameter record, derived results, diagnostics, sensitivity findings and evidence-limited interpretation.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2682,7 +3221,7 @@ name: statistical-assumption-validation
 description: "Assess whether an intended or reported statistical inference satisfies design and model assumptions before interpreting p-values or intervals."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P0"
   provenance: "original-arf"
 ---
@@ -2703,6 +3242,17 @@ Raw/summary data as available, experimental unit, grouping/pairing, model and hy
 ## Expected outputs
 
 Assumption checklist with evidence, unmet/unknown conditions, likely consequences, defensible alternatives and limits on the conclusion.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2736,7 +3286,7 @@ name: systematic-literature-review
 description: "Develop and execute a reproducible systematic literature review protocol with transparent screening and synthesis decisions."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -2759,6 +3309,17 @@ When Consensus is included, prespecify it as a supplementary discovery source an
 ## Expected outputs
 
 Protocol, complete search/screening logs, study-level extraction table, selection counts, bias assessment and qualified synthesis.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
@@ -2792,7 +3353,7 @@ name: technology-feasibility-assessment
 description: "Compare biotechnology product architectures against user requirements, primary evidence and quantitative biological, material, energy, time and cost budgets before selecting a platform."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -2818,6 +3379,17 @@ Read `references/instrument-free-genotyping.md` only when working on that option
 ## Expected outputs
 
 Evidence-linked architecture matrix; unit-checked performance, material/energy, time and cost budgets as relevant; hard-constraint gaps; sensitivity to assumptions; prioritized falsification tests and recommendation with evidence status.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 
@@ -2882,6 +3454,86 @@ These are proposed queries, not executed results:
 - `Limitations of amplification-free detection of single-copy human genomic loci`
 
 Search components separately before asking whether one prototype meets all product requirements. A sensor demonstrated with purified or synthetic DNA does not by itself establish a saliva-to-genotype home test. Preserve measurement conditions and separate demonstrated results from design targets.
+
+
+---
+
+## Embedded reference: references/content-audiences.md
+
+# Content audiences and contracts
+
+Choose the consumer before choosing a format. Machine content is for deterministic
+processing, tool calls, state, agent handoffs and reuse. Human content is for understanding,
+review, writing and decisions. Markdown instructions for an agent are instructions, not
+a structured data API. JSON containing paragraphs is not automatically a useful data model.
+
+## Routing
+
+| Consumer | Required content | Delivery |
+| --- | --- | --- |
+| Tool, workflow or next agent | Typed fields, exact IDs, evidence status, provenance, limitations | Contracted JSON or a domain-native format |
+| Researcher | Answer, significance, evidence, uncertainty and next decision in the requested language | Chat/Markdown; HTML for useful interaction; requested editable/document format |
+| Both | Canonical data plus a separately identified presentation derived from it | Separate artifacts with source paths and hashes |
+
+Do not generate two deliverables for every small answer. Pure teaching, editing and prose
+requests can remain human-only. A machine-only stage does not need HTML or a polished report.
+When a person requests raw JSON or a dataset, deliver that requested artifact. Respect the
+receiving tool's existing schema instead of wrapping its input in this handoff format.
+
+## Machine content
+
+Keep stable field names and enums in English; preserve original IDs as strings, including
+leading zeros. Use numbers and booleans as types, units and coordinate systems as explicit
+fields, and null for unknown values with the reason/status separately recorded. Preserve
+source language in quotations and free text. Never translate keys or round stored values
+for presentation. Do not put Markdown fences or commentary around a parser-bound payload.
+
+For new contracted workflow outputs, `arf-handoff-data/1` contains `schema`, `audience`
+(`machine`), `artifact_id` (the exact produces key), `status`, `human_review` (`pending`),
+nonempty `data` and `provenance` objects, and `limitations`/`contradictions` string arrays.
+Status is PASS, FAIL, PARTIAL, NOT TESTED, UNAVAILABLE or UNVERIFIED and describes evidence,
+not stage execution. A completed review may legitimately contain FAIL findings.
+Put domain-specific records in `data`; retain complete existing analysis envelopes there
+or reference native artifacts by path and hash. Do not flatten scientific records into
+one summary paragraph. `templates/machine-handoff.json` is a synthetic structural example.
+`templates/machine-handoff.schema.json` is the machine-readable interchange schema;
+the workflow additionally checks artifact identity against the stage's declared output key.
+To render a retained analysis, pass the original analysis file to `tools/report.py`;
+do not pass the outer handoff envelope as though it were a report section.
+
+The runtime checks envelope types, identity and finite JSON values. It does not validate
+every domain field or prove the truth of supplied provenance. Use the skill's scientific
+validator for sequences, citations, coordinates and other domain-specific semantics.
+
+## Human content
+
+Lead with the result or decision, explain its meaning, and make material limits visible.
+Use accessible prose and labeled tables; keep technical logs and raw JSON in linked
+artifacts or appendices. Show enough methods for review without exposing internal role
+instructions or workflow plumbing as the main answer. A readable report must preserve
+negative findings, uncertainty, evidence status and pending human review.
+
+Presentations derive from canonical evidence. Record the artifact IDs and hashes used;
+regenerate a presentation after source changes. Never scrape a rendered report to restore
+canonical results when source records exist. A manuscript or original narrative input can
+itself be primary evidence: review it directly and store review findings separately.
+
+## Workflow enforcement and migration
+
+New repository workflows declare `content_contract: arf-content-contract/1` and an
+`output_contracts` entry for every produced artifact. Machine JSON is validated on submission;
+native outputs retain their scientific formats and require the appropriate domain checks.
+Human workflow outputs use Markdown, with optional HTML/DOCX/PDF presentation companions.
+Receipts declare `presentation_sources` for each human output, listing required input IDs
+or same-stage machine output IDs. The ledger resolves and records their hashes. This is
+traceability, not proof that every sentence agrees with the sources; inspect that separately.
+
+Existing ledger snapshots without this contract retain their previous semantics. Do not
+rewrite old evidence, infer missing metadata, or retroactively call old outputs validated.
+New runs use the updated workflow definitions. `templates/handoff.json` is an execution
+receipt; `templates/machine-handoff.json` is a scientific data artifact, not a receipt.
+Existing `arf.analyze` and `arf-report-section/1` schemas remain unchanged. Report companion
+JSON is a presentation bundle; its retained analyses can be reused through their own schemas.
 
 
 ---

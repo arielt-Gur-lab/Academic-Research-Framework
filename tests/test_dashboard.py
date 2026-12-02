@@ -73,6 +73,70 @@ class DashboardContract(unittest.TestCase):
         self.assertNotIn('<script>alert(1)</script>', new)
         self.assertNotEqual(new.encode(), self.output['skills.html'])
 
+    def test_every_workflow_has_a_complete_explorer(self):
+        index = self.pages['workflows.html']
+        for path in (ROOT / 'workflows').glob('*.json'):
+            flow = json.loads(path.read_text())
+            name = flow['id'] + '.html'
+            self.assertIn(name, index.links)
+            page = self.pages[name]
+            for stage in flow['stages']:
+                self.assertIn('stage-' + stage['id'], page.ids)
+                for skill in stage['skills']:
+                    self.assertIn('skill-' + skill, page.ids)
+            self.assertIn('workflows.html', page.links)
+
+    def test_crlf_source_normalization(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            Path(directory, 'input.md').write_bytes(b'## Method\r\nDo the check.\r\n')
+            source = dashboard.Sources(directory)
+            self.assertEqual(dashboard.section(source.text('input.md'), 'Method'), 'Do the check.')
+
+    def test_showcase_contains_executed_results_and_downloads(self):
+        import hashlib
+        from arf import analyze
+        for op in ('fasta', 'variant', 'pcr'):
+            name = 'demo-' + op
+            raw = self.output[name + '-input.json']
+            inputs = json.loads(raw)
+            document = json.loads(self.output[name + '.json'])
+            self.assertTrue(document['synthetic'])
+            self.assertEqual(document['analyses'], [analyze(op, inputs)])
+            self.assertEqual(document['sources'][0]['sha256'], hashlib.sha256(raw).hexdigest())
+            self.assertIn('SYNTHETIC DEMONSTRATION DATA', self.output[name + '.html'].decode())
+            self.assertIn('showcase.html', self.pages[name + '.html'].links)
+
+    def test_showcase_spans_research_domains_and_labels_authored_work(self):
+        from arf import analyze
+        for domain in ('literature','design','writing','planning','bioinformatics'):
+            name = 'demo-' + domain
+            self.assertIn(name + '.html', self.pages['showcase.html'].links)
+            document = json.loads(self.output[name + '.json'])
+            self.assertTrue(document['synthetic'])
+            if domain != 'bioinformatics':
+                self.assertEqual(document['analyses'][0]['status'], 'ILLUSTRATIVE_REVIEW')
+                self.assertIn('not an independent agent run', document['analyses'][0]['provenance']['execution'])
+        inputs = json.loads(self.output['demo-bioinformatics-input.json'])
+        analyses = json.loads(self.output['demo-bioinformatics.json'])['analyses']
+        self.assertEqual(analyses[:3], [analyze(op, value) for op,value in inputs.items()])
+        self.assertEqual(inputs['variant']['sample_id'], '001')
+        self.assertEqual(analyses[2]['result']['consequence'], 'synonymous')
+
+    def test_mermaid_is_rendered_offline_with_accessible_edges(self):
+        import hashlib
+        name = 'read-' + hashlib.sha256(b'documentation/architecture.md').hexdigest()[:16] + '.html'
+        body = self.output[name].decode()
+        self.assertIn('<svg', body)
+        self.assertIn('Read diagram as text', body)
+        self.assertNotIn('flowchart TD', body)
+        self.assertIn('Human scientific review', body)
+        escaped = dashboard.flowchart_html('flowchart TD\nA[<script>] --> B[Done]')
+        self.assertNotIn('<script>', escaped)
+        for invalid in ('flowchart LR\nA[a] --> B[b]', 'flowchart TD\nA[a] --> B[b]\nB --> A'):
+            with self.assertRaises(ValueError):
+                dashboard.flowchart_html(invalid)
+
     def test_generation_is_byte_reproducible(self):
         self.assertEqual(self.output, dashboard.render())
 

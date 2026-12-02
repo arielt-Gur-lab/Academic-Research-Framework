@@ -1,0 +1,11 @@
+{
+  "schema": "arf-handoff-data/1",
+  "audience": "machine",
+  "artifact_id": "sequence_qc",
+  "status": "NOT TESTED",
+  "human_review": "pending",
+  "data": {"records": [{"sample_id": "001", "length_nt": null, "reason": "Synthetic example; no sequence supplied"}]},
+  "provenance": {"source": "synthetic structural example; replace with actual source records"},
+  "limitations": ["No scientific check has been executed"],
+  "contradictions": []
+}

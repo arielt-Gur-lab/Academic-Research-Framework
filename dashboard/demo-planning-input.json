@@ -1,0 +1,18 @@
+{
+  "question": "What should the project do next when controls fail and a deadline is approaching?",
+  "records": [
+    {
+      "source": "Run A",
+      "evidence": "Expected-size bands in 6/8 field extracts; no extraction blank or inhibition control; target identity unconfirmed."
+    },
+    {
+      "source": "Run B",
+      "evidence": "Known positive amplified, but the no-template control also amplified."
+    },
+    {
+      "source": "Constraint",
+      "evidence": "One laboratory day available this week. The immediate decision is whether sample results are interpretable, not whether the assay is field-ready."
+    }
+  ],
+  "synthetic": true
+}

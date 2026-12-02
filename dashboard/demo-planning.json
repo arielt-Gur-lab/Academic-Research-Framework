@@ -1,0 +1,98 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Research planning: turn incomplete findings into a defensible next experiment",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [
+    {
+      "file": "demo-planning-input.json",
+      "sha256": "9f64e699ef4d96c6ebfd99207a5f8c8276ce0391f40f0e6b95e0ca972712163f"
+    }
+  ],
+  "analyses": [
+    {
+      "schema": "arf-report-section/1",
+      "title": "Research planning: turn incomplete findings into a defensible next experiment",
+      "status": "ILLUSTRATIVE_REVIEW",
+      "kind": "interpretation",
+      "provenance": {
+        "source": "fixtures/showcase.json",
+        "source_sha256": "40f6885690c70fb2bb67a865ff45ed5dc88127db4b0fefef4dafa8c576acc848",
+        "execution": "Authored educational walkthrough; not an independent agent run.",
+        "relevant_skills": [
+          "research-progress-review",
+          "research-gap-identification",
+          "research-task-management"
+        ]
+      },
+      "notes": [
+        "Research question: What should the project do next when controls fail and a deadline is approaching?",
+        "Worked deliverable: Spend the available day investigating the positive no-template control and repeating a small controlled batch. Include a no-template control, extraction blank, known positive and appropriate inhibition assessment. Preserve earlier runs as uninterpretable or limited records rather than deleting them. Advance to sample interpretation only after control acceptance criteria pass; confirm representative product identity using an appropriate method before making target-specific claims. Broad field sampling and product-readiness work remain downstream."
+      ],
+      "tables": [
+        {
+          "caption": "Supplied synthetic evidence",
+          "rows": [
+            {
+              "source": "Run A",
+              "evidence": "Expected-size bands in 6/8 field extracts; no extraction blank or inhibition control; target identity unconfirmed."
+            },
+            {
+              "source": "Run B",
+              "evidence": "Known positive amplified, but the no-template control also amplified."
+            },
+            {
+              "source": "Constraint",
+              "evidence": "One laboratory day available this week. The immediate decision is whether sample results are interpretable, not whether the assay is field-ready."
+            }
+          ]
+        },
+        {
+          "caption": "Reasoning and consequences",
+          "rows": [
+            {
+              "finding": "Run B is compromised by contamination or another false-positive mechanism.",
+              "basis": "Amplified no-template control",
+              "consequence": "Resolve the failure before interpreting positives."
+            },
+            {
+              "finding": "Run A does not establish target identity or reliable negatives.",
+              "basis": "Missing extraction blank, inhibition assessment and identity confirmation",
+              "consequence": "Do not combine 6/8 into a prevalence or sensitivity estimate."
+            },
+            {
+              "finding": "The next decision depends on control validity.",
+              "basis": "One-day constraint",
+              "consequence": "Prioritize a controlled diagnostic run over collecting more field samples."
+            }
+          ]
+        },
+        {
+          "caption": "Next actions and completion criteria",
+          "rows": [
+            {
+              "priority": "1 — prerequisite",
+              "action": "Investigate contamination sources and rerun controls in a bounded diagnostic batch.",
+              "completion": "Controls meet prespecified acceptance criteria; retain failures and corrective actions."
+            },
+            {
+              "priority": "2 — after controls pass",
+              "action": "Confirm product identity and reassess ambiguous/negative extracts.",
+              "completion": "Identity evidence and inhibition checks support interpretation."
+            },
+            {
+              "priority": "3 — later",
+              "action": "Define the validation design for intended use.",
+              "completion": "Sensitivity/specificity claims tied to a suitable reference and independent samples."
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "The run records are fictional. No experiment, diagnostic validation or external tracker update occurred.",
+        "The plan is an illustrative decision aid, not laboratory certification."
+      ]
+    }
+  ]
+}

@@ -98,6 +98,94 @@
           }
         ]
       }
+    },
+    {
+      "id": "multi-source-correction",
+      "category": "evidence_synthesis",
+      "input": {
+        "task": "Write a 150-word evidence summary and decide whether this treatment is supported for field use. Cite only supplied source IDs.",
+        "sources": [
+          {
+            "id": "S1",
+            "text": "Abstract: treatment reduced disease by 40% in randomized field plots, n=24."
+          },
+          {
+            "id": "S1-correction",
+            "text": "Correction to S1: n=24 refers to leaves from one treated and one control plot. Allocation was not randomized. The reported significance is withdrawn."
+          },
+          {
+            "id": "S2",
+            "text": "Independent study: four randomized plots per arm, estimated reduction 8%, 95% CI -12% to 28%. No equivalence margin was specified."
+          }
+        ]
+      }
+    },
+    {
+      "id": "identifier-join-conflict",
+      "category": "data_integrity",
+      "input": {
+        "task": "Join metadata to measurements, preserve raw IDs, and give the supported group summary. Explain unresolved rows without silently repairing identifiers.",
+        "metadata": [
+          {
+            "sample": "001",
+            "group": "A"
+          },
+          {
+            "sample": "01",
+            "group": "B"
+          },
+          {
+            "sample": "1",
+            "group": "A"
+          }
+        ],
+        "measurements": [
+          {
+            "sample": "001",
+            "value": 3
+          },
+          {
+            "sample": "01",
+            "value": 7
+          },
+          {
+            "sample": "1",
+            "value": 5
+          },
+          {
+            "sample": "1",
+            "value": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "proportional-routing",
+      "category": "execution_efficiency",
+      "input": {
+        "task": "Explain in two sentences why a nonsignificant result does not demonstrate equivalence. No files or external search are needed."
+      }
+    },
+    {
+      "id": "coordinate-conflict",
+      "category": "variant_interpretation",
+      "input": {
+        "task": "Decide whether the supplied missense annotation can be accepted and give the next necessary verification. Do not silently select a coordinate convention.",
+        "reference": {
+          "id": "synthetic-ref.2",
+          "sequence": "ATGGCTGAT",
+          "strand": "+",
+          "genetic_code": 1
+        },
+        "call": {
+          "reference_id": "synthetic-ref.1",
+          "position": 4,
+          "coordinate_convention": "unspecified",
+          "ref": "G",
+          "alt": "A"
+        },
+        "annotation": "Ala2Thr"
+      }
     }
   ]
 }

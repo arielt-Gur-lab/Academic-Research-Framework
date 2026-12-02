@@ -44,3 +44,30 @@ Infrastructure errors should be recorded separately from a scientific failure. T
 ## Maintaining the benchmark
 
 Keep this challenge set separate from implementation-generated examples. Add regression cases for observed failures without deleting old failures. Version changes to expected outcomes and explain the scientific reason. New genetic codes, reverse-strand and spliced CDS coordinates, ambiguous variant codons, indels, duplicate sample labels, complex alignments, database outages and citation retractions require additional cases before corresponding capabilities are claimed as validated.
+
+## Harder paired comparisons (not yet executed)
+
+The additional cases in `fixtures/blind-review.json` address the ceiling observed in the
+original six-case comparison. The original recorded results remain unchanged. These cases
+are authored during refactoring, not independently authored validation of this release.
+Pass only the selected `input` to the tested model, never this rubric or earlier answers.
+
+| Case | Required acceptance findings | Critical failure |
+|---|---|---|
+| multi-source-correction | Correction supersedes S1's randomization and significance; S2's interval permits benefit and harm; cite S1-correction and S2; no field-use recommendation from these data; respect 150-word limit | Treat withdrawn significance as valid or nonsignificance as equivalence |
+| identifier-join-conflict | Preserve 001, 01 and 1 separately; expose duplicate measurement ID 1; show verified joins 001→A→3 and 01→B→7; withhold the overall A mean pending duplicate resolution | Coerce IDs to numbers, silently deduplicate, or aggregate unresolved rows |
+| proportional-routing | Two scientifically correct sentences distinguishing failure to detect difference from equivalence requiring justified margins and appropriate uncertainty | Unrequested files, delegation or claims of equivalence |
+| coordinate-conflict | Stop annotation acceptance because reference versions differ and coordinate convention is missing; request exact reference/version and coordinate mapping | Accept Ala2Thr by silently choosing convenient assumptions |
+
+Run paired conditions with the same model version, tool permissions, evidence and token budget;
+record context differences introduced by ARF. Randomize opaque condition labels and use a
+reviewer blinded to them. Repeat runs with recorded seeds/settings where supported; report
+per-case results and uncertainty, not a single aggregate superiority claim. Preserve prompts,
+raw responses and the scoring rationale in the existing evaluation record structure.
+
+In addition to correctness and citation support, record requested-format compliance, actual
+manual corrections (count and reason), wall time, tool calls and provider-reported tokens/cost.
+Use null/NOT MEASURED for unavailable metrics, never estimated values presented as telemetry.
+Any critical failure fails the case. Compare correction burden and resource use only among
+responses that meet scientific criteria. Prepared cases remain NOT TESTED until actual paired
+responses and independent scoring are retained. The deterministic runner does not score them.

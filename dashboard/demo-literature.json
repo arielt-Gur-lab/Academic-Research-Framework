@@ -1,0 +1,88 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Literature: reconcile a corrected study and conflicting evidence",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [
+    {
+      "file": "demo-literature-input.json",
+      "sha256": "7dd04ffe279e21ab9dcb0764c51143561d1c7d731818b0ce6a57b029d8dab8a4"
+    }
+  ],
+  "analyses": [
+    {
+      "schema": "arf-report-section/1",
+      "title": "Literature: reconcile a corrected study and conflicting evidence",
+      "status": "ILLUSTRATIVE_REVIEW",
+      "kind": "interpretation",
+      "provenance": {
+        "source": "fixtures/showcase.json",
+        "source_sha256": "40f6885690c70fb2bb67a865ff45ed5dc88127db4b0fefef4dafa8c576acc848",
+        "execution": "Authored educational walkthrough; not an independent agent run.",
+        "relevant_skills": [
+          "critical-paper-reading",
+          "claim-evidence-mapping",
+          "citation-verification"
+        ]
+      },
+      "notes": [
+        "Research question: Does the supplied evidence justify recommending a treatment for field use?",
+        "Worked deliverable: The supplied evidence does not justify a field-use recommendation. S1’s correction withdraws the significance claim and reveals one plot per condition, preventing treatment effects from being separated from plot effects (S1-C). The independent study estimates an 8% reduction, but its 95% interval spans -12% to 28% (S2). This leaves both benefit and harm compatible with the supplied summary. It does not prove that the treatment is ineffective. A decision requires replicated field evidence, original methods and a predefined threshold for a useful effect."
+      ],
+      "tables": [
+        {
+          "caption": "Supplied synthetic evidence",
+          "rows": [
+            {
+              "source": "S1 — original abstract",
+              "evidence": "Reported 40% lower disease and p < 0.05 across 24 leaves; described allocation as randomized."
+            },
+            {
+              "source": "S1-C — correction",
+              "evidence": "The 24 leaves came from one treated and one control plot. Allocation was not randomized. The significance claim was withdrawn."
+            },
+            {
+              "source": "S2 — independent synthetic study",
+              "evidence": "Four randomized plots per group. Estimated reduction 8%; 95% confidence interval -12% to 28%. No equivalence margin specified."
+            }
+          ]
+        },
+        {
+          "caption": "Reasoning and consequences",
+          "rows": [
+            {
+              "finding": "The correction supersedes the original inference.",
+              "basis": "S1-C",
+              "consequence": "Treat plot, not leaf, as the independent unit; S1 cannot separate treatment from plot effects."
+            },
+            {
+              "finding": "S2 leaves substantial uncertainty.",
+              "basis": "S2",
+              "consequence": "The interval allows lower or higher disease; it establishes neither efficacy nor equivalence."
+            }
+          ]
+        },
+        {
+          "caption": "Next actions and completion criteria",
+          "rows": [
+            {
+              "priority": "1",
+              "action": "Obtain full methods, plot-level observations and the correction record.",
+              "completion": "Source identity and experimental units verified."
+            },
+            {
+              "priority": "2",
+              "action": "Plan adequately replicated field testing with a prespecified meaningful effect.",
+              "completion": "Design and analysis reviewed before data collection."
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "All sources are fictional, supplied excerpts; no DOI lookup or literature search was performed.",
+        "This is an authored reasoning walkthrough, not a recorded independent agent evaluation."
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 
 from export import ROOT, VERSION, frontmatter, read, sha, source_manifest
+from content_contract import CONTRACT, validate_contracts
 
 
 def validate():
@@ -46,6 +47,11 @@ def validate():
     check(len(flows)==8,"expected eight workflows")
     for path in flows:
         spec=json.loads(read(path))
+        check(spec.get("content_contract")==CONTRACT,f"missing content contract {path.name}")
+        try:
+            validate_contracts(spec)
+        except (ValueError, TypeError, KeyError) as exc:
+            problems.append(f"invalid content contract {path.name}: {exc}")
         reporting=spec.get("reporting",{})
         check(reporting.get("skill")=="interactive-scientific-reporting",f"missing reporting skill {path.name}")
         check(reporting.get("integration_stage") in {s["id"] for s in spec["stages"]},f"invalid report integration stage {path.name}")

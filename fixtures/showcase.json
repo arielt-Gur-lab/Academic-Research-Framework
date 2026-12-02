@@ -1,0 +1,232 @@
+{
+  "notice": "Synthetic educational walkthroughs authored for ARF. Outputs are prewritten explanations, not independently executed agent runs.",
+  "cases": [
+    {
+      "id": "literature",
+      "title": "Literature: reconcile a corrected study and conflicting evidence",
+      "question": "Does the supplied evidence justify recommending a treatment for field use?",
+      "skills": [
+        "critical-paper-reading",
+        "claim-evidence-mapping",
+        "citation-verification"
+      ],
+      "inputs": [
+        {
+          "source": "S1 — original abstract",
+          "evidence": "Reported 40% lower disease and p < 0.05 across 24 leaves; described allocation as randomized."
+        },
+        {
+          "source": "S1-C — correction",
+          "evidence": "The 24 leaves came from one treated and one control plot. Allocation was not randomized. The significance claim was withdrawn."
+        },
+        {
+          "source": "S2 — independent synthetic study",
+          "evidence": "Four randomized plots per group. Estimated reduction 8%; 95% confidence interval -12% to 28%. No equivalence margin specified."
+        }
+      ],
+      "findings": [
+        {
+          "finding": "The correction supersedes the original inference.",
+          "basis": "S1-C",
+          "consequence": "Treat plot, not leaf, as the independent unit; S1 cannot separate treatment from plot effects."
+        },
+        {
+          "finding": "S2 leaves substantial uncertainty.",
+          "basis": "S2",
+          "consequence": "The interval allows lower or higher disease; it establishes neither efficacy nor equivalence."
+        }
+      ],
+      "deliverable": "The supplied evidence does not justify a field-use recommendation. S1’s correction withdraws the significance claim and reveals one plot per condition, preventing treatment effects from being separated from plot effects (S1-C). The independent study estimates an 8% reduction, but its 95% interval spans -12% to 28% (S2). This leaves both benefit and harm compatible with the supplied summary. It does not prove that the treatment is ineffective. A decision requires replicated field evidence, original methods and a predefined threshold for a useful effect.",
+      "next_actions": [
+        {
+          "priority": "1",
+          "action": "Obtain full methods, plot-level observations and the correction record.",
+          "completion": "Source identity and experimental units verified."
+        },
+        {
+          "priority": "2",
+          "action": "Plan adequately replicated field testing with a prespecified meaningful effect.",
+          "completion": "Design and analysis reviewed before data collection."
+        }
+      ],
+      "limits": [
+        "All sources are fictional, supplied excerpts; no DOI lookup or literature search was performed.",
+        "This is an authored reasoning walkthrough, not a recorded independent agent evaluation."
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Experimental design: repair pseudoreplication before collecting more data",
+      "question": "Can 12 leaves from each of two plants establish a treatment effect?",
+      "skills": [
+        "experimental-design-review",
+        "statistical-assumption-validation"
+      ],
+      "inputs": [
+        {
+          "source": "Draft protocol",
+          "evidence": "One treated plant and one control plant; 12 leaves measured per plant; analyze 24 leaves as independent observations."
+        },
+        {
+          "source": "Available resources",
+          "evidence": "16 plants in four greenhouse shelf blocks; treatment is applied to whole plants; no variance or target effect is supplied."
+        }
+      ],
+      "findings": [
+        {
+          "finding": "The plant is the experimental unit.",
+          "basis": "Treatment assigned per plant",
+          "consequence": "The original design has n=1 per condition. More leaves cannot repair missing biological replication."
+        },
+        {
+          "finding": "Shelf position may confound growth.",
+          "basis": "Four shelf blocks",
+          "consequence": "Randomize treatment within each block and retain block identities."
+        },
+        {
+          "finding": "Precision is not yet established.",
+          "basis": "No variance or meaningful effect specified",
+          "consequence": "Sixteen plants describe feasibility, not a demonstrated adequate sample size."
+        }
+      ],
+      "deliverable": "Use four blocks of four plants. Within each block, randomly assign two plants to treatment and two to control, giving eight plants per condition. Predefine the primary outcome and measurement time; standardize leaf selection and blind measurement where feasible. Preserve plant IDs and treat leaves as subsamples. Analyze plant summaries with block adjustment, or use a prespecified hierarchical model that respects leaf nesting. Assess sample-size adequacy using justified effect and variance assumptions before committing the study.",
+      "next_actions": [
+        {
+          "priority": "1",
+          "action": "Define the primary outcome, meaningful effect and exclusion criteria.",
+          "completion": "Written protocol fixed before observing outcomes."
+        },
+        {
+          "priority": "2",
+          "action": "Estimate variance from relevant prior data or a pilot and review power/precision.",
+          "completion": "Documented calculation; revise plant count if necessary."
+        }
+      ],
+      "limits": [
+        "No numerical statistical test, power calculation or experiment was run.",
+        "The redesigned study is a teaching example requiring domain and feasibility review."
+      ]
+    },
+    {
+      "id": "writing",
+      "title": "Scientific writing: replace an overclaim with traceable interpretation",
+      "question": "How should a results paragraph change when the evidence supports less than the draft claims?",
+      "skills": [
+        "academic-writing-improvement",
+        "manuscript-review",
+        "claim-evidence-mapping"
+      ],
+      "inputs": [
+        {
+          "source": "Draft paragraph",
+          "evidence": "Our compound prevents grapevine infection in the field. The treatments were equally effective because their difference was not significant. This confirms a practical solution."
+        },
+        {
+          "source": "E1 — supplied observation",
+          "evidence": "Colony diameter was measured on agar; no plant infection or field experiment was performed."
+        },
+        {
+          "source": "E2 — supplied summary",
+          "evidence": "Difference 3 response units; 95% CI -5 to 11; p=0.42; no prespecified equivalence margin."
+        }
+      ],
+      "findings": [
+        {
+          "finding": "Field prevention exceeds the measured endpoint.",
+          "basis": "E1",
+          "consequence": "Replace field efficacy with the agar-assay scope."
+        },
+        {
+          "finding": "Nonsignificance is not equivalence.",
+          "basis": "E2",
+          "consequence": "Report uncertainty rather than equal effectiveness."
+        },
+        {
+          "finding": "Practical readiness was not evaluated.",
+          "basis": "E1 and E2",
+          "consequence": "Remove the deployment claim and name the missing validation."
+        }
+      ],
+      "deliverable": "The assay examined colony diameter on agar and did not test plant infection or field efficacy (E1). The estimated difference between treatments was 3 response units (95% CI -5 to 11; p=0.42), leaving differences in either direction compatible with the reported interval (E2). These results do not establish equivalence, which would require justified equivalence bounds and an appropriate analysis. Plant-level efficacy and practical use remain to be evaluated.",
+      "next_actions": [
+        {
+          "priority": "1",
+          "action": "Verify the endpoint, units and interval against the original analysis.",
+          "completion": "Each quantitative statement traces to an inspected source."
+        },
+        {
+          "priority": "2",
+          "action": "Align the abstract, discussion and title with the same scope.",
+          "completion": "No field-efficacy or equivalence claim remains unsupported."
+        }
+      ],
+      "limits": [
+        "E1 and E2 are synthetic teaching records, not real citations.",
+        "The revision is authored demonstration text; no manuscript review by an independent agent occurred."
+      ]
+    },
+    {
+      "id": "planning",
+      "title": "Research planning: turn incomplete findings into a defensible next experiment",
+      "question": "What should the project do next when controls fail and a deadline is approaching?",
+      "skills": [
+        "research-progress-review",
+        "research-gap-identification",
+        "research-task-management"
+      ],
+      "inputs": [
+        {
+          "source": "Run A",
+          "evidence": "Expected-size bands in 6/8 field extracts; no extraction blank or inhibition control; target identity unconfirmed."
+        },
+        {
+          "source": "Run B",
+          "evidence": "Known positive amplified, but the no-template control also amplified."
+        },
+        {
+          "source": "Constraint",
+          "evidence": "One laboratory day available this week. The immediate decision is whether sample results are interpretable, not whether the assay is field-ready."
+        }
+      ],
+      "findings": [
+        {
+          "finding": "Run B is compromised by contamination or another false-positive mechanism.",
+          "basis": "Amplified no-template control",
+          "consequence": "Resolve the failure before interpreting positives."
+        },
+        {
+          "finding": "Run A does not establish target identity or reliable negatives.",
+          "basis": "Missing extraction blank, inhibition assessment and identity confirmation",
+          "consequence": "Do not combine 6/8 into a prevalence or sensitivity estimate."
+        },
+        {
+          "finding": "The next decision depends on control validity.",
+          "basis": "One-day constraint",
+          "consequence": "Prioritize a controlled diagnostic run over collecting more field samples."
+        }
+      ],
+      "deliverable": "Spend the available day investigating the positive no-template control and repeating a small controlled batch. Include a no-template control, extraction blank, known positive and appropriate inhibition assessment. Preserve earlier runs as uninterpretable or limited records rather than deleting them. Advance to sample interpretation only after control acceptance criteria pass; confirm representative product identity using an appropriate method before making target-specific claims. Broad field sampling and product-readiness work remain downstream.",
+      "next_actions": [
+        {
+          "priority": "1 — prerequisite",
+          "action": "Investigate contamination sources and rerun controls in a bounded diagnostic batch.",
+          "completion": "Controls meet prespecified acceptance criteria; retain failures and corrective actions."
+        },
+        {
+          "priority": "2 — after controls pass",
+          "action": "Confirm product identity and reassess ambiguous/negative extracts.",
+          "completion": "Identity evidence and inhibition checks support interpretation."
+        },
+        {
+          "priority": "3 — later",
+          "action": "Define the validation design for intended use.",
+          "completion": "Sensitivity/specificity claims tied to a suitable reference and independent samples."
+        }
+      ],
+      "limits": [
+        "The run records are fictional. No experiment, diagnostic validation or external tracker update occurred.",
+        "The plan is an illustrative decision aid, not laboratory certification."
+      ]
+    }
+  ]
+}

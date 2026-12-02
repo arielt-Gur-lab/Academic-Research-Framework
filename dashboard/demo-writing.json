@@ -1,0 +1,93 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Scientific writing: replace an overclaim with traceable interpretation",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [
+    {
+      "file": "demo-writing-input.json",
+      "sha256": "23ad5082653a7a5dc23d1321bf054e124d7adc7b6ea094f01f0d7a248c7507e3"
+    }
+  ],
+  "analyses": [
+    {
+      "schema": "arf-report-section/1",
+      "title": "Scientific writing: replace an overclaim with traceable interpretation",
+      "status": "ILLUSTRATIVE_REVIEW",
+      "kind": "interpretation",
+      "provenance": {
+        "source": "fixtures/showcase.json",
+        "source_sha256": "40f6885690c70fb2bb67a865ff45ed5dc88127db4b0fefef4dafa8c576acc848",
+        "execution": "Authored educational walkthrough; not an independent agent run.",
+        "relevant_skills": [
+          "academic-writing-improvement",
+          "manuscript-review",
+          "claim-evidence-mapping"
+        ]
+      },
+      "notes": [
+        "Research question: How should a results paragraph change when the evidence supports less than the draft claims?",
+        "Worked deliverable: The assay examined colony diameter on agar and did not test plant infection or field efficacy (E1). The estimated difference between treatments was 3 response units (95% CI -5 to 11; p=0.42), leaving differences in either direction compatible with the reported interval (E2). These results do not establish equivalence, which would require justified equivalence bounds and an appropriate analysis. Plant-level efficacy and practical use remain to be evaluated."
+      ],
+      "tables": [
+        {
+          "caption": "Supplied synthetic evidence",
+          "rows": [
+            {
+              "source": "Draft paragraph",
+              "evidence": "Our compound prevents grapevine infection in the field. The treatments were equally effective because their difference was not significant. This confirms a practical solution."
+            },
+            {
+              "source": "E1 — supplied observation",
+              "evidence": "Colony diameter was measured on agar; no plant infection or field experiment was performed."
+            },
+            {
+              "source": "E2 — supplied summary",
+              "evidence": "Difference 3 response units; 95% CI -5 to 11; p=0.42; no prespecified equivalence margin."
+            }
+          ]
+        },
+        {
+          "caption": "Reasoning and consequences",
+          "rows": [
+            {
+              "finding": "Field prevention exceeds the measured endpoint.",
+              "basis": "E1",
+              "consequence": "Replace field efficacy with the agar-assay scope."
+            },
+            {
+              "finding": "Nonsignificance is not equivalence.",
+              "basis": "E2",
+              "consequence": "Report uncertainty rather than equal effectiveness."
+            },
+            {
+              "finding": "Practical readiness was not evaluated.",
+              "basis": "E1 and E2",
+              "consequence": "Remove the deployment claim and name the missing validation."
+            }
+          ]
+        },
+        {
+          "caption": "Next actions and completion criteria",
+          "rows": [
+            {
+              "priority": "1",
+              "action": "Verify the endpoint, units and interval against the original analysis.",
+              "completion": "Each quantitative statement traces to an inspected source."
+            },
+            {
+              "priority": "2",
+              "action": "Align the abstract, discussion and title with the same scope.",
+              "completion": "No field-efficacy or equivalence claim remains unsupported."
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "E1 and E2 are synthetic teaching records, not real citations.",
+        "The revision is authored demonstration text; no manuscript review by an independent agent occurred."
+      ]
+    }
+  ]
+}

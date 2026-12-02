@@ -1,0 +1,18 @@
+{
+  "question": "How should a results paragraph change when the evidence supports less than the draft claims?",
+  "records": [
+    {
+      "source": "Draft paragraph",
+      "evidence": "Our compound prevents grapevine infection in the field. The treatments were equally effective because their difference was not significant. This confirms a practical solution."
+    },
+    {
+      "source": "E1 — supplied observation",
+      "evidence": "Colony diameter was measured on agar; no plant infection or field experiment was performed."
+    },
+    {
+      "source": "E2 — supplied summary",
+      "evidence": "Difference 3 response units; 95% CI -5 to 11; p=0.42; no prespecified equivalence margin."
+    }
+  ],
+  "synthetic": true
+}

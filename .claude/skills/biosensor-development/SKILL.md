@@ -3,7 +3,7 @@ name: biosensor-development
 description: "Develop biological recognition and signal-transduction concepts for biosensors, selecting suitable receptor, reporter and readout mechanisms with explicit specificity, sensitivity and controls."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -25,6 +25,17 @@ Target/analyte and variants; matrix; concentration/copy range; candidate recogni
 ## Expected outputs
 
 Mechanism diagram; recognition/readout alternatives; evidence-linked signal budget; control-to-failure matrix; candidate validation design and decision thresholds labeled provisional.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 

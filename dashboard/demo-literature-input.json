@@ -1,0 +1,18 @@
+{
+  "question": "Does the supplied evidence justify recommending a treatment for field use?",
+  "records": [
+    {
+      "source": "S1 — original abstract",
+      "evidence": "Reported 40% lower disease and p < 0.05 across 24 leaves; described allocation as randomized."
+    },
+    {
+      "source": "S1-C — correction",
+      "evidence": "The 24 leaves came from one treated and one control plot. Allocation was not randomized. The significance claim was withdrawn."
+    },
+    {
+      "source": "S2 — independent synthetic study",
+      "evidence": "Four randomized plots per group. Estimated reduction 8%; 95% confidence interval -12% to 28%. No equivalence margin specified."
+    }
+  ],
+  "synthetic": true
+}

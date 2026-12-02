@@ -1,5 +1,5 @@
-ARF version: 0.2.0
-Canonical SHA-256: 6008ca51f9befe34473aecbfe20fd2521989e0b66d59605844b032a03e6d2007
+ARF version: 0.3.0
+Canonical SHA-256: 7ec6aeb8ddbbf3409e8ffd4dbbcf0583c421f36f2e701c0afd8147042e1de984
 Generated snapshot; no automatic synchronization.
 
 # Use ARF in Claude
@@ -25,7 +25,7 @@ Only actual delegated runs count as independent execution; preserve evidence and
 
 ## Claude Projects
 
-1. Extract exports/claude-arf-0.2.0.zip, or open exports/claude in the repository.
+1. Extract exports/claude-arf-0.3.0.zip, or open exports/claude in the repository.
 2. Create a private Claude Project named Academic Research Framework.
 3. Paste CLAUDE_PROJECT_INSTRUCTIONS.md into the project's instructions.
 4. Add the other five CLAUDE_*.md files to project knowledge. Do not upload the ZIP

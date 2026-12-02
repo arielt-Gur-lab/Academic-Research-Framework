@@ -1,0 +1,45 @@
+{
+  "scope": "Content-audience reform; structural and deterministic checks, not scientific or independent-agent validation",
+  "coverage": {
+    "skills": 52,
+    "roles": 13,
+    "workflows": 8
+  },
+  "full_suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "ran": 116,
+    "passed": 115,
+    "skipped": 1,
+    "failed": 0,
+    "skip_reason": "Host does not permit unprivileged directory symlink creation"
+  },
+  "final_targeted_checks": {
+    "test_content_contract": {
+      "ran": 5,
+      "passed": 5
+    },
+    "test_integrations": {
+      "ran": 32,
+      "passed": 32
+    },
+    "reason": "Rechecked final contract changes and added human Markdown regression"
+  },
+  "benchmark": {
+    "PASS": 14,
+    "FAIL": 0,
+    "NOT TESTED": 6
+  },
+  "structural_validation": "PASS",
+  "dashboard_consistency": "PASS",
+  "git_diff_check": "PASS",
+  "skill_creator_quick_validate": {
+    "status": "NOT RUN",
+    "reason": "Attempted but dependency PyYAML is unavailable; repository validator passed"
+  },
+  "source_sha256": {
+    "tools/content_contract.py": "f917e203a73171c5022612a424c3204cea916a5395825753792cca31581df37b",
+    "tools/workflow.py": "0427e0600cb502efcb8674d12384d671f7f9c6e346f04eb5be96733b63586787",
+    "tests/test_content_contract.py": "491459ba5c4c4af80d881728db76e4a9b26374aad13e06f02707607b42706b17",
+    "tests/test_integrations.py": "48ed94919af997248280656e6028ea85dca78920b0722908418ede6907a9d105"
+  }
+}

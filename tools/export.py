@@ -111,6 +111,7 @@ def build():
                        "path":path.relative_to(ROOT).as_posix(),"sha256":sha(path.read_bytes()),
                        "provenance":"original-arf","decision":"DEVELOP",
                        "implementation":"bounded deterministic utility plus scientific procedure" if name in OPS else "scientific procedure; external tools may be required",
+                       "content_policy":"references/content-audiences.md","output_selection":"consumer-dependent",
                        "operation":OPS.get(name),"validation":"See reports; structural validity is not scientific validation",
                        "upstream_decisions":"registry/upstream-candidates.json"})
     if len(skills)!=52:
@@ -129,7 +130,8 @@ def build():
                            "developer_instructions = "+json.dumps(body,ensure_ascii=False),""])
         write(ROOT/".codex/agents"/(path.stem+".toml"),native)
         agents.append({"name":name,"source":path.relative_to(ROOT).as_posix(),"skills":assigned,
-                       "native_config":f".codex/agents/{path.stem}.toml","version":VERSION})
+                       "native_config":f".codex/agents/{path.stem}.toml","version":VERSION,
+                       "content_policy":"references/content-audiences.md"})
     if len(agents)!=13:
         raise ValueError("expected 13 portable agents")
     expected_native={agent["native_config"] for agent in agents}
@@ -147,7 +149,9 @@ Use the uploaded Academic Research Framework snapshot. At the start of a researc
 the ARF version and canonical hash you can actually read; if unavailable say unknown. Read the
 named skill instructions in CHATGPT_CORE_SKILLS.md before applying them. Use
 CHATGPT_AGENT_REGISTRY.md for requested roles and CHATGPT_SKILL_INDEX.md to select skills.
-Follow the scientific-integrity policy embedded in the core file. Keep sources, observations,
+Follow the scientific-integrity and content-audiences policies embedded in the core file.
+Choose machine data for tools/handoffs and readable content for people; when both are needed,
+keep separate source-linked artifacts. Machine-only stages do not require HTML reports. Keep sources, observations,
 predictions and hypotheses separate. Verify source metadata and claim support independently;
 quote accessible supporting text briefly with DOI and locator. Do not invent missing records.
 Disclose tool/source-access gaps. Preserve raw data, IDs and reference coordinates.
@@ -310,13 +314,13 @@ UNVERIFIED/NOT TESTED rather than inventing results.
                 package_write(path.relative_to(ROOT),read(path))
     for name in ("VERSION","LICENSE"):
         package_write(name,read(ROOT/name))
-    package_write("AGENTS.md", "# ARF plugin instructions\n\nRead the relevant skills/<name>/SKILL.md and references/scientific-integrity.md.\n"
+    package_write("AGENTS.md", "# ARF plugin instructions\n\nRead the relevant skills/<name>/SKILL.md, references/scientific-integrity.md and references/content-audiences.md.\n"
                   "Use documentation/tool-reference.md for executable input schemas. Tools in this package are local Python utilities, not permission grants.\n"
                   "Never invent records or execution results, upload private research without permission, overwrite raw data, or treat role-play as independent review.\n"
                   "Portable roles in agents/portable-definitions are instructions; this package does not install Codex native roles.\n"
                   "Use original evidence, preserve IDs/coordinates, distinguish predictions from validation, and require human scientific review.\n"
                   "Do not edit this generated distribution as a separate source; update the canonical repository and regenerate.\n")
-    for name in ("arf.py","public_api.py","workflow.py","report.py"):
+    for name in ("arf.py","public_api.py","workflow.py","report.py","content_contract.py"):
         package_write(Path("tools")/name,read(ROOT/"tools"/name))
     for path in sorted((ROOT/"tools/report_assets").glob("*")):
         if path.suffix in {".css",".js"}:

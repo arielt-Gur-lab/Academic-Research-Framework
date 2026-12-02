@@ -88,7 +88,9 @@ if (roleSearch) {
   });
 }
 function revealHash() {
-  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  let anchor;
+  try { anchor = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(anchor);
   if (!target) return;
   if (target.matches('[data-role]') && target.hidden) {
     roleSearch.value = roleWorkflow.value = roleReview.value = '';
@@ -127,3 +129,19 @@ window.addEventListener("afterprint", () => {
 });
 document.querySelectorAll("[data-print]").forEach(button => button.addEventListener("click", () => window.print()));
 if (location.hash) revealHash();
+
+const workflows = [...document.querySelectorAll('[data-workflow]')];
+const workflowSearch = document.getElementById('workflow-search');
+function filterWorkflows() {
+  const query = workflowSearch.value.toLocaleLowerCase().trim();
+  workflows.forEach(row => { row.hidden = !row.dataset.search.toLocaleLowerCase().includes(query); });
+  const shown = workflows.filter(row => !row.hidden).length;
+  document.getElementById('workflow-count').textContent = `${shown} of ${workflows.length} workflows`;
+  document.getElementById('no-workflows').hidden = shown !== 0;
+}
+if (workflowSearch) {
+  workflowSearch.addEventListener('input', filterWorkflows);
+  document.getElementById('reset-workflows').addEventListener('click', () => {
+    workflowSearch.value = ''; filterWorkflows(); workflowSearch.focus();
+  });
+}

@@ -1,15 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-02
 
-- Simplified ChatGPT/Claude onboarding to a repository-or-files entry point and one setup prompt;
-  moved manual project setup and persistence details to dedicated documentation.
-
-- Moved detailed biotechnology/Consensus usage out of the main README into dedicated documentation.
-
-- Added the dashboard Agents catalog with search, workflow/review filters, role details,
-  assigned-skill links and links back from the Skills catalog. Existing registry bookmarks
-  now open the catalog. Added coverage and link regression checks.
+- Make the public dashboard the primary entry point, with task-based onboarding and all eight workflow explorers.
+- Present five distinct research demonstrations: literature synthesis, experimental design, scientific writing, research planning and integrated bioinformatics. Distinguish authored walkthroughs from executed calculations.
+- Render the evidence-flow diagram offline as SVG with an accessible text equivalent.
+- Add typed machine handoff contracts while preserving readable human reports and historical ledger semantics.
+- Clarify proportional execution and reporting; retain standalone skill safeguards and human scientific review.
+- Consolidate navigation, preserve catalog/bookmark compatibility, and improve keyboard focus and narrow-screen layout.
+- Add harder behavioral scenarios without claiming unperformed evaluations or baseline superiority.
+- Publish through GitHub Pages and regenerate versioned Codex, Claude and ChatGPT distributions.
+- See reports/release-0.3.0.md for actual verification and limitations.
 
 ## 0.2.0 — 2026-12-02
 

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARF machine handoff data version 1",
+  "type": "object",
+  "required": ["schema", "audience", "artifact_id", "status", "human_review", "data", "provenance", "limitations", "contradictions"],
+  "properties": {
+    "schema": {"const": "arf-handoff-data/1"},
+    "audience": {"const": "machine"},
+    "artifact_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["PASS", "FAIL", "PARTIAL", "NOT TESTED", "UNAVAILABLE", "UNVERIFIED"]},
+    "human_review": {"const": "pending"},
+    "data": {"type": "object", "minProperties": 1},
+    "provenance": {"type": "object", "minProperties": 1},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "contradictions": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

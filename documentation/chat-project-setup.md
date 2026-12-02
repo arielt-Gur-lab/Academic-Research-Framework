@@ -26,12 +26,12 @@ The core file contains all 52 full skill instructions and shared references; the
 This works as portable context and does not require access to your Codex filesystem. It does not
 install native agents, guarantee tools or synchronize automatically. See
 `exports/chatgpt/CHATGPT_COMPATIBILITY.md` for file-limit fallbacks, direct-import uncertainty,
-role use, and version checking. `exports/chatgpt-arf-0.2.0.zip` is a convenience bundle to extract.
+role use, and version checking. `exports/chatgpt-arf-0.3.0.zip` is a convenience bundle to extract.
 
 After editing canonical sources, run `.\tools\update.ps1`. Replace old Project files and instructions
 manually. The shared source is the
 [GitHub repository](https://github.com/arielt-Gur-lab/Academic-Research-Framework).
-Uploaded Project files do not synchronize automatically. `exports/plugin-arf-0.2.0.zip` and the generated local marketplace are
+Uploaded Project files do not synchronize automatically. `exports/plugin-arf-0.3.0.zip` and the generated local marketplace are
 optional native packaging, not a published or globally installed plugin.
 
 ## Use the same framework in Claude
@@ -40,7 +40,7 @@ Claude Code: open this repository root. Generated `CLAUDE.md`, `.claude/skills` 
 `.claude/agents` provide 52 skills and 13 native role definitions. Invoke
 `/fasta-quality-control`, or request the `evidence-validator` subagent.
 
-Claude Projects: extract `exports/claude-arf-0.2.0.zip`, paste
+Claude Projects: extract `exports/claude-arf-0.3.0.zip`, paste
 `CLAUDE_PROJECT_INSTRUCTIONS.md` into project instructions, and add the other five
 `CLAUDE_*.md` files to project knowledge. These are portable context, not native agents.
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "executed_at_utc": "2026-12-02T19:01:57.319363+00:00",
+  "executed_at_utc": "2026-12-02T20:43:50.721625+00:00",
   "framework_version": "0.2.0",
   "python_version": "3.12.14",
   "python_executable": "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\.venv\\Scripts\\python.exe",
@@ -10,9 +10,9 @@
     "benchmarks/run.py"
   ],
   "git": {
-    "commit": "bad430b9a201425b6e248362fcbbcc39028b355b",
+    "commit": "c07ac150fb9507db01c9f4f162f1aae2c8302a6f",
     "commit_exit_code": 0,
-    "status": "M CHANGELOG.md\n M CLAUDE.md\n M README.md\n M dashboard/assets/catalog.css\n M dashboard/assets/dashboard.js\n M dashboard/index.html\n M dashboard/manifest.json\n M dashboard/read-00bd571d92851fa4.html\n M dashboard/read-03e7e63ace7da746.html\n M dashboard/read-1fa2d439a58b1673.html\n M dashboard/read-1fb4a9c823514b58.html\n M dashboard/read-2babf4c385f9d73e.html\n M dashboard/read-3160220040f41cc0.html\n M dashboard/read-319200cc654e872f.html\n M dashboard/read-3a78d8de00ecf500.html\n M dashboard/read-3b071b0543339d95.html\n M dashboard/read-451ea65e614495fb.html\n M dashboard/read-4d2cace23cf1ea10.html\n M dashboard/read-4f5e5d8d64c88431.html\n M dashboard/read-5b182a4868869f47.html\n M dashboard/read-5cda40635448c44a.html\n M dashboard/read-65ae4c7bb09c8692.html\n M dashboard/read-6a03fc6701f3f8a7.html\n M dashboard/read-6b4fef7ff1393092.html\n M dashboard/read-6c496b01c69d15e5.html\n M dashboard/read-6d840943e939640d.html\n M dashboard/read-7dc2cd9c509495b6.html\n M dashboard/read-82cd6f4609350b4d.html\n M dashboard/read-854b5a6ce107ee3f.html\n M dashboard/read-8c61e6b16db459c8.html\n M dashboard/read-8f9c3571e47c5f16.html\n M dashboard/read-998d1507882ae480.html\n M dashboard/read-9dec3bbb491448ba.html\n M dashboard/read-9e86592e76a01a92.html\n M dashboard/read-a28d226ca7bb1248.html\n M dashboard/read-ab14294fa0717d25.html\n M dashboard/read-af9af87639a0c57f.html\n M dashboard/read-b335630551682c19.html\n M dashboard/read-bcc2e457d2d2c5c5.html\n M dashboard/read-c1a3d897cd0a82fb.html\n M dashboard/read-c5ebe2203ce65d40.html\n M dashboard/read-ce6ebdb10edf6761.html\n M dashboard/read-d0d80776f1ee642c.html\n M dashboard/read-e8f70cd53e71e234.html\n M dashboard/read-efafdbbb158f1b4a.html\n M dashboard/read-f476db6db611d620.html\n M dashboard/read-fa48f65475999aa8.html\n M dashboard/sequence-reference-variants.html\n M dashboard/skills.html\n M exports/chatgpt/CHATGPT_AGENT_REGISTRY.md\n M exports/chatgpt/CHATGPT_COMPATIBILITY.md\n M exports/chatgpt/CHATGPT_CORE_SKILLS.md\n M exports/chatgpt/CHATGPT_PROJECT_INSTRUCTIONS.md\n M exports/chatgpt/CHATGPT_SKILL_INDEX.md\n M exports/chatgpt/CHATGPT_USAGE_EXAMPLES.md\n M exports/chatgpt/MANIFEST.json\n M exports/claude/CLAUDE_AGENT_REGISTRY.md\n M exports/claude/CLAUDE_COMPATIBILITY.md\n M exports/claude/CLAUDE_CORE_SKILLS.md\n M exports/claude/CLAUDE_PROJECT_INSTRUCTIONS.md\n M exports/claude/CLAUDE_SKILL_INDEX.md\n M exports/claude/CLAUDE_USAGE_EXAMPLES.md\n M exports/claude/MANIFEST.json\n M registry/export-manifest.json\n M reports/benchmark-results.json\n M reports/benchmark-results.md\n M tests/test_dashboard.py\n M tools/build_dashboard.py\n M tools/dashboard_assets/catalog.css\n M tools/dashboard_assets/dashboard.js\n M workflows/README.md\n?? dashboard/agents.html\n?? documentation/biotechnology-and-literature-discovery.md\n?? reports/agents-dashboard-tests.txt\n?? reports/benchmark-runs/2026-12-02T18-58-32.241112_00-00.json\n?? reports/dashboard-preview/agents-desktop.jpg\n?? reports/dashboard-preview/agents-expanded.jpg\n?? reports/dashboard-preview/agents-mobile.jpg",
+    "status": "M .agents/skills/academic-writing-improvement/SKILL.md\n M .agents/skills/accession-number-validation/SKILL.md\n M .agents/skills/amino-acid-variant-analysis/SKILL.md\n M .agents/skills/assay-user-experience-design/SKILL.md\n M .agents/skills/biosensor-development/SKILL.md\n M .agents/skills/biotechnology-prototyping/SKILL.md\n M .agents/skills/blast-search-and-interpretation/SKILL.md\n M .agents/skills/citation-verification/SKILL.md\n M .agents/skills/claim-evidence-mapping/SKILL.md\n M .agents/skills/critical-paper-reading/SKILL.md\n M .agents/skills/data-integrity-validation/SKILL.md\n M .agents/skills/doi-validation/SKILL.md\n M .agents/skills/experimental-design-review/SKILL.md\n M .agents/skills/fasta-quality-control/SKILL.md\n M .agents/skills/hypothesis-development/SKILL.md\n M .agents/skills/in-silico-pcr/SKILL.md\n M .agents/skills/interactive-scientific-reporting/SKILL.md\n M .agents/skills/laboratory-record-management/SKILL.md\n M .agents/skills/manuscript-review/SKILL.md\n M .agents/skills/manuscript-writing/SKILL.md\n M .agents/skills/microbial-taxonomy-interpretation/SKILL.md\n M .agents/skills/microfluidic-system-design/SKILL.md\n M .agents/skills/molecular-assay-development/SKILL.md\n M .agents/skills/ncbi-database-search/SKILL.md\n M .agents/skills/nucleotide-variant-analysis/SKILL.md\n M .agents/skills/pcr-troubleshooting/SKILL.md\n M .agents/skills/phylogenetic-analysis/SKILL.md\n M .agents/skills/primer-specificity-validation/SKILL.md\n M .agents/skills/product-cost-optimization/SKILL.md\n M .agents/skills/protein-functional-annotation/SKILL.md\n M .agents/skills/reading-frame-validation/SKILL.md\n M .agents/skills/reference-sequence-validation/SKILL.md\n M .agents/skills/reproducibility-audit/SKILL.md\n M .agents/skills/research-code-review/SKILL.md\n M .agents/skills/research-file-organization/SKILL.md\n M .agents/skills/research-gap-identification/SKILL.md\n M .agents/skills/research-progress-review/SKILL.md\n M .agents/skills/research-proposal-development/SKILL.md\n M .agents/skills/research-report-generation/SKILL.md\n M .agents/skills/research-task-management/SKILL.md\n M .agents/skills/restriction-enzyme-analysis/SKILL.md\n M .agents/skills/sample-metadata-management/SKILL.md\n M .agents/skills/sanger-ab1-quality-control/SKILL.md\n M .agents/skills/scientific-literature-search/SKILL.md\n M .agents/skills/scientific-peer-review/SKILL.md\n M .agents/skills/scientific-presentation/SKILL.md\n M .agents/skills/scientific-visualization/SKILL.md\n M .agents/skills/sequence-alignment-validation/SKILL.md\n M .agents/skills/statistical-analysis/SKILL.md\n M .agents/skills/statistical-assumption-validation/SKILL.md\n M .agents/skills/systematic-literature-review/SKILL.md\n M .agents/skills/technology-feasibility-assessment/SKILL.md\n M .claude/agents/academic-mentor.md\n M .claude/agents/bioinformatics-specialist.md\n M .claude/agents/biotechnology-product-engineer.md\n M .claude/agents/evidence-validator.md\n M .claude/agents/experimental-designer.md\n M .claude/agents/literature-researcher.md\n M .claude/agents/molecular-biology-specialist.md\n M .claude/agents/reproducibility-auditor.md\n M .claude/agents/research-data-manager.md\n M .claude/agents/research-director.md\n M .claude/agents/scientific-reviewer.md\n M .claude/agents/scientific-writer.md\n M .claude/agents/statistical-analyst.md\n M .claude/skills/academic-writing-improvement/SKILL.md\n M .claude/skills/accession-number-validation/SKILL.md\n M .claude/skills/amino-acid-variant-analysis/SKILL.md\n M .claude/skills/assay-user-experience-design/SKILL.md\n M .claude/skills/biosensor-development/SKILL.md\n M .claude/skills/biotechnology-prototyping/SKILL.md\n M .claude/skills/blast-search-and-interpretation/SKILL.md\n M .claude/skills/citation-verification/SKILL.md\n M .claude/skills/claim-evidence-mapping/SKILL.md\n M .claude/skills/critical-paper-reading/SKILL.md\n M .claude/skills/data-integrity-validation/SKILL.md\n M .claude/skills/doi-validation/SKILL.md\n M .claude/skills/experimental-design-review/SKILL.md\n M .claude/skills/fasta-quality-control/SKILL.md\n M .claude/skills/hypothesis-development/SKILL.md\n M .claude/skills/in-silico-pcr/SKILL.md\n M .claude/skills/interactive-scientific-reporting/SKILL.md\n M .claude/skills/laboratory-record-management/SKILL.md\n M .claude/skills/manuscript-review/SKILL.md\n M .claude/skills/manuscript-writing/SKILL.md\n M .claude/skills/microbial-taxonomy-interpretation/SKILL.md\n M .claude/skills/microfluidic-system-design/SKILL.md\n M .claude/skills/molecular-assay-development/SKILL.md\n M .claude/skills/ncbi-database-search/SKILL.md\n M .claude/skills/nucleotide-variant-analysis/SKILL.md\n M .claude/skills/pcr-troubleshooting/SKILL.md\n M .claude/skills/phylogenetic-analysis/SKILL.md\n M .claude/skills/primer-specificity-validation/SKILL.md\n M .claude/skills/product-cost-optimization/SKILL.md\n M .claude/skills/protein-functional-annotation/SKILL.md\n M .claude/skills/reading-frame-validation/SKILL.md\n M .claude/skills/reference-sequence-validation/SKILL.md\n M .claude/skills/reproducibility-audit/SKILL.md\n M .claude/skills/research-code-review/SKILL.md\n M .claude/skills/research-file-organization/SKILL.md\n M .claude/skills/research-gap-identification/SKILL.md\n M .claude/skills/research-progress-review/SKILL.md\n M .claude/skills/research-proposal-development/SKILL.md\n M .claude/skills/research-report-generation/SKILL.md\n M .claude/skills/research-task-management/SKILL.md\n M .claude/skills/restriction-enzyme-analysis/SKILL.md\n M .claude/skills/sample-metadata-management/SKILL.md\n M .claude/skills/sanger-ab1-quality-control/SKILL.md\n M .claude/skills/scientific-literature-search/SKILL.md\n M .claude/skills/scientific-peer-review/SKILL.md\n M .claude/skills/scientific-presentation/SKILL.md\n M .claude/skills/scientific-visualization/SKILL.md\n M .claude/skills/sequence-alignment-validation/SKILL.md\n M .claude/skills/statistical-analysis/SKILL.md\n M .claude/skills/statistical-assumption-validation/SKILL.md\n M .claude/skills/systematic-literature-review/SKILL.md\n M .claude/skills/technology-feasibility-assessment/SKILL.md\n M .codex/agents/academic-mentor.toml\n M .codex/agents/bioinformatics-specialist.toml\n M .codex/agents/biotechnology-product-engineer.toml\n M .codex/agents/evidence-validator.toml\n M .codex/agents/experimental-designer.toml\n M .codex/agents/literature-researcher.toml\n M .codex/agents/molecular-biology-specialist.toml\n M .codex/agents/reproducibility-auditor.toml\n M .codex/agents/research-data-manager.toml\n M .codex/agents/research-director.toml\n M .codex/agents/scientific-reviewer.toml\n M .codex/agents/scientific-writer.toml\n M .codex/agents/statistical-analyst.toml\n M AGENTS.md\n M CHANGELOG.md\n M CLAUDE.md\n M README.md\n M agents/portable-definitions/academic-mentor.md\n M agents/portable-definitions/bioinformatics-specialist.md\n M agents/portable-definitions/biotechnology-product-engineer.md\n M agents/portable-definitions/evidence-validator.md\n M agents/portable-definitions/experimental-designer.md\n M agents/portable-definitions/literature-researcher.md\n M agents/portable-definitions/molecular-biology-specialist.md\n M agents/portable-definitions/reproducibility-auditor.md\n M agents/portable-definitions/research-data-manager.md\n M agents/portable-definitions/research-director.md\n M agents/portable-definitions/scientific-reviewer.md\n M agents/portable-definitions/scientific-writer.md\n M agents/portable-definitions/statistical-analyst.md\n M dashboard/agents.html\n M dashboard/assets/dashboard.css\n M dashboard/assets/dashboard.js\n M dashboard/index.html\n M dashboard/manifest.json\n M dashboard/read-00bd571d92851fa4.html\n M dashboard/read-03e7e63ace7da746.html\n M dashboard/read-1fa2d439a58b1673.html\n M dashboard/read-1fb4a9c823514b58.html\n M dashboard/read-2babf4c385f9d73e.html\n M dashboard/read-3160220040f41cc0.html\n M dashboard/read-319200cc654e872f.html\n M dashboard/read-3a78d8de00ecf500.html\n M dashboard/read-3b071b0543339d95.html\n M dashboard/read-451ea65e614495fb.html\n M dashboard/read-4d2cace23cf1ea10.html\n M dashboard/read-4f5e5d8d64c88431.html\n M dashboard/read-5b182a4868869f47.html\n M dashboard/read-5cda40635448c44a.html\n M dashboard/read-65ae4c7bb09c8692.html\n M dashboard/read-6a03fc6701f3f8a7.html\n M dashboard/read-6b4fef7ff1393092.html\n M dashboard/read-6c496b01c69d15e5.html\n M dashboard/read-6d840943e939640d.html\n M dashboard/read-7dc2cd9c509495b6.html\n M dashboard/read-82cd6f4609350b4d.html\n M dashboard/read-854b5a6ce107ee3f.html\n M dashboard/read-8c61e6b16db459c8.html\n M dashboard/read-8f9c3571e47c5f16.html\n M dashboard/read-998d1507882ae480.html\n M dashboard/read-9dec3bbb491448ba.html\n M dashboard/read-9e86592e76a01a92.html\n M dashboard/read-a28d226ca7bb1248.html\n M dashboard/read-ab14294fa0717d25.html\n M dashboard/read-af9af87639a0c57f.html\n M dashboard/read-b335630551682c19.html\n M dashboard/read-bcc2e457d2d2c5c5.html\n M dashboard/read-c1a3d897cd0a82fb.html\n M dashboard/read-c5ebe2203ce65d40.html\n M dashboard/read-ce6ebdb10edf6761.html\n M dashboard/read-d0d80776f1ee642c.html\n M dashboard/read-e8f70cd53e71e234.html\n M dashboard/read-efafdbbb158f1b4a.html\n M dashboard/read-f476db6db611d620.html\n M dashboard/read-fa48f65475999aa8.html\n M dashboard/sequence-reference-variants.html\n M dashboard/skills.html\n M documentation/architecture.md\n M documentation/benchmark-protocol.md\n M documentation/scientific-reporting.md\n M exports/chatgpt/CHATGPT_AGENT_REGISTRY.md\n M exports/chatgpt/CHATGPT_COMPATIBILITY.md\n M exports/chatgpt/CHATGPT_CORE_SKILLS.md\n M exports/chatgpt/CHATGPT_PROJECT_INSTRUCTIONS.md\n M exports/chatgpt/CHATGPT_SKILL_INDEX.md\n M exports/chatgpt/CHATGPT_USAGE_EXAMPLES.md\n M exports/chatgpt/MANIFEST.json\n M exports/claude/CLAUDE_AGENT_REGISTRY.md\n M exports/claude/CLAUDE_COMPATIBILITY.md\n M exports/claude/CLAUDE_CORE_SKILLS.md\n M exports/claude/CLAUDE_PROJECT_INSTRUCTIONS.md\n M exports/claude/CLAUDE_SKILL_INDEX.md\n M exports/claude/CLAUDE_USAGE_EXAMPLES.md\n M exports/claude/MANIFEST.json\n M fixtures/blind-review.json\n M registry/agents.json\n M registry/export-manifest.json\n M registry/skills.json\n M reports/benchmark-results.json\n M reports/benchmark-results.md\n M templates/handoff.json\n M templates/research-report.md\n M tests/test_dashboard.py\n M tests/test_integrations.py\n M tools/build_dashboard.py\n M tools/dashboard_assets/dashboard.css\n M tools/dashboard_assets/dashboard.js\n M tools/export.py\n M tools/validate.py\n M tools/workflow.py\n M workflows/README.md\n M workflows/biotechnology-product-development.json\n M workflows/hypothesis-design-review.json\n M workflows/literature-evidence-summary.json\n M workflows/manuscript-verification-revision.json\n M workflows/primer-specificity-assessment.json\n M workflows/published-study-replication.json\n M workflows/research-status-action-plan.json\n M workflows/sequence-reference-variants.json\n?? .github/\n?? dashboard/biotechnology-product-development.html\n?? dashboard/demo-fasta-input.json\n?? dashboard/demo-fasta.html\n?? dashboard/demo-fasta.json\n?? dashboard/demo-pcr-input.json\n?? dashboard/demo-pcr.html\n?? dashboard/demo-pcr.json\n?? dashboard/demo-variant-input.json\n?? dashboard/demo-variant.html\n?? dashboard/demo-variant.json\n?? dashboard/hypothesis-design-review.html\n?? dashboard/literature-evidence-summary.html\n?? dashboard/manuscript-verification-revision.html\n?? dashboard/primer-specificity-assessment.html\n?? dashboard/published-study-replication.html\n?? dashboard/read-0396fdabaf08ff13.html\n?? dashboard/read-05ed4735f937b5c9.html\n?? dashboard/read-0d78fb16bcdbb5ff.html\n?? dashboard/read-172b22fd73ca4026.html\n?? dashboard/read-1770390ba2022fc6.html\n?? dashboard/read-1950173bdc04193f.html\n?? dashboard/read-32106f097e7e7952.html\n?? dashboard/read-3fea009d568ca199.html\n?? dashboard/read-4e63fa4da99282cb.html\n?? dashboard/read-4fc520f7a4b88327.html\n?? dashboard/read-502e870889d73204.html\n?? dashboard/read-592cfc4d08f2dd67.html\n?? dashboard/read-5a78e58101a0d355.html\n?? dashboard/read-5d1142d91d101fc3.html\n?? dashboard/read-65542a8100269420.html\n?? dashboard/read-6d6a3d5bb19c6750.html\n?? dashboard/read-7174f0a3502eef7a.html\n?? dashboard/read-773780e2be2fbc57.html\n?? dashboard/read-7c2b8eb09effcfce.html\n?? dashboard/read-82e481551c486c43.html\n?? dashboard/read-9722d2584a49f14b.html\n?? dashboard/read-ad6eacb75ef3f874.html\n?? dashboard/read-bc0bd7cc8d777226.html\n?? dashboard/read-c1cbf6771bae10ea.html\n?? dashboard/read-c5379a3608c3f82b.html\n?? dashboard/read-d06039ba528b8db0.html\n?? dashboard/read-d434145c7e07e4e1.html\n?? dashboard/read-d741c71bd81919d3.html\n?? dashboard/read-d8c3df85d81b40af.html\n?? dashboard/read-de4c81de2f480fe4.html\n?? dashboard/read-df1205f6bf6601ac.html\n?? dashboard/read-e8311670be7d5701.html\n?? dashboard/read-ebc2b8e401f38b53.html\n?? dashboard/read-f3a0c8cb01d7de84.html\n?? dashboard/read-f45cd2f228f73e2c.html\n?? dashboard/read-f7411d725fdd9ebc.html\n?? dashboard/read-fff0e85fd3969cfe.html\n?? dashboard/research-status-action-plan.html\n?? dashboard/showcase.html\n?? dashboard/workflows.html\n?? documentation/github-pages.md\n?? references/content-audiences.md\n?? reports/benchmark-runs/2026-12-02T19-33-47.713749_00-00.json\n?? reports/benchmark-runs/2026-12-02T20-29-16.403556_00-00.json\n?? reports/content-contract-validation.json\n?? templates/machine-handoff.json\n?? templates/machine-handoff.schema.json\n?? tests/test_content_contract.py\n?? tools/content_contract.py",
     "status_exit_code": 0
   },
   "fixture_sha256": "54f08ed31b9d5db21bf8a346bc3796366984a284d6b7470e587dca6465bdba11",
@@ -99,7 +99,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 342800
+      "elapsed_ns": 326400
     },
     {
       "id": "doi-metadata-mismatch",
@@ -185,7 +185,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 122400
+      "elapsed_ns": 133200
     },
     {
       "id": "doi-service-failure",
@@ -260,7 +260,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 41100
+      "elapsed_ns": 43600
     },
     {
       "id": "citation-unsupported-extrapolation",
@@ -384,7 +384,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 89200
+      "elapsed_ns": 86900
     },
     {
       "id": "variant-missense",
@@ -501,7 +501,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 66700
+      "elapsed_ns": 66300
     },
     {
       "id": "variant-reference-disagreement",
@@ -568,7 +568,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 45300
+      "elapsed_ns": 45600
     },
     {
       "id": "frame-incomplete-codon",
@@ -643,7 +643,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 52400
+      "elapsed_ns": 49500
     },
     {
       "id": "frame-wrong-offset",
@@ -718,7 +718,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 43300
+      "elapsed_ns": 49100
     },
     {
       "id": "reference-missing-accession",
@@ -782,7 +782,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 31400
+      "elapsed_ns": 32600
     },
     {
       "id": "reference-version-mismatch",
@@ -845,7 +845,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 75700
+      "elapsed_ns": 79500
     },
     {
       "id": "sample-leading-zeros",
@@ -950,7 +950,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 90800
+      "elapsed_ns": 98000
     },
     {
       "id": "fasta-ambiguous-dna",
@@ -1065,7 +1065,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 60400
+      "elapsed_ns": 57300
     },
     {
       "id": "fasta-invalid-symbol",
@@ -1158,7 +1158,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 44900
+      "elapsed_ns": 44500
     },
     {
       "id": "blast-short-perfect-hit",
@@ -1337,7 +1337,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 112200
+      "elapsed_ns": 111400
     },
     {
       "id": "contradictory-agent-findings",

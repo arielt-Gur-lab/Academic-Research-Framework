@@ -3,7 +3,7 @@ name: interactive-scientific-reporting
 description: "Present executed research results and evidence in an offline interactive HTML report when comparisons, coordinate inspection or evidence navigation add practical value."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P1"
   provenance: "original-arf"
 ---
@@ -25,6 +25,17 @@ Research question and audience; executed analysis results with parameters and pr
 ## Expected outputs
 
 An actual HTML research report when supported, its JSON companion preserving source result envelopes, unchanged native scientific artifacts, and a verification record distinguishing executed checks from unavailable checks. No standalone report is required for every contributing skill.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 

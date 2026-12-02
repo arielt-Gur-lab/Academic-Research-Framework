@@ -3,7 +3,7 @@ name: academic-writing-improvement
 description: "Improve scientific English and argument clarity while preserving the author's evidence, meaning and uncertainty."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -24,6 +24,17 @@ Original text, intended audience/journal, desired edit depth, terminology prefer
 ## Expected outputs
 
 Edited passage with concise rationale for meaning-sensitive changes and unresolved scientific questions.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 

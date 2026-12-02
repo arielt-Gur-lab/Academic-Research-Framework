@@ -1,0 +1,5 @@
+{
+  "fasta": ">001 synthetic sample\nATGRYN\n",
+  "alphabet": "IUPAC_DNA",
+  "ambiguity_policy": "report_preserve"
+}

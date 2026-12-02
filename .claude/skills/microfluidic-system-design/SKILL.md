@@ -3,7 +3,7 @@ name: microfluidic-system-design
 description: "Plan active or passive microfluidic transport, reagent sequencing and thermal interfaces in biological devices under explicit volume, timing, materials and operating constraints."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   priority: "P2"
   provenance: "original-arf"
 ---
@@ -26,6 +26,17 @@ User-action map; sample/reagent properties and volumes or ranges; assay timing/t
 ## Expected outputs
 
 Fluidic/thermal schematic; volume and timing budgets; reagent/interface table; failure-mode map; testable subsystem acceptance criteria and missing physical data.
+
+## Content audience
+
+Choose machine, human, or separate outputs for both from the task's actual consumer.
+For tools and agent handoffs, preserve typed domain data, exact IDs, evidence status,
+provenance and limitations under the receiving schema; no prose wrappers or HTML requirement.
+For a person, provide the requested readable deliverable, explaining findings and uncertainty.
+When both are needed, derive the presentation from the machine records and link its sources;
+do not replace canonical records with a polished summary. Existing native formats stay native.
+Read `references/content-audiences.md` for routing, workflow schemas and migration rules.
+The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 
