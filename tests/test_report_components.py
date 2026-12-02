@@ -90,3 +90,18 @@ class Components(unittest.TestCase):
     def test_packaged_modules_match(self):
         for path in ('tools/report_components.py','tools/report_contracts.py'):
             self.assertEqual((ROOT/path).read_bytes(),(ROOT/'plugins/academic-research-framework'/path).read_bytes())
+
+    def test_all_roles_and_workflows_adopt_component_profiles(self):
+        roles=json.loads((ROOT/'registry/agents.json').read_text())['agents']
+        self.assertEqual(len(roles),13)
+        for role in roles:
+            self.assertIn('interactive-scientific-reporting',role['skills'],role['name'])
+        flows=list((ROOT/'workflows').glob('*.json'))
+        self.assertEqual(len(flows),8)
+        for path in flows:
+            flow=json.loads(path.read_text())
+            profile=flow['reporting']['component_profile']
+            self.assertTrue(set(profile['families'])<=set(REGISTRY),path.name)
+            for field in ('inputs','conditional','native','selection','artifacts','verification'):
+                self.assertTrue(profile[field],(path.name,field))
+            self.assertTrue(flow['reporting']['preserve_existing_artifact_contracts'])

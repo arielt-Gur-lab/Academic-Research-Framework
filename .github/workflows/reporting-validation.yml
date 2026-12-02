@@ -6,11 +6,18 @@ on:
       - 'tools/report_assets/**'
       - 'tests/test_report*.py'
       - 'tests/browser_reporting.py'
+      - 'agents/portable-definitions/**'
+      - 'workflows/**'
+      - '.agents/skills/interactive-scientific-reporting/**'
+      - 'references/scientific-reporting-components.md'
       - '.github/workflows/reporting-validation.yml'
   push:
     branches: [feature/scientific-reporting-components]
 permissions:
   contents: read
+concurrency:
+  group: scientific-reporting-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   reports:
     runs-on: ubuntu-latest
@@ -24,7 +31,37 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python benchmarks/run.py
       - run: python tools/report_component_examples.py --output-dir /tmp/arf-component-reports
+      # Test-only dependency; never required by generated reports.
+      - run: python -m pip install playwright==1.51.1
+      - run: python tests/browser_reporting.py /tmp/arf-component-reports /tmp/arf-browser-checks
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: scientific-report-examples
-          path: /tmp/arf-component-reports/
+          path: |
+            /tmp/arf-component-reports/
+            /tmp/arf-browser-checks/
+  sync-generated:
+    needs: reports
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/scientific-reporting-components'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/export.py
+      - run: python tools/validate.py
+      - run: |
+          if [ ! -d examples/scientific-reporting ]; then
+            python tools/report_component_examples.py --output-dir examples/scientific-reporting
+          fi
+          git add -- .codex/agents .claude .agents/plugins registry exports plugins examples/scientific-reporting
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Regenerate ARF host distributions and synthetic report examples"
+            git push origin HEAD:refs/heads/feature/scientific-reporting-components
+          fi
