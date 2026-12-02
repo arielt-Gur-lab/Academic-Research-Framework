@@ -1,5 +1,5 @@
 ARF version: 0.3.0
-Canonical SHA-256: f68eb6d803ff964939dc954bbe393780bbda0e691bbaddb4b046431154ee63f2
+Canonical SHA-256: 0c4eb881eb123286099b1bec6eff4192451d5eb122609bc9845803d15643779d
 Generated snapshot; no automatic synchronization.
 
 # Complete portable skill library
@@ -1080,7 +1080,7 @@ These acceptance scenarios are not execution claims; actual results belong in fr
 
 ---
 name: interactive-scientific-reporting
-description: "Present executed research results and evidence in an offline interactive HTML report when comparisons, coordinate inspection or evidence navigation add practical value."
+description: "Compose reusable, evidence-linked scientific reports from validated native results and supplied presentation components; choose HTML only when inspection and comparison add value."
 license: MIT
 metadata:
   version: "0.3.0"
@@ -1092,19 +1092,19 @@ metadata:
 
 ## Required inputs
 
-Research question and audience; executed analysis results with parameters and provenance; native scientific artifacts; evidence status and limitations; requested output language and format. A result envelope is not proof of the scientific correctness of its analysis.
+Research question, intended audience, actual analysis results and source artifacts, exact identifiers/units/coordinate conventions, provenance, evidence state and unresolved limitations.
 
 ## Method
 
-1. Choose HTML for substantive record comparison, sequence/coordinate inspection or navigable evidence. Keep short answers in Markdown, editable manuscripts in DOCX/Markdown, presentations in their requested format and datasets in CSV/Excel or native scientific formats. Do not build a framework dashboard.
-2. Combine relevant skills into one research-task report; create separate reports only for independently useful deliverables. Lead with findings and limitations, then evidence and methods. Keep observations, predictions, interpretations and unresolved questions distinct.
-3. Render existing structured results with the shared renderer; do not recompute scientific conclusions in presentation code. Use tables for records and claim-source matrices; use coordinate diagrams only with explicit mapping. Preserve sample IDs, accession versions, strands, reading frames and units. Distinguish original calls from proposed corrections, predicted specificity from experimental validation, and recognition sites from verified cleavage.
-4. Use actual trace channels for chromatograms, an executed tree for phylogeny and actual model output for statistical figures. Missing inputs or unsupported viewers stay UNAVAILABLE/NOT TESTED. Never reconstruct traces from FASTA, infer a tree for decoration or invent values to fill a component.
-5. Keep raw artifacts and machine-readable results beside the report. Use restrained scientific styling, readable tables, expandable methods, print-friendly layout and RTL when requested. Default to concise scientific English. Reports must work offline without a web server, CDN or telemetry.
+1. Choose the format for the consumer. Use HTML for substantial comparison, inspection or navigation; short explanations remain Markdown, editable manuscripts DOCX/Markdown, presentations PPTX, and scientific datasets/native artifacts remain native. No framework dashboard.
+2. Assemble one task report from specialist-owned results and interpretations. Lead with findings, evidence state and limitations. Use the relevant workflow component profile, not every available visualization.
+3. Preserve native ARF envelopes and use optional validated components inside supplied `arf-report-section/1` sections for other evidence. Select tables, matrices, scatter/line/interval plots, timelines, feature maps, layouts, supplied decoded traces or supplied rooted topology only when the required data exist. Read `references/scientific-reporting-components.md` for contracts, profiles, interactions and limits.
+4. Never infer or repair scientific data in presentation code. Keep predictions, observations, proposals and interpretations separate; retain original/proposed calls, reference version, strand, frame, quality and units. Link selections only through an explicit shared namespace and exact string IDs.
+5. Render, check against source records, and retain the HTML/JSON companions, native files and verification record. Disclose unavailable viewers, sources, engines and unperformed checks.
 
 ## Expected outputs
 
-An actual HTML research report when supported, its JSON companion preserving source result envelopes, unchanged native scientific artifacts, and a verification record distinguishing executed checks from unavailable checks. No standalone report is required for every contributing skill.
+Human-facing integrated report when justified, same-stem JSON retaining full supplied/native inputs, original native artifacts and actual verification record. Machine-only handoffs use their existing typed domain contracts without a report.
 
 ## Content audience
 
@@ -1119,27 +1119,21 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Verification and tools
 
-From the ARF root, run `python tools/report.py result1.json result2.json --output fresh.html --title "Research findings"` to combine supported `arf.analyze` envelopes, existing report companions or supplied `arf-report-section/1` records. The renderer writes a same-stem JSON companion and refuses existing destinations. For a supported calculation, `python tools/arf.py analyze OP input.json --output fresh-result.json --html fresh-report.html` generates the result and report together. Inspect `--help` and the input schema before execution. Both commands accept `--synthetic` for labeled synthetic demonstration data; the report command accepts `--lang he` for RTL layout (it does not translate English interface labels).
+Run `python tools/report.py result.json section.json --output fresh.html --title "Research findings"` from the repository root; `--lang he` requests RTL and `--synthetic` labels fixtures. Use `python tools/arf.py analyze OP input.json --output fresh-result.json --html fresh-report.html` for existing native operations. Inspect help and contracts before execution. Check exact source values, IDs, missingness, coordinate mapping, original/proposed calls, and source evidence. Exercise browser filters, linked selections, export, zoom and print where applicable, recording unperformed checks as NOT TESTED. A hash verifies consistency, not scientific validity.
 
-For literature, design, progress or review material not produced by `arf.analyze`, supply an `arf-report-section/1` JSON object with `title`, `status`, `kind` (`observations`, `predictions`, `interpretation` or `unresolved`) and nonempty `provenance`. Optional `notes` and `limitations` are string arrays; `tables` contains objects with `caption`, optional `columns` and `rows` of field/value objects. Missing values may be `null` and remain unresolved. Preserve source locators, evidence status and uncertainty as table columns. Do not fabricate native result hashes or imply that supplied provenance is independently authenticated. See `documentation/scientific-reporting.md` for the complete supported presentation boundary.
-
-Compare displayed results with structured values, exact identifiers, coordinates and evidence statuses. Open the actual file in a browser, inspect screenshots, exercise filtering/sorting, check offline behavior and inspect print layout. Record unperformed checks as NOT TESTED. A valid file or matching hash does not prove scientific validity.
-
-In portable ChatGPT, use the same selection and integrity rules. Local commands are examples, not available tools. If the environment cannot create or inspect HTML, return the available Markdown/native results and explicitly state which generation or verification step could not be performed.
+In a portable host without the renderer, preserve available structured/native data and provide readable Markdown or other supported output. Disclose unavailable generation or browser verification rather than claim it ran.
 
 ## Failure and escalation
 
-Stop affected rendering on malformed results or inconsistent hashes/mapping; preserve the error and original input. Do not silently overwrite prior results. Missing engines, source access or original traces must remain visible and must not be relabeled as passed checks. A renderer error does not invalidate an otherwise preserved analysis result.
+Reject malformed component data or inconsistent native hashes/mapping before writing results. Use a native artifact or table when the viewer is unsupported. Display budgets preserve the complete data in JSON and explicitly state when a visualization is unavailable; never silently truncate. Do not overwrite existing outputs.
 
 ## Limitations
 
-This skill presents evidence; it does not run BLAST, decode AB1, infer phylogenies, fit statistical models or certify experimental outcomes. The current renderer does not render external chromatograms, tree viewers, arbitrary figures or decision-tree diagrams. Keep those external artifacts native and describe their availability in a supplied section; do not call them rendered. Scientific conclusions remain subject to human review.
+The renderer does not run BLAST, decode AB1, infer phylogeny, estimate intervals, fit models, generate observed gels or validate scientific claims. Trace and tree components require decoded measurements and supplied topology; topology is not branch-length scaled. Specialized statistical distributions, geographic maps and decision-tree diagrams remain deferred; use documented existing primitives or native evidence. Human review remains required.
 
 ## Test cases
 
-Positive: an executed SNV result retains sample `001`, its reference version, codon and coordinate convention in HTML and JSON. Negative: a missing trace reader produces an explicit NOT TESTED limitation rather than a fabricated chromatogram. A blocked variant must remain blocked in the report, and a synthetic example must remain labeled as synthetic.
-
-These scenarios define acceptance behavior; execution evidence belongs in test and visual-verification records.
+Positive: retain sample `001`, exact reference positions and missing values through HTML and JSON; link a matrix and table through an explicit namespace. Negative: reject mismatched coordinates, invalid interval bounds, malformed trace channels and cyclic topology. Verify the actual execution record separately.
 
 
 ---
@@ -3584,3 +3578,65 @@ These three references were supplied by the user. Retrieval on 2026-12-02 throug
 | [Visualised genotyping assay with oral swabs in a closed tube by nested invasive reaction assisted with gold nanoparticle probes](https://pmc.ncbi.nlm.nih.gov/articles/PMC10190604/), supplied DOI [10.1049/nbt2.12123](https://doi.org/10.1049/nbt2.12123) | PCR/cycling and sample preparation, all genotype classes, naked-eye reading, crude matrix performance and equipment used outside the closed tube |
 
 Log each source as supplied, discovered, metadata-verified, abstract-accessed or full-text/methods-reviewed. Do not copy the supplied numerical claims into a demonstrated-performance column until their actual support is inspected.
+
+
+---
+
+## Embedded reference: references/scientific-reporting-components.md
+
+# Scientific reporting component contracts
+
+## Composition and boundaries
+
+Use one `arf-report-section/1` object per coherent evidence class with nonempty `title`, `status`, `provenance` and `kind` (observations, predictions, interpretation, unresolved), plus optional notes, limitations, legacy tables and components. The full section is retained verbatim in `arf-scientific-report/1` JSON. Native ARF envelopes retain their original hashes. Rendering does not authenticate external data or replace native artifacts.
+
+```json
+{
+  "schema": "arf-report-section/1",
+  "title": "Synthetic comparison",
+  "status": "SYNTHETIC",
+  "kind": "observations",
+  "provenance": {"source": "authored synthetic fixture"},
+  "components": [
+    {"type": "table", "title": "Records", "selection_group": "samples",
+     "data": {"rows": [{"id": "001", "value": 4}, {"id": "002", "value": null}]}},
+    {"type": "matrix", "title": "Missingness", "selection_group": "samples",
+     "data": {"rows": ["001", "002"], "columns": ["measurement"],
+              "values": [[4], [null]], "units": "AU", "mode": "missing"}}
+  ]
+}
+```
+
+Each component requires a registered type, nonempty title and data object. Optional selection_group enables highlighting only across an explicit common namespace; exact string IDs must match. No implicit sample mapping. Numeric input means finite JSON number, never numeric text or Boolean. Null means missing, not zero. Use separate sections for predicted and observed evidence. Keep source IDs, units and evidence limits in each section. Unknown type or malformed data rejects the affected report before file creation.
+
+## Capability matrix
+
+Status below describes code implementation; CI and browser execution are separately recorded. All new types have synthetic scenario and contract coverage; external signal/topology inputs are not independently verified.
+
+| Component | Scientific purpose / required data | Implementation and interactions | Relevant roles / workflows | Limitations |
+|---|---|---|---|---|
+| table | Evidence, publications, findings, comparisons; rows; optional ordered columns | Implemented; search, sort, multi-column filter, CSV, optional linked ID | All roles/workflows | 5,000 rows / 100,000 cells budget; all source data retained |
+| matrix | Numeric comparisons, heatmaps, missingness; unique row/column labels, rectangular values, units, mode=value/missing | Implemented; exact cell values, linked row and underlying CSV | Bioinformatics, data manager, evidence, statistics, product; sequence, literature, progress, replication, product | Numeric-only; 10,000 cells; color not inferential |
+| scatter | Replicate, residual, dose-response observations; rows with string id, numeric x, y or null; axis labels with units | Implemented; inspect, SVG, zoom, linked IDs | Statistics, bioinformatics, product; replication/product | 2,000 records; no fitted model |
+| line | Supplied trajectories/curves; scatter contract, optional series | Implemented; supplied row order, gap for null y, inspect/SVG/zoom/linked IDs | Statistics, product; replication/product | No interpolation, fitting or sorting of source order |
+| interval | Supplied effect sizes/bounds; scatter contract plus low/high and interval_definition | Implemented; inspect/SVG/zoom/linked IDs | Statistics, reviewer, product; replication/product | Bounds must contain supplied estimate; no CI calculation |
+| timeline | Milestones or experiment intervals; id, label, start/end, status, units | Implemented; inspect/SVG/zoom/linked IDs | Director, mentor, experimental designer, product; design/progress/product | 100 events; no inferred completion or dependency calculation |
+| features | Primer, amplicon, restriction, gene/protein maps; length, reference_id, 1-based-inclusive coordinates, units; rows id, label, start/end, strand | Implemented; inspect/SVG/zoom/linked IDs | Molecular biology, bioinformatics; sequence/primer | 100 features; no coordinate conversion or cleavage inference |
+| layout | Tube/plate allocation; nrows/ncols (1–48), proposed/executed, rows id, row/column, treatment, control | Implemented; exact cells and linked IDs | Experimental designer, molecular biology, product; design/primer/product | No implied randomization; unsupplied cells visibly unknown |
+| trace | Actual decoded A/C/G/T arrays, sample_id, source, calls: zero-based position, original, proposed or null, quality or null | Implemented with external data requirement; actual channels, supplied calls, SVG, zoom | Bioinformatics; sequence | 12,000 indices; no decoder, peak calling, smoothing or link group |
+| tree | Supplied rooted topology; source, unique node IDs, parent/null, label, optional supplied length | Implemented with external data requirement; topology/inspect/SVG/zoom/linked IDs | Bioinformatics; sequence | 250 displayed nodes (10,000 validated); cladogram, not branch-length-scaled; no inference |
+| Existing native alignment, variant, PCR, restriction, BLAST, evidence and summary views | Executed native result envelopes | Existing supported behavior retained | Corresponding specialist and workflow | Existing mapping and engine boundaries apply |
+| Dedicated histogram, box/violin, density, survival, forest orientation, fragment/gel, geographic, network/dependency, decision-tree viewers | Require explicit upstream results or observed artifacts | Deferred; use suitable existing primitives or native files, never claim specialized rendering | Relevant specialists | Not implemented as dedicated components |
+| AB1 decoding, tree inference, genome-wide BLAST, model fitting, confidence estimation | Scientific analysis | Unsupported by renderer; requires verified external engine | Relevant specialists | No scientific inference or evidence reconstruction |
+
+## Interactions and exports
+
+Search and column filters combine with logical AND and display visible/total counts. Sorting changes display order only. Selecting an exact ID highlights matching marks in the same namespace, without changing filters; Reset clears filters and selection and restores zoom. SVG zoom changes display scale; scroll to pan. SVG downloads preserve the full figure, not the selected zoom. Data JSON is the lossless source companion; CSV exports all displayed table records in original source order, not just filtered rows. CSV null is empty; spreadsheet-dangerous text is prefixed with an apostrophe to avoid formula execution. Import identifier columns as text; spreadsheet auto-conversion is outside the renderer. JSON preserves exact values, types and IDs. PNG export is deferred. No remote resources or telemetry.
+
+## Selection profiles
+
+Sequence and assay: use native alignment/variant/PCR envelopes, record tables, matrix and features; trace/tree only with valid external inputs. Literature and review: source-linked tables and missing evidence, not invented strength. Design: allocation/layout, controls and explicit proposed status. Statistics: replicate and model-output scatter/line/interval, never calculate summaries inside the renderer. Progress: supplied milestones, blockers and acceptance criteria. Product: assumptions, measurements, quotation/estimate distinctions, cost matrices and prototype gates. Audit: original/reproduced records and discrepancies. The eight workflow JSON files specify task-specific structured inputs, conditional components, native artifacts and integration stages; the 13 portable roles specify their responsibilities.
+
+## Verification
+
+Run `python tools/export.py`, `python tools/validate.py`, `python -m unittest discover -s tests -v`, `python benchmarks/run.py` and `python tools/report_component_examples.py --output-dir <fresh-directory>`. See the feature-branch CI for executed results. Inspect offline browser output, filters, linked selection, exports, zoom, RTL/narrow screen and print; record separately which actually ran. A valid renderer does not establish biological or experimental validity.

@@ -1,0 +1,71 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Biotechnology Feasibility",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [],
+  "analyses": [
+    {
+      "schema": "arf-report-section/1",
+      "title": "Cost scenarios",
+      "status": "SYNTHETIC / NOT VALIDATED",
+      "kind": "predictions",
+      "provenance": {
+        "source": "Authored synthetic engineering fixture; not a real study"
+      },
+      "components": [
+        {
+          "type": "table",
+          "title": "Scenario assumptions",
+          "data": {
+            "rows": [
+              {
+                "id": "A",
+                "cost": 12.0,
+                "currency": "USD",
+                "status": "estimate"
+              },
+              {
+                "id": "B",
+                "cost": null,
+                "currency": "USD",
+                "status": "quotation unavailable"
+              }
+            ]
+          },
+          "selection_group": "options"
+        },
+        {
+          "type": "matrix",
+          "title": "Estimated costs",
+          "data": {
+            "rows": [
+              "A",
+              "B"
+            ],
+            "columns": [
+              "Consumables",
+              "Assembly"
+            ],
+            "values": [
+              [
+                12,
+                5
+              ],
+              [
+                null,
+                7
+              ]
+            ],
+            "units": "USD; synthetic estimates"
+          },
+          "selection_group": "options"
+        }
+      ],
+      "limitations": [
+        "No measured production costs or validated product performance."
+      ]
+    }
+  ]
+}

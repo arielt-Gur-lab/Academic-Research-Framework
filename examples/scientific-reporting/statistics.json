@@ -1,0 +1,107 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Statistics",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [],
+  "analyses": [
+    {
+      "schema": "arf-report-section/1",
+      "title": "Replicates and supplied model output",
+      "status": "SYNTHETIC / NOT VALIDATED",
+      "kind": "observations",
+      "provenance": {
+        "source": "Authored synthetic engineering fixture; not a real study"
+      },
+      "components": [
+        {
+          "type": "scatter",
+          "title": "Replicate observations",
+          "data": {
+            "x_label": "Dose (mg/L)",
+            "y_label": "Response (AU)",
+            "rows": [
+              {
+                "id": "001",
+                "x": 0,
+                "y": 1.1
+              },
+              {
+                "id": "002",
+                "x": 1,
+                "y": 2.1
+              },
+              {
+                "id": "003",
+                "x": 2,
+                "y": null
+              }
+            ]
+          },
+          "selection_group": "replicates"
+        },
+        {
+          "type": "line",
+          "title": "Supplied trajectory",
+          "data": {
+            "x_label": "Time (h)",
+            "y_label": "Response (AU)",
+            "rows": [
+              {
+                "id": "001",
+                "x": 0,
+                "y": 1.1
+              },
+              {
+                "id": "002",
+                "x": 1,
+                "y": 2.1
+              },
+              {
+                "id": "003",
+                "x": 2,
+                "y": null
+              },
+              {
+                "id": "004",
+                "x": 3,
+                "y": 2.8
+              }
+            ]
+          },
+          "selection_group": "replicates"
+        },
+        {
+          "type": "interval",
+          "title": "Supplied effects and bounds",
+          "data": {
+            "x_label": "Group index (unitless)",
+            "y_label": "Effect (AU)",
+            "interval_definition": "Authored synthetic bounds, not calculated confidence intervals",
+            "rows": [
+              {
+                "id": "001",
+                "x": 1,
+                "y": 1.2,
+                "low": 0.4,
+                "high": 2.0
+              },
+              {
+                "id": "002",
+                "x": 2,
+                "y": 0.8,
+                "low": -0.3,
+                "high": 1.9
+              }
+            ]
+          },
+          "selection_group": "replicates"
+        }
+      ],
+      "limitations": [
+        "Model values and bounds are synthetic; no statistical inference."
+      ]
+    }
+  ]
+}

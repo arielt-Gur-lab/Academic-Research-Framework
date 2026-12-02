@@ -1,0 +1,47 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Research Progress",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [],
+  "analyses": [
+    {
+      "schema": "arf-report-section/1",
+      "title": "Milestone plan",
+      "status": "SYNTHETIC / NOT VALIDATED",
+      "kind": "interpretation",
+      "provenance": {
+        "source": "Authored synthetic engineering fixture; not a real study"
+      },
+      "components": [
+        {
+          "type": "timeline",
+          "title": "Supplied milestone dates",
+          "data": {
+            "units": "days from project start",
+            "rows": [
+              {
+                "id": "T1",
+                "label": "DNA extraction",
+                "start": 0,
+                "end": 4,
+                "status": "planned"
+              },
+              {
+                "id": "T2",
+                "label": "PCR",
+                "start": 4,
+                "end": 8,
+                "status": "blocked"
+              }
+            ]
+          }
+        }
+      ],
+      "limitations": [
+        "No inferred completion percentage."
+      ]
+    }
+  ]
+}

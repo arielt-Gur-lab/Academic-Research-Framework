@@ -1,0 +1,163 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Fungicide Variants",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [],
+  "analyses": [
+    {
+      "framework_version": "0.3.0",
+      "operation": "variant",
+      "input_sha256": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1",
+      "parameters": {
+        "reference_id": "synthetic-cds-001",
+        "reference_sequence": "ATGGCTTTT",
+        "sample_id": "001",
+        "position": 6,
+        "reference_allele": "T",
+        "alternate_allele": "C",
+        "cds_start": 1,
+        "strand": "+",
+        "genetic_code": 1
+      },
+      "result": {
+        "status": "VALID",
+        "findings": [],
+        "consequence": "synonymous",
+        "codon_number": 2,
+        "reference_codon": "GCT",
+        "alternate_codon": "GCC",
+        "reference_amino_acid": "A",
+        "alternate_amino_acid": "A",
+        "sample_id": "001",
+        "reference_id": "synthetic-cds-001",
+        "reference_sha256": "3a6cabb2b555a9afd6b098edf1b8d9cc33f2a12597d582b27bcd34d58dbae04d",
+        "position": 6,
+        "cds_start": 1,
+        "cds_end": 9,
+        "strand": "+",
+        "genetic_code": 1,
+        "coordinates": "1-based inclusive on supplied reference",
+        "limitation": "Consequence only; no phenotype, resistance or pathogenicity inference. Contiguous CDS and SNVs only."
+      },
+      "result_sha256": "19a7d133a4996d87950d440f0c25b25d3633eeeeaf10a47371a8702721d79ce0",
+      "human_review": "pending"
+    },
+    {
+      "schema": "arf-report-section/1",
+      "title": "Isolate comparison",
+      "status": "SYNTHETIC / NOT VALIDATED",
+      "kind": "observations",
+      "provenance": {
+        "source": "Authored synthetic engineering fixture; not a real study"
+      },
+      "components": [
+        {
+          "type": "table",
+          "title": "Isolate calls",
+          "data": {
+            "rows": [
+              {
+                "id": "001",
+                "reference": "REF.1",
+                "allele": "A",
+                "year": 2025
+              },
+              {
+                "id": "002",
+                "reference": "REF.1",
+                "allele": null,
+                "year": 2026
+              }
+            ]
+          },
+          "selection_group": "isolates"
+        },
+        {
+          "type": "matrix",
+          "title": "Variant indicators",
+          "data": {
+            "rows": [
+              "001",
+              "002"
+            ],
+            "columns": [
+              "Position 1",
+              "Position 2"
+            ],
+            "values": [
+              [
+                0,
+                1
+              ],
+              [
+                null,
+                0
+              ]
+            ],
+            "units": "binary call"
+          },
+          "selection_group": "isolates"
+        },
+        {
+          "type": "matrix",
+          "title": "Coverage gaps",
+          "data": {
+            "rows": [
+              "001",
+              "002"
+            ],
+            "columns": [
+              "Position 1",
+              "Position 2"
+            ],
+            "values": [
+              [
+                0,
+                1
+              ],
+              [
+                null,
+                0
+              ]
+            ],
+            "units": "binary call",
+            "mode": "missing"
+          },
+          "selection_group": "isolates"
+        },
+        {
+          "type": "tree",
+          "title": "Synthetic supplied topology",
+          "data": {
+            "source": "Authored topology fixture; not inferred",
+            "nodes": [
+              {
+                "id": "root",
+                "parent": null,
+                "label": "Root"
+              },
+              {
+                "id": "001",
+                "parent": "root",
+                "label": "001",
+                "length": 0.1
+              },
+              {
+                "id": "002",
+                "parent": "root",
+                "label": "002",
+                "length": 0.2
+              }
+            ]
+          },
+          "selection_group": "isolates"
+        }
+      ],
+      "limitations": [
+        "No phenotypic resistance or phylogeny inferred."
+      ]
+    }
+  ]
+}

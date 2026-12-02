@@ -259,11 +259,11 @@
     },
     {
       "name": "interactive-scientific-reporting",
-      "description": "Present executed research results and evidence in an offline interactive HTML report when comparisons, coordinate inspection or evidence navigation add practical value.",
+      "description": "Compose reusable, evidence-linked scientific reports from validated native results and supplied presentation components; choose HTML only when inspection and comparison add value.",
       "version": "0.3.0",
       "priority": "P1",
       "path": ".agents/skills/interactive-scientific-reporting/SKILL.md",
-      "sha256": "468bb1dbcc088f6647952a559b52c5481823c6e7978f301c14fb58e9f1baefdb",
+      "sha256": "8663681b3a7738383a5cae651535f7c464f72e5c26e7b9fea195359b7b697bc6",
       "provenance": "original-arf",
       "decision": "DEVELOP",
       "implementation": "scientific procedure; external tools may be required",

@@ -1,0 +1,225 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Primer Assay</title><style>:root{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#243347;background:#f3f5f7;--line:#dce3ea;--muted:#536579;--accent:#176c72}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:40px auto;padding:0 28px}h1{font-size:2.4rem;line-height:1.2;letter-spacing:-.035em;margin:.35em 0 .6em}h2{font-size:1.4rem;margin:.2em 0 .8em}p{max-width:85ch}section,.report-header{background:white;border:1px solid var(--line);border-radius:8px;padding:28px;margin-bottom:24px}.report-header{border-top:5px solid var(--accent)}.eyebrow{font-size:.76rem;font-weight:650;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0}.status{display:inline-block;padding:4px 10px;margin:0 0 16px;border:1px solid #b6cbd1;background:#edf4f5;font:650 .8rem ui-monospace,monospace;border-radius:4px}.notice,.synthetic{padding:12px 16px;border-inline-start:4px solid #b77921;background:#fff7e7;font-size:.92rem}.synthetic{font-weight:650}.findings{color:#8c3f1d}.actions{display:flex;gap:10px;flex-wrap:wrap}button,input{font:inherit}button{cursor:pointer;color:var(--accent);background:#f5f9f9;border:1px solid #bdced2;border-radius:4px;padding:7px 12px}button:hover{background:#e7f0f0}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3372a5;outline-offset:2px}.table-block{margin:20px 0}.filter{display:inline-flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted);max-width:100%;flex-wrap:wrap}.filter input{border:1px solid #bfcbd5;border-radius:4px;padding:7px 10px;width:230px;max-width:100%}.row-count{font-size:.8rem;color:var(--muted);margin-inline-start:14px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px;text-align:start}caption{text-align:start;font-weight:650;color:#344c61;padding:7px 0}th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top;overflow-wrap:anywhere;min-width:80px}th{background:#f0f4f7;white-space:nowrap;text-align:start}th button{border:0;background:none;color:#243347;padding:0;text-align:start;font-weight:650}tbody tr:nth-child(even){background:#fafbfd}td{max-width:440px}.missing,.empty{color:#775c36;font-style:italic}details{border-top:1px solid var(--line);padding:12px 0;margin-top:12px}summary{cursor:pointer;font-weight:600;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.77rem;background:#f6f8fa;padding:16px;max-height:400px;overflow:auto}figure{margin:20px 0}svg{display:block;width:100%;height:auto;min-width:450px;background:#fbfcfd;border:1px solid var(--line);border-radius:4px;color:var(--accent)}svg text{font:13px system-ui;fill:#344c61}.small{font-size:10px}.axis{stroke:#a6b6c5;stroke-width:2}.feature,circle{fill:#277e83}figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}.codon{font-size:1.7rem}.codon code{background:#edf4f5;padding:5px 12px}.codon span{font-size:.95rem;color:var(--muted);margin-inline-start:12px}.alignment>div{display:flex;white-space:nowrap}.alignment strong{flex:0 0 160px;font:12px ui-monospace,monospace;padding:4px}.alignment code{display:flex}.base,.coordinates span{display:inline-block;text-align:center;width:32px;flex:0 0 32px;font:13px/26px ui-monospace,monospace}.base-A{background:#e5f1e5}.base-C{background:#e4edf8}.base-G{background:#fff2ce}.base-T{background:#f8e4e4}.base-other{background:#eee}.variable{text-decoration:underline;text-decoration-thickness:2px;font-weight:700}.coordinates span{font-size:10px}footer{font-size:.8rem;color:var(--muted);padding:0 0 40px}html[dir=rtl] .scroll table{direction:rtl}html[dir=rtl] svg{direction:ltr}@media(max-width:650px){main{margin:15px auto;padding:0 12px}section,.report-header{padding:18px}h1{font-size:1.8rem}th,td{padding:8px}.row-count{display:block;margin:6px 0}}@media print{@page{size:A4;margin:14mm}:root{font-size:10pt;background:white;color:black}main{max-width:none;margin:0;padding:0}section,.report-header{border:0;border-radius:0;padding:0;margin:0 0 18pt}h1{font-size:23pt}h2{font-size:15pt;break-after:avoid}.actions,.filter,.row-count{display:none!important}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}th,td{min-width:0;padding:5pt;white-space:normal!important;word-break:break-word}thead{display:table-header-group}tr{break-inside:avoid}tr[hidden]{display:table-row!important}pre{max-height:none;overflow:visible;font-size:7pt}details::details-content{content-visibility:visible}details{break-inside:auto}svg{min-width:0;max-height:240mm}figure{break-inside:avoid}.alignment>div{white-space:normal}.alignment code{flex-wrap:wrap}.alignment strong{flex-basis:90px}.base,.coordinates span{width:20px;flex-basis:20px}a{color:black}footer{padding-bottom:0}}
+
+figure{overflow-x:auto}
+/* Scientific identifiers are indivisible; intrinsic column widths grow with their contents. */
+table{table-layout:auto}
+th,td,pre{overflow-wrap:normal;word-break:normal;hyphens:none}
+td{max-width:none}
+.word,td a{white-space:nowrap}
+@media print{
+  figure{overflow:visible}
+  table{table-layout:auto;zoom:var(--print-scale,1)}
+  th,td{word-break:normal;overflow-wrap:normal}
+}
+
+
+/* Shared scientific components, not framework dashboard assets. */
+.report-nav{background:white;border:1px solid var(--line);border-radius:6px;padding:18px 28px;margin-bottom:24px}
+.report-nav ol{display:flex;flex-wrap:wrap;column-gap:32px;padding-inline-start:24px;margin:0}
+.report-nav a{color:var(--accent)}
+.scientific-component{border-top:1px solid var(--line);padding-top:16px;margin-top:24px}
+.scientific-component h3{font-size:1.08rem;margin:0 0 12px}
+.column-filters details{margin:8px 0;padding:8px 0;border-top:0;font-size:.8rem}
+.column-filters label{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin:6px 12px 6px 0}
+.column-filters input{width:130px;max-width:100%;padding:4px;border:1px solid #bfcbd5;border-radius:4px}
+.csv-export{font-size:.8rem;margin-inline-start:12px}
+.figure-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:.8rem}
+.figure-tools label{display:flex;align-items:center;gap:5px}
+.plot-scroll{direction:ltr;overflow:auto;max-height:740px}
+.component-figure svg{border:1px solid var(--line);background:#fff;min-width:620px}
+.component-legend{font-size:.8rem;display:flex;gap:10px;flex-wrap:wrap}
+.component-legend i{display:inline-block;width:10px;height:10px;margin-inline-end:5px}
+.scientific-matrix td{text-align:center;white-space:normal}
+.matrix-missing{background:#f2f2f2;color:#615d54;border:1px dashed #b1aaa0}
+.matrix-present,.matrix-level-1{background:#e1efed;color:#243347}
+.matrix-level-0{background:#f5faf9;color:#243347}
+.matrix-level-2{background:#a9d0cc;color:#183d42}
+.matrix-level-3{background:#4e9798;color:#081f27}
+.matrix-level-4{background:#176c72;color:white}
+[data-selection-group] [data-record-id]{cursor:pointer}
+[data-record-id]:focus-visible{outline:3px solid #3372a5;outline-offset:2px}
+tr.selected,td.selected{outline:2px solid #b25300;outline-offset:-2px;background:#fff1d9!important}
+tr.selected td{background:#fff1d9!important}
+.selection-status{font-size:.85rem;color:var(--muted)}
+@media print{.report-nav,.column-filters,.csv-export,.figure-tools,.selection-status{display:none!important}.plot-scroll{max-height:none;overflow:visible}.component-figure svg{width:100%!important;min-width:0}.scientific-component{break-inside:auto}tr.selected,td.selected{outline:none}}
+</style></head><body><main><header class="report-header"><p class="eyebrow">ARF · Scientific research output</p><h1>Primer Assay</h1><p class="synthetic">SYNTHETIC DEMONSTRATION DATA · Not evidence about real samples, publications or assays.</p><p>Human scientific review pending. Analysis status describes the bounded check; it does not certify biological validity.</p><div class="actions"><button id="print" type="button">Print report</button><button id="reset" type="button">Reset filters</button><button id="download" type="button">Download report JSON</button></div></header><section><h2>Findings at a glance</h2><div class="table-block" data-export="{&quot;columns&quot;: [&quot;analysis&quot;, &quot;status&quot;, &quot;evidence_kind&quot;, &quot;human_review&quot;], &quot;rows&quot;: [[&quot;Pcr&quot;, &quot;PREDICTED_PRODUCTS&quot;, &quot;deterministic check / prediction; see limitations&quot;, &quot;pending&quot;], [&quot;Synthetic primer map&quot;, &quot;SYNTHETIC / NOT VALIDATED&quot;, &quot;predictions&quot;, &quot;pending&quot;]]}"><label class="filter">Filter Analysis status <input type="search" placeholder="Search all columns" /></label><span class="row-count" aria-live="polite"></span><button class="csv-export" type="button" data-csv-export>Download all rows CSV</button><div class="column-filters"></div><div class="scroll"><table><caption>Analysis status</caption><thead><tr><th scope="col"><button type="button" data-sort="0">analysis<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="1">status<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="2">evidence kind<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="3">human review<span aria-hidden="true"> ↕</span></button></th></tr></thead><tbody><tr><td><span class="word">Pcr</span></td><td><span class="word">PREDICTED_PRODUCTS</span></td><td><span class="word">deterministic</span> <span class="word">check</span> <span class="word">/</span> <span class="word">prediction;</span> <span class="word">see</span> <span class="word">limitations</span></td><td><span class="word">pending</span></td></tr><tr><td><span class="word">Synthetic</span> <span class="word">primer</span> <span class="word">map</span></td><td><span class="word">SYNTHETIC</span> <span class="word">/</span> <span class="word">NOT</span> <span class="word">VALIDATED</span></td><td><span class="word">predictions</span></td><td><span class="word">pending</span></td></tr></tbody></table></div></div></section><nav class="report-nav" aria-label="Report sections"><h2>Report sections</h2><ol><li><a href="#analysis-1">Pcr</a></li><li><a href="#analysis-2">Synthetic primer map</a></li></ol></nav><section id="analysis-1"><header><p class="eyebrow">deterministic check / prediction; see limitations</p><h2>01 · Pcr</h2><p class="status">PREDICTED_PRODUCTS</p></header><figure><svg viewBox="0 0 900 94" role="img" aria-label="Predicted amplicons"><line x1="170" x2="870" y1="28" y2="28" class="axis"/><text x="170" y="18">1</text><text x="870" y="18" text-anchor="end">9</text><text x="4" y="55">Amplicon 1</text><rect x="170.000" y="43" width="700.000" height="13" class="feature"><title>Amplicon 1: 1–9; +</title></rect><text x="170.000" y="69" class="small">1–9 +</text></svg><figcaption>Predicted amplicons · 1-based inclusive coordinates</figcaption></figure><div class="table-block" data-export="{&quot;columns&quot;: [&quot;start&quot;, &quot;end&quot;, &quot;strand&quot;, &quot;length&quot;, &quot;sequence&quot;, &quot;ambiguous&quot;], &quot;rows&quot;: [[1, 9, &quot;+&quot;, 9, &quot;AAAGGGCCC&quot;, false]]}"><label class="filter">Filter Predicted amplicons <input type="search" placeholder="Search all columns" /></label><span class="row-count" aria-live="polite"></span><button class="csv-export" type="button" data-csv-export>Download all rows CSV</button><div class="column-filters"></div><div class="scroll"><table><caption>Predicted amplicons</caption><thead><tr><th scope="col"><button type="button" data-sort="0">start<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="1">end<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="2">strand<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="3">length<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="4">sequence<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="5">ambiguous<span aria-hidden="true"> ↕</span></button></th></tr></thead><tbody><tr><td><span class="word">1</span></td><td><span class="word">9</span></td><td><span class="word">+</span></td><td><span class="word">9</span></td><td><span class="word">AAAGGGCCC</span></td><td><span class="word">False</span></td></tr></tbody></table></div></div><div class="table-block" data-export="{&quot;columns&quot;: [&quot;field&quot;, &quot;value&quot;], &quot;rows&quot;: [[&quot;forward_primer&quot;, &quot;AAA&quot;], [&quot;reverse_primer&quot;, &quot;GGG&quot;], [&quot;min_product_length&quot;, 1], [&quot;max_product_length&quot;, 100]]}"><label class="filter">Filter Supplied primer parameters (unsupplied defaults are described in analysis methods) <input type="search" placeholder="Search all columns" /></label><span class="row-count" aria-live="polite"></span><button class="csv-export" type="button" data-csv-export>Download all rows CSV</button><div class="column-filters"></div><div class="scroll"><table><caption>Supplied primer parameters (unsupplied defaults are described in analysis methods)</caption><thead><tr><th scope="col"><button type="button" data-sort="0">field<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="1">value<span aria-hidden="true"> ↕</span></button></th></tr></thead><tbody><tr><td><span class="word">forward_primer</span></td><td><span class="word">AAA</span></td></tr><tr><td><span class="word">reverse_primer</span></td><td><span class="word">GGG</span></td></tr><tr><td><span class="word">min_product_length</span></td><td><span class="word">1</span></td></tr><tr><td><span class="word">max_product_length</span></td><td><span class="word">100</span></td></tr></tbody></table></div></div><div class="table-block" data-export="{&quot;columns&quot;: [&quot;field&quot;, &quot;value&quot;], &quot;rows&quot;: [[&quot;limitation&quot;, &quot;Linear local templates; zero incompatible bases, IUPAC-compatible possible matches, inward non-overlapping primers, both orientations. No mismatches, thermodynamics, genome-wide specificity or experimental validation.&quot;]]}"><label class="filter">Filter Analysis results and limitations <input type="search" placeholder="Search all columns" /></label><span class="row-count" aria-live="polite"></span><button class="csv-export" type="button" data-csv-export>Download all rows CSV</button><div class="column-filters"></div><div class="scroll"><table><caption>Analysis results and limitations</caption><thead><tr><th scope="col"><button type="button" data-sort="0">field<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="1">value<span aria-hidden="true"> ↕</span></button></th></tr></thead><tbody><tr><td><span class="word">limitation</span></td><td><span class="word">Linear</span> <span class="word">local</span> <span class="word">templates;</span> <span class="word">zero</span> <span class="word">incompatible</span> <span class="word">bases,</span> <span class="word">IUPAC-compatible</span> <span class="word">possible</span> <span class="word">matches,</span> <span class="word">inward</span> <span class="word">non-overlapping</span> <span class="word">primers,</span> <span class="word">both</span> <span class="word">orientations.</span> <span class="word">No</span> <span class="word">mismatches,</span> <span class="word">thermodynamics,</span> <span class="word">genome-wide</span> <span class="word">specificity</span> <span class="word">or</span> <span class="word">experimental</span> <span class="word">validation.</span></td></tr></tbody></table></div></div><details><summary>Complete structured result</summary><pre dir="ltr">{
+  &quot;status&quot;: &quot;PREDICTED_PRODUCTS&quot;,
+  &quot;findings&quot;: [],
+  &quot;products&quot;: [
+    {
+      &quot;start&quot;: 1,
+      &quot;end&quot;: 9,
+      &quot;strand&quot;: &quot;+&quot;,
+      &quot;length&quot;: 9,
+      &quot;sequence&quot;: &quot;AAAGGGCCC&quot;,
+      &quot;ambiguous&quot;: false
+    }
+  ],
+  &quot;limitation&quot;: &quot;Linear local templates; zero incompatible bases, IUPAC-compatible possible matches, inward non-overlapping primers, both orientations. No mismatches, thermodynamics, genome-wide specificity or experimental validation.&quot;
+}</pre></details><details><summary>Methods, parameters and provenance</summary><pre dir="ltr">{
+  &quot;framework_version&quot;: &quot;0.3.0&quot;,
+  &quot;operation&quot;: &quot;pcr&quot;,
+  &quot;input_sha256&quot;: &quot;709b7db12222949369b64db39cc66651c58674da190eeb4183dbe90e694094ce&quot;,
+  &quot;parameters&quot;: {
+    &quot;sequence&quot;: &quot;AAAGGGCCC&quot;,
+    &quot;forward_primer&quot;: &quot;AAA&quot;,
+    &quot;reverse_primer&quot;: &quot;GGG&quot;,
+    &quot;min_product_length&quot;: 1,
+    &quot;max_product_length&quot;: 100
+  },
+  &quot;result_sha256&quot;: &quot;194ec40d46c5575ea39b491303af3dd2ac7841e250de0f00ebf4d7d44afa6f60&quot;,
+  &quot;human_review&quot;: &quot;pending&quot;
+}</pre></details></section><section id="analysis-2"><header><p class="eyebrow">predictions</p><h2>02 · Synthetic primer map</h2><p class="status">SYNTHETIC / NOT VALIDATED</p></header><div class="scientific-component"><h3>Supplied candidate features</h3><figure class="component-figure"><div class="figure-tools"><button type="button" data-svg-export>Download SVG</button><label>Zoom <input type="range" data-zoom min="100" max="400" step="25" value="100"></label><button type="button" data-zoom-reset>Reset zoom</button></div><div class="plot-scroll scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 135" role="img" aria-label="SYNTHETIC.1 · 1-based inclusive; bp" dir="ltr"><style>text{font:13px system-ui;fill:#344c61}.plot-axis{stroke:#788b9c;fill:none}.plot-mark{fill:#176c72;stroke:#176c72}.plot-line{fill:none;stroke-width:1.8}.trace-A{stroke:#247a39}.trace-C{stroke:#235da7}.trace-G{stroke:#333}.trace-T{stroke:#b13e37}.selected{stroke:#b25300!important;stroke-width:3!important}</style><line class="plot-axis" x1="150.0000" y1="28.0000" x2="855.0000" y2="28.0000"/><text x="150.0000" y="18.0000" text-anchor="start">1</text><text x="855.0000" y="18.0000" text-anchor="end">120</text><text x="5.0000" y="54.0000" text-anchor="start">Forward candidate</text><rect x="203.3193" y="43" width="112.5630" height="14" class="plot-mark" data-record-id="F" tabindex="0"><title>Forward candidate: 10–29 +</title></rect><text x="203.3193" y="69.0000" text-anchor="start">10–29 +</text><text x="5.0000" y="84.0000" text-anchor="start">Reverse candidate</text><rect x="677.2689" y="73" width="112.5630" height="14" class="plot-mark" data-record-id="R" tabindex="0"><title>Reverse candidate: 90–109 -</title></rect><text x="677.2689" y="99.0000" text-anchor="start">90–109 -</text></svg></div><figcaption>SYNTHETIC.1 · 1-based inclusive; bp</figcaption></figure><details open><summary>Underlying records</summary><div class="table-block" data-export="{&quot;columns&quot;: [&quot;id&quot;, &quot;label&quot;, &quot;start&quot;, &quot;end&quot;, &quot;strand&quot;], &quot;rows&quot;: [[&quot;F&quot;, &quot;Forward candidate&quot;, 10, 29, &quot;+&quot;], [&quot;R&quot;, &quot;Reverse candidate&quot;, 90, 109, &quot;-&quot;]]}"><label class="filter">Filter Exact supplied records <input type="search" placeholder="Search all columns" /></label><span class="row-count" aria-live="polite"></span><button class="csv-export" type="button" data-csv-export>Download all rows CSV</button><div class="column-filters"></div><div class="scroll"><table><caption>Exact supplied records</caption><thead><tr><th scope="col"><button type="button" data-sort="0">id<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="1">label<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="2">start<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="3">end<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="4">strand<span aria-hidden="true"> ↕</span></button></th></tr></thead><tbody><tr data-record-id="F"><td><span class="word">F</span></td><td><span class="word">Forward</span> <span class="word">candidate</span></td><td><span class="word">10</span></td><td><span class="word">29</span></td><td><span class="word">+</span></td></tr><tr data-record-id="R"><td><span class="word">R</span></td><td><span class="word">Reverse</span> <span class="word">candidate</span></td><td><span class="word">90</span></td><td><span class="word">109</span></td><td><span class="word">-</span></td></tr></tbody></table></div></div></details></div><p class="notice">Not experimentally verified; local matching is not genome-wide specificity.</p><details><summary>Methods and provenance (supplied, not independently verified)</summary><pre dir="ltr">{
+  &quot;source&quot;: &quot;Authored synthetic engineering fixture; not a real study&quot;
+}</pre></details></section><footer>Offline report · All records are included when printing, including filtered rows and methods. Original scientific artifacts must be retained alongside this report.</footer></main><script type="application/json" id="report-data">{"schema": "arf-scientific-report/1", "title": "Primer Assay", "synthetic": true, "language": "en", "human_review": "pending", "sources": [], "analyses": [{"framework_version": "0.3.0", "operation": "pcr", "input_sha256": "709b7db12222949369b64db39cc66651c58674da190eeb4183dbe90e694094ce", "parameters": {"sequence": "AAAGGGCCC", "forward_primer": "AAA", "reverse_primer": "GGG", "min_product_length": 1, "max_product_length": 100}, "result": {"status": "PREDICTED_PRODUCTS", "findings": [], "products": [{"start": 1, "end": 9, "strand": "+", "length": 9, "sequence": "AAAGGGCCC", "ambiguous": false}], "limitation": "Linear local templates; zero incompatible bases, IUPAC-compatible possible matches, inward non-overlapping primers, both orientations. No mismatches, thermodynamics, genome-wide specificity or experimental validation."}, "result_sha256": "194ec40d46c5575ea39b491303af3dd2ac7841e250de0f00ebf4d7d44afa6f60", "human_review": "pending"}, {"schema": "arf-report-section/1", "title": "Synthetic primer map", "status": "SYNTHETIC / NOT VALIDATED", "kind": "predictions", "provenance": {"source": "Authored synthetic engineering fixture; not a real study"}, "components": [{"type": "features", "title": "Supplied candidate features", "data": {"length": 120, "reference_id": "SYNTHETIC.1", "coordinates": "1-based-inclusive", "units": "bp", "rows": [{"id": "F", "label": "Forward candidate", "start": 10, "end": 29, "strand": "+"}, {"id": "R", "label": "Reverse candidate", "start": 90, "end": 109, "strand": "-"}]}}], "limitations": ["Not experimentally verified; local matching is not genome-wide specificity."]}]}</script><script>'use strict';
+const blocks = [...document.querySelectorAll('.table-block')];
+function count(block) {
+  const rows = [...block.querySelectorAll('tbody tr')];
+  block.querySelector('.row-count').textContent = `${rows.filter(r => !r.hidden).length} / ${rows.length} records`;
+}
+for (const block of blocks) {
+  const input = block.querySelector('input');
+  input.addEventListener('input', () => {
+    const term = input.value.toLocaleLowerCase();
+    for (const row of block.querySelectorAll('tbody tr')) row.hidden = !row.textContent.toLocaleLowerCase().includes(term);
+    count(block);
+  });
+  for (const button of block.querySelectorAll('[data-sort]')) button.addEventListener('click', () => {
+    const col = Number(button.dataset.sort), th = button.closest('th');
+    const asc = th.getAttribute('aria-sort') !== 'ascending';
+    for (const other of block.querySelectorAll('th')) other.removeAttribute('aria-sort');
+    th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+    const body = block.querySelector('tbody');
+    const rows = [...body.rows];
+    rows.sort((a,b) => {
+      const x = a.cells[col].textContent, y = b.cells[col].textContent;
+      const numeric = /^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i;
+      const order = numeric.test(x) && numeric.test(y) ? Number(x)-Number(y) : x.localeCompare(y, undefined, {numeric:true});
+      return (asc ? 1 : -1) * order;
+    });
+    body.append(...rows);
+  });
+  count(block);
+}
+document.querySelector('#reset').addEventListener('click', () => {
+  for (const block of blocks) { const input = block.querySelector('input'); input.value = ''; input.dispatchEvent(new Event('input')); }
+});
+let openBeforePrint;
+window.addEventListener('beforeprint', () => {
+  openBeforePrint = [...document.querySelectorAll('details')].map(el => [el,el.open]);
+  for (const [el] of openBeforePrint) el.open = true;
+  for (const table of document.querySelectorAll('table')) {
+    table.style.removeProperty('--print-scale');
+    // A4 with 14 mm margins: scale wide tables together; never split an identifier.
+    const available = Math.min(table.parentElement.clientWidth, 182 * 96 / 25.4);
+    const width = Math.max(table.getBoundingClientRect().width, table.scrollWidth);
+    table.style.setProperty('--print-scale', Math.min(1, available / width));
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const [el,open] of openBeforePrint || []) el.open = open;
+  for (const table of document.querySelectorAll('table')) table.style.removeProperty('--print-scale');
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+document.querySelector('#download').addEventListener('click', () => {
+  const blob = new Blob([document.querySelector('#report-data').textContent], {type:'application/json'});
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = 'scientific-report.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+
+// Shared component interactions; source records are never modified.
+function saveLocal(data, type, filename) {
+  const url = URL.createObjectURL(new Blob([data], {type}));
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function csvField(value) {
+  let s = value === null ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+  // Spreadsheet-formula defense applies to text only. JSON retains the exact original.
+  if (typeof value === 'string' && (/^\s*[=+\-@]/.test(s) || /^[\t\r\n]/.test(s))) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+for (const block of blocks) {
+  const search = block.querySelector('input[type=search]');
+  const filters = block.querySelector('.column-filters');
+  const raw = JSON.parse(block.dataset.export);
+  const detail = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = 'Filter individual columns';
+  detail.append(summary);
+  const inputs = raw.columns.map((column, i) => {
+    const label = document.createElement('label');
+    label.textContent = column.replaceAll('_',' ') + ' ';
+    const input = document.createElement('input');
+    input.type = 'search'; input.placeholder = 'Contains…';
+    input.addEventListener('input', apply);
+    label.append(input); detail.append(label);
+    return input;
+  });
+  filters.append(detail);
+  function apply() {
+    const term = search.value.toLocaleLowerCase();
+    const terms = inputs.map(el => el.value.toLocaleLowerCase());
+    for (const row of block.querySelectorAll('tbody tr')) {
+      row.hidden = !row.textContent.toLocaleLowerCase().includes(term) ||
+        terms.some((t, i) => t && !row.cells[i].textContent.toLocaleLowerCase().includes(t));
+    }
+    count(block);
+  }
+  search.addEventListener('input', apply);
+  document.querySelector('#reset').addEventListener('click', () => {
+    inputs.forEach(input => input.value = ''); apply();
+  });
+  block.querySelector('[data-csv-export]').addEventListener('click', () => {
+    const csv = [raw.columns, ...raw.rows].map(row => row.map(csvField).join(',')).join('\r\n') + '\r\n';
+    saveLocal(csv, 'text/csv;charset=utf-8', 'scientific-records.csv');
+  });
+}
+const linked = [...document.querySelectorAll('[data-selection-group]')];
+const selectionStatus = document.createElement('p');
+selectionStatus.setAttribute('aria-live','polite');
+selectionStatus.className = 'selection-status';
+if (linked.length) document.querySelector('.actions').after(selectionStatus);
+function clearSelection() {
+  for (const c of linked) for (const mark of c.querySelectorAll('[data-record-id]')) mark.classList.remove('selected');
+  selectionStatus.textContent = '';
+}
+for (const component of linked) {
+  for (const mark of component.querySelectorAll('[data-record-id]')) mark.tabIndex = 0;
+  function select(event) {
+    const mark = event.target.closest('[data-record-id]');
+    if (!mark || !component.contains(mark)) return;
+    if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+    if (event.target.closest('a,button,input')) return;
+    if (event.type === 'keydown') event.preventDefault();
+    const id = mark.dataset.recordId, group = component.dataset.selectionGroup;
+    clearSelection();
+    let count = 0;
+    for (const other of linked) {
+      if (other.dataset.selectionGroup !== group) continue;
+      for (const node of other.querySelectorAll('[data-record-id]')) {
+        if (node.dataset.recordId === id) { node.classList.add('selected'); count++; }
+      }
+    }
+    selectionStatus.textContent = 'Selected ' + id + ' · ' + count + ' matching marks in ' + group + ' (filters unchanged)';
+  }
+  component.addEventListener('click', select);
+  component.addEventListener('keydown', select);
+}
+document.querySelector('#reset').addEventListener('click', clearSelection);
+for (const figure of document.querySelectorAll('.component-figure')) {
+  const svg = figure.querySelector('svg'), zoom = figure.querySelector('[data-zoom]');
+  function setZoom() { svg.style.width = zoom.value + '%'; }
+  zoom.addEventListener('input', setZoom);
+  figure.querySelector('[data-zoom-reset]').addEventListener('click', () => { zoom.value = '100'; setZoom(); });
+  document.querySelector('#reset').addEventListener('click', () => { zoom.value = '100'; setZoom(); });
+  figure.querySelector('[data-svg-export]').addEventListener('click', () => {
+    const clone = svg.cloneNode(true);
+    clone.style.removeProperty('width');
+    clone.querySelectorAll('.selected').forEach(node => node.classList.remove('selected'));
+    saveLocal(new XMLSerializer().serializeToString(clone), 'image/svg+xml', 'scientific-figure.svg');
+  });
+}
+</script></body></html>
