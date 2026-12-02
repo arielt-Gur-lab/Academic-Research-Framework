@@ -3,8 +3,8 @@
   "cases": [
     {
       "id": "literature",
-      "title": "Literature: reconcile a corrected study and conflicting evidence",
-      "question": "Does the supplied evidence justify recommending a treatment for field use?",
+      "title": "Urban transport | Reconciling evidence on reduced bus fares",
+      "question": "Do three evaluations justify a permanent citywide fare reduction to improve access to employment?",
       "skills": [
         "critical-paper-reading",
         "claim-evidence-mapping",
@@ -12,105 +12,168 @@
       ],
       "inputs": [
         {
-          "source": "S1 — original abstract",
-          "evidence": "Reported 40% lower disease and p < 0.05 across 24 leaves; described allocation as randomized."
+          "source": "L1 — policy brief, six-month pilot",
+          "evidence": "Bus boardings rose 18% relative to the previous year in three districts. The same period included a 12% increase in scheduled bus service. No comparison districts were analyzed."
         },
         {
-          "source": "S1-C — correction",
-          "evidence": "The 24 leaves came from one treated and one control plot. Allocation was not randomized. The significance claim was withdrawn."
+          "source": "L2 — evaluation report, Table 2",
+          "evidence": "Eight intervention and eight comparison districts. Estimated change in weekly trips per resident: +0.6 (95% CI 0.1 to 1.1); employment was not measured. Pre-intervention trends are not supplied."
         },
         {
-          "source": "S2 — independent synthetic study",
-          "evidence": "Four randomized plots per group. Estimated reduction 8%; 95% confidence interval -12% to 28%. No equivalence margin specified."
+          "source": "L2-C — subsequent correction",
+          "evidence": "The intervention estimate is unchanged, but two comparison districts introduced discounted fares during follow-up. The authors withdraw their causal interpretation."
+        },
+        {
+          "source": "L3 — randomized voucher trial, Results",
+          "evidence": "Among 420 eligible jobseekers, employment at six months was 3 percentage points higher with vouchers (95% CI -5 to +11); voucher take-up was 61%. This was an offer-of-voucher estimate, not a citywide policy estimate."
+        },
+        {
+          "source": "L4 — municipal survey",
+          "evidence": "Among 310 respondents who already use buses, 58% cite fare cost as a barrier. People who do not use buses were not sampled."
+        },
+        {
+          "source": "Decision brief",
+          "evidence": "Council seeks evidence on employment access and affordability, not ridership alone. A permanent policy would compete with investment in service frequency; no comparative cost data are supplied."
         }
       ],
       "findings": [
         {
-          "finding": "The correction supersedes the original inference.",
-          "basis": "S1-C",
-          "consequence": "Treat plot, not leaf, as the independent unit; S1 cannot separate treatment from plot effects."
+          "finding": "Ridership growth does not isolate the fare effect.",
+          "basis": "L1; service expansion coincided with the pilot.",
+          "consequence": "Retain the 18% descriptive change; do not interpret it as causal."
         },
         {
-          "finding": "S2 leaves substantial uncertainty.",
-          "basis": "S2",
-          "consequence": "The interval allows lower or higher disease; it establishes neither efficacy nor equivalence."
+          "finding": "The corrected comparison no longer represents a clean untreated counterfactual.",
+          "basis": "L2 and L2-C",
+          "consequence": "Use the corrected report; request rollout dates and pre-trends before attempting a revised comparison."
+        },
+        {
+          "finding": "The employment endpoint remains uncertain and targets a different intervention.",
+          "basis": "L3",
+          "consequence": "The offer of a voucher is not equivalent to universal fare reduction; the interval includes harm and benefit."
+        },
+        {
+          "finding": "The survey identifies a reported barrier but cannot estimate unmet demand across residents.",
+          "basis": "L4",
+          "consequence": "Do not extrapolate the 58% to all residents."
+        },
+        {
+          "finding": "No supplied record compares affordability and service-frequency investment on common outcomes.",
+          "basis": "Decision brief; L1–L4",
+          "consequence": "Do not pool unlike endpoints or recommend a permanent policy on a cost-effectiveness basis."
         }
       ],
-      "deliverable": "The supplied evidence does not justify a field-use recommendation. S1’s correction withdraws the significance claim and reveals one plot per condition, preventing treatment effects from being separated from plot effects (S1-C). The independent study estimates an 8% reduction, but its 95% interval spans -12% to 28% (S2). This leaves both benefit and harm compatible with the supplied summary. It does not prove that the treatment is ineffective. A decision requires replicated field evidence, original methods and a predefined threshold for a useful effect.",
+      "deliverable": "The evidence supports continued evaluation of affordable fares, not a permanent citywide employment-access claim. The pilot documents increased boardings but coincided with added service (L1). The corrected district comparison retains an uncertain observational contrast but loses its clean comparison group (L2, L2-C). The voucher trial provides the most direct employment evidence for eligible jobseekers, with an imprecise offer-of-voucher effect (L3). Commission a bounded comparison of fare support versus service improvements using employment access, trip frequency and cost per participant as separate outcomes. Preserve affordability as a policy objective independent of whether an employment effect is demonstrated.",
       "next_actions": [
         {
           "priority": "1",
-          "action": "Obtain full methods, plot-level observations and the correction record.",
-          "completion": "Source identity and experimental units verified."
+          "action": "Request the corrected district-level dataset, fare rollout dates and service schedules.",
+          "completion": "Identify untreated comparison periods and whether pre-trends can be assessed."
         },
         {
           "priority": "2",
-          "action": "Plan adequately replicated field testing with a prespecified meaningful effect.",
-          "completion": "Design and analysis reviewed before data collection."
+          "action": "Extract trial eligibility, outcome definition, attrition and voucher take-up from the full report.",
+          "completion": "Define which population and intervention the employment estimate represents."
+        },
+        {
+          "priority": "3",
+          "action": "Specify a comparative pilot with common outcomes and cost accounting.",
+          "completion": "Decision criteria agreed before evaluation; no pooled effect claimed from incompatible endpoints."
         }
       ],
       "limits": [
-        "All sources are fictional, supplied excerpts; no DOI lookup or literature search was performed.",
-        "This is an authored reasoning walkthrough, not a recorded independent agent evaluation."
+        "All records are fictional excerpts, not real publications or municipal data. No citation lookup, full-text verification, causal reanalysis or economic model was executed.",
+        "Authored walkthrough; independent agent execution and domain review have not occurred."
       ]
     },
     {
       "id": "design",
-      "title": "Experimental design: repair pseudoreplication before collecting more data",
-      "question": "Can 12 leaves from each of two plants establish a treatment effect?",
+      "title": "Education | Designing a classroom intervention under scheduling constraints",
+      "question": "Can a reading-support intervention be evaluated across 12 classrooms without confounding treatment with school, teacher or assessment timing?",
       "skills": [
         "experimental-design-review",
         "statistical-assumption-validation"
       ],
       "inputs": [
         {
-          "source": "Draft protocol",
-          "evidence": "One treated plant and one control plant; 12 leaves measured per plant; analyze 24 leaves as independent observations."
+          "source": "D1 — research aim",
+          "evidence": "Estimate the effect of eight weeks of supplementary reading instruction on a prespecified standardized reading score, compared with usual teaching."
         },
         {
-          "source": "Available resources",
-          "evidence": "16 plants in four greenhouse shelf blocks; treatment is applied to whole plants; no variance or target effect is supplied."
+          "source": "D2 — recruitment",
+          "evidence": "Three schools, four eligible classes per school, approximately 24 pupils per class. Each class has a different teacher. Intervention is delivered to the entire class."
+        },
+        {
+          "source": "D3 — proposed allocation",
+          "evidence": "School A starts now (four intervention classes); schools B and C provide eight control classes. Investigators plan a pupil-level t-test."
+        },
+        {
+          "source": "D4 — timetable",
+          "evidence": "All three schools can start in the same two-week window. Each can host two intervention classes and two usual-teaching classes. One coach can support at most six classes."
+        },
+        {
+          "source": "D5 — pilot records",
+          "evidence": "Pupil reading scores vary by class; the pilot has only two classes and provides no credible intraclass correlation estimate. Schools use different routine reading assessments."
+        },
+        {
+          "source": "D6 — follow-up",
+          "evidence": "Transfers and absences are expected. The intervention teachers cannot be blinded; an external assessor can score a common test without allocation labels."
         }
       ],
       "findings": [
         {
-          "finding": "The plant is the experimental unit.",
-          "basis": "Treatment assigned per plant",
-          "consequence": "The original design has n=1 per condition. More leaves cannot repair missing biological replication."
+          "finding": "The draft allocation aliases treatment with school.",
+          "basis": "D2–D4",
+          "consequence": "Randomize two of four classes within each school, subject to consent and logistics."
         },
         {
-          "finding": "Shelf position may confound growth.",
-          "basis": "Four shelf blocks",
-          "consequence": "Randomize treatment within each block and retain block identities."
+          "finding": "Class, not pupil, is the randomized unit.",
+          "basis": "D1–D3",
+          "consequence": "A pupil-level independent t-test is unsuitable. Twelve clusters, rather than 288 independent pupils, govern much of the precision."
         },
         {
-          "finding": "Precision is not yet established.",
-          "basis": "No variance or meaningful effect specified",
-          "consequence": "Sixteen plants describe feasibility, not a demonstrated adequate sample size."
+          "finding": "Teacher effects remain possible even after randomization.",
+          "basis": "D2; one teacher per class",
+          "consequence": "Randomization balances teacher factors in expectation, not necessarily in this small sample. Collect baseline class measures; do not claim separate teacher and class effects."
+        },
+        {
+          "finding": "Routine scores are not necessarily comparable across schools.",
+          "basis": "D5–D6",
+          "consequence": "Use the same baseline and follow-up instrument and comparable timing; blind scoring."
+        },
+        {
+          "finding": "Power and missing-data sensitivity are unresolved.",
+          "basis": "D5–D6",
+          "consequence": "Assess precision across plausible intraclass correlations and attrition rates before deciding whether this is a confirmatory study or a pilot."
         }
       ],
-      "deliverable": "Use four blocks of four plants. Within each block, randomly assign two plants to treatment and two to control, giving eight plants per condition. Predefine the primary outcome and measurement time; standardize leaf selection and blind measurement where feasible. Preserve plant IDs and treat leaves as subsamples. Analyze plant summaries with block adjustment, or use a prespecified hierarchical model that respects leaf nesting. Assess sample-size adequacy using justified effect and variance assumptions before committing the study.",
+      "deliverable": "Allocate six intervention and six usual-teaching classes, with two of each per school. Record the randomization procedure before allocation and baseline testing before exposure. Use a common reading assessment at baseline and eight weeks, aligned to each class's start date. Specify an intention-to-treat contrast based on assigned class; account for school blocking and classroom clustering, with small-sample inference appropriate to only 12 clusters. Record missing outcomes, reasons and intervention exposure; use a prespecified sensitivity analysis rather than silently deleting absent pupils. If plausible precision is inadequate, frame the study as a feasibility pilot or recruit additional classes rather than treating more pupils within the same classes as independent replication.",
       "next_actions": [
         {
           "priority": "1",
-          "action": "Define the primary outcome, meaningful effect and exclusion criteria.",
-          "completion": "Written protocol fixed before observing outcomes."
+          "action": "Confirm school agreements, common assessment, consent and allocation feasibility.",
+          "completion": "All 12 classes registered before randomization; coach capacity confirmed."
         },
         {
           "priority": "2",
-          "action": "Estimate variance from relevant prior data or a pilot and review power/precision.",
-          "completion": "Documented calculation; revise plant count if necessary."
+          "action": "Compare precision under plausible class correlation, baseline adjustment and missingness assumptions.",
+          "completion": "Document a meaningful effect and a justified pilot/confirmatory decision; no power value invented."
+        },
+        {
+          "priority": "3",
+          "action": "Freeze allocation, scoring, analysis and missing-outcome procedures.",
+          "completion": "Protocol reviewed before treatment; assessment timing and classroom IDs retained."
         }
       ],
       "limits": [
-        "No numerical statistical test, power calculation or experiment was run.",
-        "The redesigned study is a teaching example requiring domain and feasibility review."
+        "Synthetic protocol and resource records; no participants were recruited, randomized or assessed.",
+        "No power calculation, statistical model or independent methodological review was executed. Ethics and school approvals remain prerequisites."
       ]
     },
     {
       "id": "writing",
-      "title": "Scientific writing: replace an overclaim with traceable interpretation",
-      "question": "How should a results paragraph change when the evidence supports less than the draft claims?",
+      "title": "Environmental science | Revising a heat-mitigation manuscript",
+      "question": "How should a manuscript distinguish measured surface cooling, uncertain air-temperature changes and unmeasured health benefits?",
       "skills": [
         "academic-writing-improvement",
         "manuscript-review",
@@ -118,57 +181,79 @@
       ],
       "inputs": [
         {
-          "source": "Draft paragraph",
-          "evidence": "Our compound prevents grapevine infection in the field. The treatments were equally effective because their difference was not significant. This confirms a practical solution."
+          "source": "W1 — draft abstract",
+          "evidence": "Tree canopy reduced neighborhood heat by 4.2 degrees and protected residents from heat-related illness. Cooling was equally effective in all neighborhoods."
         },
         {
-          "source": "E1 — supplied observation",
-          "evidence": "Colony diameter was measured on agar; no plant infection or field experiment was performed."
+          "source": "W2 — Methods, sampling",
+          "evidence": "Observational comparison of 24 shaded and 24 unshaded street segments on six clear summer afternoons; paired by neighborhood, not randomized. Surface temperature measured by infrared instrument; air temperature at 1.5 m."
         },
         {
-          "source": "E2 — supplied summary",
-          "evidence": "Difference 3 response units; 95% CI -5 to 11; p=0.42; no prespecified equivalence margin."
+          "source": "W3 — Results, surface temperature",
+          "evidence": "Shaded minus unshaded surface temperature: -4.2 °C (95% CI -5.6 to -2.8). The supplied interval uses a model accounting for repeated segment observations."
+        },
+        {
+          "source": "W4 — Results, air temperature",
+          "evidence": "Shaded minus unshaded air temperature: -0.4 °C (95% CI -1.1 to +0.3). Same measurement periods; no nighttime data."
+        },
+        {
+          "source": "W5 — supplement",
+          "evidence": "Neighborhood interaction p=0.31; no equivalence bounds or neighborhood-specific precision estimates supplied. Shaded segments also differed in pavement material."
+        },
+        {
+          "source": "W6 — study scope",
+          "evidence": "No personal exposure, health records or intervention cost data were collected."
         }
       ],
       "findings": [
         {
-          "finding": "Field prevention exceeds the measured endpoint.",
-          "basis": "E1",
-          "consequence": "Replace field efficacy with the agar-assay scope."
+          "finding": "The strongest result concerns surface temperature, not general neighborhood heat.",
+          "basis": "W2–W4",
+          "consequence": "Name the endpoint and sampling period; report the air-temperature estimate separately."
         },
         {
-          "finding": "Nonsignificance is not equivalence.",
-          "basis": "E2",
-          "consequence": "Report uncertainty rather than equal effectiveness."
+          "finding": "An observational comparison does not isolate a causal canopy effect.",
+          "basis": "W2, W5",
+          "consequence": "Describe an association and acknowledge residual confounding by pavement."
         },
         {
-          "finding": "Practical readiness was not evaluated.",
-          "basis": "E1 and E2",
-          "consequence": "Remove the deployment claim and name the missing validation."
+          "finding": "A nonsignificant interaction does not demonstrate uniform cooling.",
+          "basis": "W5",
+          "consequence": "Remove the equivalence claim; report that heterogeneity remains insufficiently characterized."
+        },
+        {
+          "finding": "Health protection is unmeasured.",
+          "basis": "W6",
+          "consequence": "Remove the health-effect conclusion from the abstract and discussion; distinguish motivation from findings."
         }
       ],
-      "deliverable": "The assay examined colony diameter on agar and did not test plant infection or field efficacy (E1). The estimated difference between treatments was 3 response units (95% CI -5 to 11; p=0.42), leaving differences in either direction compatible with the reported interval (E2). These results do not establish equivalence, which would require justified equivalence bounds and an appropriate analysis. Plant-level efficacy and practical use remain to be evaluated.",
+      "deliverable": "Across 48 street segments observed on six clear summer afternoons, shaded segments had lower surface temperatures than unshaded segments (difference -4.2 °C, 95% CI -5.6 to -2.8). The estimated air-temperature difference at 1.5 m was -0.4 °C (95% CI -1.1 to +0.3). These observational comparisons do not isolate the effect of canopy from differences in pavement and other site characteristics. The available interaction analysis does not establish comparable cooling across neighborhoods. Personal heat exposure, nighttime cooling and health outcomes were not evaluated.",
       "next_actions": [
         {
           "priority": "1",
-          "action": "Verify the endpoint, units and interval against the original analysis.",
-          "completion": "Each quantitative statement traces to an inspected source."
+          "action": "Reconcile abstract, figures and results against W2–W5.",
+          "completion": "Every numerical claim identifies its endpoint, units, comparison and uncertainty."
         },
         {
           "priority": "2",
-          "action": "Align the abstract, discussion and title with the same scope.",
-          "completion": "No field-efficacy or equivalence claim remains unsupported."
+          "action": "Inspect original model specification and segment-level data, including pavement and repeated measures.",
+          "completion": "Model assumptions and intervals verified or explicitly unresolved."
+        },
+        {
+          "priority": "3",
+          "action": "Restrict the discussion to the measured scope; identify design needed for causal or health claims.",
+          "completion": "No unmeasured effect is presented as an observed result."
         }
       ],
       "limits": [
-        "E1 and E2 are synthetic teaching records, not real citations.",
-        "The revision is authored demonstration text; no manuscript review by an independent agent occurred."
+        "All manuscript fragments and values are synthetic. No underlying dataset, model or published article was inspected.",
+        "The revised abstract is an authored example, not an independently reviewed manuscript."
       ]
     },
     {
       "id": "planning",
-      "title": "Research planning: turn incomplete findings into a defensible next experiment",
-      "question": "What should the project do next when controls fail and a deadline is approaching?",
+      "title": "Materials science | Allocating 12 tests before a research deadline",
+      "question": "Which experiments should a thermal-energy-storage materials project run next to distinguish formulation effects from processing effects and choose a candidate for further study?",
       "skills": [
         "research-progress-review",
         "research-gap-identification",
@@ -176,56 +261,95 @@
       ],
       "inputs": [
         {
-          "source": "Run A",
-          "evidence": "Expected-size bands in 6/8 field extracts; no extraction blank or inhibition control; target identity unconfirmed."
+          "source": "P1 — project objectives",
+          "evidence": "Screen phase-change composite formulations for thermal conductivity >=0.80 W/(m K), latent heat >=140 J/g and mass loss <=2% after 100 thermal cycles. These are project screening thresholds, not industry standards."
         },
         {
-          "source": "Run B",
-          "evidence": "Known positive amplified, but the no-template control also amplified."
+          "source": "P2 — formulation A, reference",
+          "evidence": "Two independently prepared batches at curing condition X: conductivity 0.62 and 0.65 W/(m K); latent heat 165 and 162 J/g. One cycling result: 1.1% mass loss."
         },
         {
-          "source": "Constraint",
-          "evidence": "One laboratory day available this week. The immediate decision is whether sample results are interpretable, not whether the assay is field-ready."
+          "source": "P3 — formulation B, low filler",
+          "evidence": "Two independent batches at X: conductivity 0.82 and 0.86; latent heat 151 and 148. No cycling result."
+        },
+        {
+          "source": "P4 — formulation C, high filler",
+          "evidence": "Two independent batches at Y: conductivity 1.01 and 1.05; latent heat 135 and 132. No cycling result."
+        },
+        {
+          "source": "P5 — formulation D, intermediate filler",
+          "evidence": "One batch at Y: conductivity 0.94; latent heat 146. No cycling result. No independent repeat."
+        },
+        {
+          "source": "P6 — process log",
+          "evidence": "Curing condition changed from X to Y between B and C. No formulation has been prepared under both conditions. Instrument check passed; batch-to-batch variability at Y is not established."
+        },
+        {
+          "source": "P7 — competing explanations",
+          "evidence": "H1: filler fraction drives the conductivity/latent-heat trade-off. H2: curing condition contributes to the observed change. Both are working hypotheses, not established mechanisms."
+        },
+        {
+          "source": "P8 — resources and deadline",
+          "evidence": "Six weeks remain. Twelve test slots total: eight fresh-batch characterization slots in weeks 1–2 (each includes conductivity and latent heat), and four 100-cycle tests in weeks 3–5. Each cycling test uses one previously characterized batch; four specimens can be run in parallel. Week 6 is reserved for analysis and writing. Material for A–D is available."
+        },
+        {
+          "source": "P9 — decision rule",
+          "evidence": "Prioritize a candidate that meets both fresh-property thresholds in two independently prepared batches at the same curing condition. Among eligible candidates prioritize the higher minimum observed conductivity; if tied, higher minimum latent heat. Then require <=2% mass loss in each of two cycling tests before calling the candidate promising for further validation."
         }
       ],
       "findings": [
         {
-          "finding": "Run B is compromised by contamination or another false-positive mechanism.",
-          "basis": "Amplified no-template control",
-          "consequence": "Resolve the failure before interpreting positives."
+          "finding": "B is the strongest existing replicated fresh-property candidate; D is promising but unreplicated.",
+          "basis": "P3, P5, P9",
+          "consequence": "B passes both thresholds in two batches; D passes in one. Neither has cycling evidence."
         },
         {
-          "finding": "Run A does not establish target identity or reliable negatives.",
-          "basis": "Missing extraction blank, inhibition assessment and identity confirmation",
-          "consequence": "Do not combine 6/8 into a prevalence or sensitivity estimate."
+          "finding": "C has higher conductivity but misses the latent-heat threshold in both batches.",
+          "basis": "P4, P9",
+          "consequence": "Do not select C solely on conductivity. Preserve it as a mechanistic comparison."
         },
         {
-          "finding": "The next decision depends on control validity.",
-          "basis": "One-day constraint",
-          "consequence": "Prioritize a controlled diagnostic run over collecting more field samples."
+          "finding": "Formulation and curing are confounded in the existing record.",
+          "basis": "P2–P7",
+          "consequence": "Measure B and D under both X and Y; comparisons within formulation and curing condition are needed."
+        },
+        {
+          "finding": "A full four-formulation by two-condition design with two batches per cell would require 16 fresh slots.",
+          "basis": "P2–P8",
+          "consequence": "The eight-slot limit forces a trade-off. Focus new characterization on B and D; do not claim the whole design space was optimized."
+        },
+        {
+          "finding": "Cycling evidence is a separate decision gate.",
+          "basis": "P8–P9",
+          "consequence": "Reserve four slots for two eligible formulation-condition combinations, two independent batches each. Do not spend them before fresh-property results are reviewed."
         }
       ],
-      "deliverable": "Spend the available day investigating the positive no-template control and repeating a small controlled batch. Include a no-template control, extraction blank, known positive and appropriate inhibition assessment. Preserve earlier runs as uninterpretable or limited records rather than deleting them. Advance to sample interpretation only after control acceptance criteria pass; confirm representative product identity using an appropriate method before making target-specific claims. Broad field sampling and product-readiness work remain downstream.",
+      "deliverable": "Use the eight fresh-batch slots for a balanced 2 × 2 comparison of B and D at X and Y, with two independent batches per cell. Randomize characterization order where feasible and retain batch, curing and instrument identifiers. Treat previous results as contextual evidence rather than silently pooling across campaigns. This design addresses the process confounding in the two leading formulations; it does not establish a full filler-dose response or molecular mechanism. Rank the newly characterized formulation-condition combinations using P9. In weeks 3–5, test two independent batches from each of the two highest-ranked eligible combinations for 100-cycle mass loss. If only one combination qualifies, use two cycling slots for it and keep the other two unallocated pending review; if none qualifies, stop candidate validation and revise the research question. A candidate that meets all three screening thresholds is promising for further validation, not field-ready or proven optimal.",
       "next_actions": [
         {
-          "priority": "1 — prerequisite",
-          "action": "Investigate contamination sources and rerun controls in a bounded diagnostic batch.",
-          "completion": "Controls meet prespecified acceptance criteria; retain failures and corrective actions."
+          "priority": "1 | Weeks 1–2 | 8 slots",
+          "action": "Prepare and characterize B-X (2), B-Y (2), D-X (2), D-Y (2).",
+          "completion": "Eight independent batch records; each has conductivity, latent heat and curing metadata."
         },
         {
-          "priority": "2 — after controls pass",
-          "action": "Confirm product identity and reassess ambiguous/negative extracts.",
-          "completion": "Identity evidence and inhibition checks support interpretation."
+          "priority": "2 | End of week 2 | gate",
+          "action": "Compare B versus D at each cure and X versus Y within each formulation; apply P9 to new batches.",
+          "completion": "Eligibility and rank documented; no mechanism asserted from screening contrasts alone."
         },
         {
-          "priority": "3 — later",
-          "action": "Define the validation design for intended use.",
-          "completion": "Sensitivity/specificity claims tied to a suitable reference and independent samples."
+          "priority": "3 | Weeks 3–5 | up to 4 slots",
+          "action": "Cycle the top two eligible combinations (two independent batches per combination). If fewer qualify, leave unused slots unallocated.",
+          "completion": "Each tested combination has two batch-specific mass-loss results; both must meet the threshold."
+        },
+        {
+          "priority": "4 | Week 6",
+          "action": "Prepare results and limitations; retain failed and incomplete batches. Compare against the original objectives.",
+          "completion": "Decision and evidence matrix complete; distinguish screening, process comparison and remaining validation."
         }
       ],
       "limits": [
-        "The run records are fictional. No experiment, diagnostic validation or external tracker update occurred.",
-        "The plan is an illustrative decision aid, not laboratory certification."
+        "All formulations, measurements, thresholds and resources are fictional but internally specified. No material was prepared or characterized.",
+        "The allocation is a justified feasible plan, not the result of numerical optimization, a power analysis or independent agent execution. Two batches per cell provide limited precision; domain review of feasibility and thresholds remains pending."
       ]
     }
   ]
