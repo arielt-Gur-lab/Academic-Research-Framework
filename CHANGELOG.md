@@ -7,10 +7,21 @@
 - Render the evidence-flow diagram offline as SVG with an accessible text equivalent.
 - Add typed machine handoff contracts while preserving readable human reports and historical ledger semantics.
 - Clarify proportional execution and reporting; retain standalone skill safeguards and human scientific review.
-- Consolidate navigation, preserve catalog/bookmark compatibility, and improve keyboard focus and narrow-screen layout.
+- Consolidate navigation, retain direct catalog links, and improve keyboard focus and narrow-screen layout.
 - Add harder behavioral scenarios without claiming unperformed evaluations or baseline superiority.
 - Publish through GitHub Pages and regenerate versioned Codex, Claude and ChatGPT distributions.
 - See reports/release-0.3.0.md for actual verification and limitations.
+
+- Added five reusable local SVG assets to the Overview, with responsive placement and generation checks.
+
+- Simplified ChatGPT/Claude onboarding to a repository-or-files entry point and one setup prompt;
+  moved manual project setup and persistence details to dedicated documentation.
+
+- Moved detailed biotechnology/Consensus usage out of the main README into dedicated documentation.
+
+- Added the dashboard Agents catalog with search, workflow/review filters, role details,
+  assigned-skill links and links back from the Skills catalog. Existing registry bookmarks
+  now open the catalog. Added coverage and link regression checks.
 
 ## 0.2.0 — 2026-12-02
 

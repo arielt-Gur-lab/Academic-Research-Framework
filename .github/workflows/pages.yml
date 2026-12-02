@@ -16,8 +16,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: python tools/export.py
+      - run: python tools/validate.py
+      - run: python -m unittest discover -s tests -v
+      - run: python benchmarks/run.py
       - run: python tools/build_dashboard.py
-      - run: python -m unittest discover -s tests -p test_dashboard.py -v
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dashboard

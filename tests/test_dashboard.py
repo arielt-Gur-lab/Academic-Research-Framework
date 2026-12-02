@@ -1,8 +1,10 @@
 """Regressions for the human-facing catalog and its canonical relationships."""
+import hashlib
 import json
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
@@ -125,7 +127,7 @@ class DashboardContract(unittest.TestCase):
 
     def test_mermaid_is_rendered_offline_with_accessible_edges(self):
         import hashlib
-        name = 'read-' + hashlib.sha256(b'documentation/architecture.md').hexdigest()[:16] + '.html'
+        name = 'architecture.html'
         body = self.output[name].decode()
         self.assertIn('<svg', body)
         self.assertIn('Read diagram as text', body)
@@ -136,6 +138,45 @@ class DashboardContract(unittest.TestCase):
         for invalid in ('flowchart LR\nA[a] --> B[b]', 'flowchart TD\nA[a] --> B[b]\nB --> A'):
             with self.assertRaises(ValueError):
                 dashboard.flowchart_html(invalid)
+
+    def test_overview_assets_are_local_and_generated_from_canonical_sources(self):
+        for name in ('skills', 'agents', 'workflows', 'operations', 'sequence-alignment'):
+            filename = 'assets/' + name + '.svg'
+            self.assertIn(filename, self.pages['index.html'].links)
+            self.assertEqual(self.output[filename], (ROOT / 'tools/dashboard_assets' / (name + '.svg')).read_bytes())
+        self.assertEqual(self.output['index.html'].count(b'class="arf-stat-icon"'), 4)
+        self.assertEqual(self.output['index.html'].count(b'class="arf-sequence-art"'), 1)
+
+    def test_readable_routes_and_no_legacy_aliases(self):
+        self.assertIn('architecture.html', self.output)
+        self.assertIn('tools.html', self.output)
+        self.assertIn('user-guide.html', self.output)
+        self.assertFalse(any(name.startswith('read-') for name in self.output))
+        self.assertEqual(dashboard.page_name('.agents/skills/doi-validation/SKILL.md'), 'skill-doi-validation.html')
+        self.assertEqual(dashboard.page_name('agents/portable-definitions/evidence-validator.md'), 'agent-evidence-validator.html')
+
+    def test_obsolete_managed_page_cleanup(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / 'dashboard'
+            folder.mkdir()
+            old_name = 'read-0123456789abcdef.html'
+            old = folder / old_name
+            old.write_bytes(b'old generated page')
+            (folder / 'personal.html').write_text('keep')
+            manifest = folder / 'manifest.json'
+            manifest.write_text(json.dumps({'outputs': {old_name: hashlib.sha256(old.read_bytes()).hexdigest()}}))
+            outputs = {'index.html': b'new', 'manifest.json': b'{"outputs": {}}'}
+            with patch.object(dashboard, 'render', return_value=outputs):
+                self.assertIn(old_name, dashboard.build(root, check=True))
+                old.write_bytes(b'manually modified')
+                with self.assertRaisesRegex(ValueError, 'Modified obsolete'):
+                    dashboard.build(root)
+                self.assertFalse((folder / 'index.html').exists())
+                old.write_bytes(b'old generated page')
+                self.assertEqual(dashboard.build(root), [])
+            self.assertFalse(old.exists())
+            self.assertTrue((folder / 'personal.html').exists())
 
     def test_generation_is_byte_reproducible(self):
         self.assertEqual(self.output, dashboard.render())

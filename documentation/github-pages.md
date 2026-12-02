@@ -18,7 +18,7 @@ full repository are not published by this workflow. Do not place private data in
 sources or validation reports consumed by the dashboard builder. Repository/organization
 policy may require an administrator to enable Pages or approve the environment.
 
-The workflow is manual so a local rebuild never publishes changes. A prepared workflow is
+The workflow deploys reviewed pushes to main and also supports manual dispatch. A local rebuild never publishes changes. A prepared workflow is
 not proof of a live deployment. Hosting permissions and the resulting URL must be verified
 in GitHub before advertising the dashboard as publicly available.
 

@@ -18,3 +18,11 @@
 @media(max-width:700px) { .secondary-nav { width: 100%; margin: 4px 8px; } .flow-node { grid-template-columns: 1fr; } .node-output { grid-column: 1; grid-row: auto; border-left: 0; padding-left: 0; } }
 
 .flow-figure{margin:24px 0}.diagram-scroll{overflow-x:auto}.evidence-flow{display:block;width:100%;min-width:650px;max-height:none}.flow-figure figcaption{margin:10px 0;font-weight:600}
+
+/* Overview illustrations: local, reusable SVG assets. */
+.page-overview .stats > div > strong {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.page-overview .arf-stat-icon {display:block;width:24px;height:24px;flex:0 0 24px}
+.page-overview .arf-feature-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.page-overview .arf-feature-heading h2 {margin:0;min-width:0}
+.page-overview .arf-sequence-art {display:block;width:96px;height:64px;flex:0 0 auto;max-width:30%;object-fit:contain}
+@media(max-width:400px){.page-overview .arf-sequence-art{width:72px;height:48px}.page-overview .arf-feature-heading{gap:8px}}

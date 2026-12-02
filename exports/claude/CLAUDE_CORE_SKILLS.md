@@ -1,5 +1,5 @@
 ARF version: 0.3.0
-Canonical SHA-256: 7ec6aeb8ddbbf3409e8ffd4dbbcf0583c421f36f2e701c0afd8147042e1de984
+Canonical SHA-256: f68eb6d803ff964939dc954bbe393780bbda0e691bbaddb4b046431154ee63f2
 Generated snapshot; no automatic synchronization.
 
 # Complete portable skill library
