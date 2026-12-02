@@ -472,7 +472,7 @@ def showcase(d, src):
     name = 'demo-identifiers'
     title = 'Survey research: check participant IDs before merging records'
     inputs = {'identifier_column': 'participant_id',
-              'csv': 'participant_id,site,score\\n001,A,18\\n01,A,21\\n002,B,19\\n007,B,16\\n007,C,22\\n,C,17\\n009 ,C,20\\n010,A,23\\n'.replace('\\n', '\n')}
+              'csv': 'participant_id,site,score\n001,A,18\n01,A,21\n002,B,19\n007,B,16\n007,C,22\n,C,17\n009 ,C,20\n010,A,23\n'}
     raw = json.dumps(inputs, ensure_ascii=False, indent=2) + '\n'
     envelope = analyze('sample-ids', inputs)
     section = {'schema':'arf-report-section/1', 'title':'Interpretation and next decision',
