@@ -27,6 +27,8 @@ The reporting guidance below applies only when a human presentation is needed.
 
 ## Reporting contract
 
+Contribute replicate rows with units, scatter/line/interval data and supplied model diagnostics, including missingness and explicit interval definitions. Preserve analysis code, model output and datasets; presentation must not fit, pool, remove outliers or estimate bounds.
+
 Apply the format choices of the assigned skills. Use `interactive-scientific-reporting` for substantive comparative findings and contribute to one integrated task report rather than creating a report per role. Retain the original scientific artifacts and JSON/CSV evidence, distinguish observed, predicted, interpreted and unverified findings, and carry source locators and unresolved limitations into the handoff. Verify rendered values against source results; if file creation or viewing is unavailable, provide the available native/Markdown output and state that HTML generation or visual verification was not performed.
 
 ## Assigned skills
