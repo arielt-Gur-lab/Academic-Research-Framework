@@ -139,6 +139,19 @@ class DashboardContract(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dashboard.flowchart_html(invalid)
 
+    def test_standalone_identifier_example_is_computed(self):
+        from arf import analyze
+        inputs = json.loads(self.output['demo-identifiers-input.json'])
+        doc = json.loads(self.output['demo-identifiers.json'])
+        self.assertTrue(doc['synthetic'])
+        self.assertEqual(doc['analyses'][0], analyze('sample-ids', inputs))
+        result = doc['analyses'][0]['result']
+        self.assertEqual(result['status'], 'INVALID')
+        self.assertEqual(set(result['findings']), {'MISSING_SAMPLE_ID',
+                         'DUPLICATE_SAMPLE_ID', 'IDENTIFIER_WHITESPACE'})
+        self.assertEqual(result['sample_ids'][:2], ['001', '01'])
+        self.assertIn('demo-identifiers.html', self.pages['showcase.html'].links)
+
     def test_skill_first_navigation_and_permanent_inventory(self):
         overview = self.output['index.html'].decode()
         self.assertIn('href="skills.html">Browse the skill library', overview)
