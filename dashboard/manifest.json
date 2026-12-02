@@ -88,7 +88,7 @@
     "reports/release-test-results.json": "5d52a58d3f02a364b5fe50e5add6766a347617a9e2329dd36841f8f43dbb53bf",
     "reports/upstream-audit.md": "5af6552ef175d64d06a1498d51ab83d0aa9407d614ccf5b325247defc91a062f",
     "tools/arf.py": "44d5eaaf66a472dc1b49b869b161ac6034814fc903e8f4d4367428023948e582",
-    "tools/build_dashboard.py": "acdd1902cdc799e0688800dfebbe5d590953739e7f5bc5539d8433d2e745eead",
+    "tools/build_dashboard.py": "c3fa473bd62be51bbe5b9a4e88e4ce18cbdf01ed8803e32aebf3f63297b753a5",
     "tools/dashboard_assets/agents.svg": "b8d3c4cfdc2069c62507ca7ac2b40ce9a102ce17cd406d804e0f988d9c15f866",
     "tools/dashboard_assets/catalog.css": "688a6a5eb3d8c2e2bc7ef02b84299d267ab9a76a1f9d9933fa632f904bc1938a",
     "tools/dashboard_assets/dashboard.css": "d5f5544c598224aaa33821a4c6eae3cc8fa9cedf7526447e3b3ef565e87cd0bd",

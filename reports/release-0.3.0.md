@@ -16,6 +16,9 @@ routes with guarded obsolete-output cleanup).
 - Merge checks: no unresolved conflict markers; canonical sources regenerated after merging.
 - Credential-pattern scan before integration: no matches across 568 candidate files.
 
+The first Linux/Python 3.11 CI run stopped on a dashboard f-string using syntax accepted
+by Python 3.12. The expression was moved outside the f-string; rerun evidence is pending.
+
 ## Scientific and testing limits
 
 Literature, design, writing and planning examples are authored synthetic walkthroughs,
