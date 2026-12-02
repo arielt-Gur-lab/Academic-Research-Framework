@@ -9,6 +9,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 from arf import canonical, digest, load_json
+from report_contracts import validate_component
+from report_components import render_component
 
 ASSETS = Path(__file__).with_name("report_assets")
 SCHEMA = "arf-scientific-report/1"
@@ -37,10 +39,15 @@ def table(rows, caption, columns=None):
         if key == 'doi' and isinstance(value,str) and value.startswith('10.') and '/' in value:
             return f'<a href="https://doi.org/{quote(value,safe="/")}" target="_blank" rel="noopener noreferrer">{esc(value)}</a>'
         return display(value)
-    body = ''.join('<tr>' + ''.join(f'<td>{cell(k,row.get(k))}</td>' for k in columns) + '</tr>' for row in rows)
-    return (f'<div class="table-block"><label class="filter">Filter {esc(caption)} '
+    def row_markup(row):
+        rid = row.get('id')
+        identity = f' data-record-id="{esc(rid)}"' if isinstance(rid, str) else ''
+        return f'<tr{identity}>' + ''.join(f'<td>{cell(k,row.get(k))}</td>' for k in columns) + '</tr>'
+    body = ''.join(row_markup(row) for row in rows)
+    export = esc(json.dumps({'columns':columns,'rows':[[row.get(k) for k in columns] for row in rows]},ensure_ascii=False,allow_nan=False))
+    return (f'<div class="table-block" data-export="{export}"><label class="filter">Filter {esc(caption)} '
             '<input type="search" placeholder="Search all columns" /></label>'
-            '<span class="row-count" aria-live="polite"></span><div class="scroll">'
+            '<span class="row-count" aria-live="polite"></span><button class="csv-export" type="button" data-csv-export>Download all rows CSV</button><div class="column-filters"></div><div class="scroll">'
             f'<table><caption>{esc(caption)}</caption><thead><tr>{headings}</tr></thead><tbody>{body}</tbody></table></div></div>')
 
 
@@ -168,6 +175,11 @@ def validate_envelope(value):
         for key in ('notes','limitations'):
             if not isinstance(value.get(key,[]),list) or any(not isinstance(x,str) for x in value.get(key,[])):
                 raise ValueError(f'{key} must be a list of strings')
+        components = value.get('components', [])
+        if not isinstance(components, list):
+            raise ValueError('components must be a list')
+        for component in components:
+            validate_component(component)
         canonical(value)
         return
     if not isinstance(value.get('parameters'),dict) or not isinstance(value.get('result'),dict) or not isinstance(value.get('operation'),str):
@@ -198,6 +210,7 @@ def build_report(envelopes, title='Scientific research report', synthetic=False,
         if external:
             content = ''.join(f'<p>{esc(n)}</p>' for n in e.get('notes',[]))
             content += ''.join(table(t['rows'],t.get('caption','Supplied records'),t.get('columns')) for t in e.get('tables',[]))
+            content += ''.join(render_component(c, table) for c in e.get('components', []))
             content += ''.join(f'<p class="notice">{esc(n)}</p>' for n in e.get('limitations',[]))
             content += details(e['provenance'],'Methods and provenance (supplied, not independently verified)')
         else:
@@ -206,6 +219,7 @@ def build_report(envelopes, title='Scientific research report', synthetic=False,
             content += native_view(e)
             content += details({k:v for k,v in e.items() if k!='result'}, 'Methods, parameters and provenance')
         sections.append(f'<section id="analysis-{i}"><header><p class="eyebrow">{esc(kind)}</p><h2>{i:02d} · {esc(name)}</h2><p class="status">{esc(status)}</p></header>{content}</section>')
+    navigation = '<nav class="report-nav" aria-label="Report sections"><h2>Report sections</h2><ol>' + ''.join(f'<li><a href="#analysis-{i}">{esc(item["analysis"])}</a></li>' for i,item in enumerate(overview,1)) + '</ol></nav>'
     raw = json.dumps(document,ensure_ascii=False,allow_nan=False).replace('&','\\u0026').replace('<','\\u003c').replace('>','\\u003e')
     css = (ASSETS/'report.css').read_text(encoding='utf-8')
     js = (ASSETS/'report.js').read_text(encoding='utf-8')
@@ -216,7 +230,7 @@ def build_report(envelopes, title='Scientific research report', synthetic=False,
             f'<title>{esc(title)}</title><style>{css}</style></head><body><main><header class="report-header"><p class="eyebrow">ARF · Scientific research output</p>'
             f'<h1>{esc(title)}</h1>{notice}<p>Human scientific review pending. Analysis status describes the bounded check; it does not certify biological validity.</p>'
             '<div class="actions"><button id="print" type="button">Print report</button><button id="reset" type="button">Reset filters</button><button id="download" type="button">Download report JSON</button></div></header>'
-            '<section><h2>Findings at a glance</h2>'+table(overview,'Analysis status')+'</section>'+''.join(sections)+
+            '<section><h2>Findings at a glance</h2>'+table(overview,'Analysis status')+'</section>'+navigation+''.join(sections)+
             '<footer>Offline report · All records are included when printing, including filtered rows and methods. Original scientific artifacts must be retained alongside this report.</footer></main>'
             f'<script type="application/json" id="report-data">{raw}</script><script>{js}</script></body></html>')
     return page, document
