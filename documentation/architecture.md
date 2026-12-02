@@ -4,7 +4,7 @@
 
 The [content audience policy](../references/content-audiences.md) defines two distinct purposes. Use contracted data for automation and handoffs; use readable narrative or interactive reports for people. Create separate source-linked artifacts when both are needed. New workflow runs validate declared output contracts; old ledger snapshots retain their original semantics. A report JSON companion is a presentation bundle, not a replacement for the domain data contract.
 
-ARF is a repository-scoped research assistant framework. Its scientific decisions remain reviewable by a researcher; passing a software test does not make a biological conclusion true. This document defines the architecture and boundaries. The release and benchmark reports establish which parts were actually executed.
+ARF is primarily a repository-scoped skill library for scientific and academic work. A skill can be discovered, read and applied independently of any agent or workflow. Local tools support specific operations; agents group skills by responsibility, and workflows are optional coordination for tasks with genuine handoffs. These additions do not define the minimum execution path. ARF does not autonomously discover scientific findings or certify novelty. Scientific decisions remain reviewable by a researcher; passing a software test does not make a scientific conclusion true. The release and benchmark reports establish which parts were actually executed.
 
 ## Components and source of truth
 
