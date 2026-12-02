@@ -53,3 +53,99 @@ document.querySelector('#download').addEventListener('click', () => {
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = 'scientific-report.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
+
+
+// Shared component interactions; source records are never modified.
+function saveLocal(data, type, filename) {
+  const url = URL.createObjectURL(new Blob([data], {type}));
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function csvField(value) {
+  let s = value === null ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+  // Spreadsheet-formula defense applies to text only. JSON retains the exact original.
+  if (typeof value === 'string' && (/^\s*[=+\-@]/.test(s) || /^[\t\r\n]/.test(s))) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+for (const block of blocks) {
+  const search = block.querySelector('input[type=search]');
+  const filters = block.querySelector('.column-filters');
+  const raw = JSON.parse(block.dataset.export);
+  const detail = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = 'Filter individual columns';
+  detail.append(summary);
+  const inputs = raw.columns.map((column, i) => {
+    const label = document.createElement('label');
+    label.textContent = column.replaceAll('_',' ') + ' ';
+    const input = document.createElement('input');
+    input.type = 'search'; input.placeholder = 'Contains…';
+    input.addEventListener('input', apply);
+    label.append(input); detail.append(label);
+    return input;
+  });
+  filters.append(detail);
+  function apply() {
+    const term = search.value.toLocaleLowerCase();
+    const terms = inputs.map(el => el.value.toLocaleLowerCase());
+    for (const row of block.querySelectorAll('tbody tr')) {
+      row.hidden = !row.textContent.toLocaleLowerCase().includes(term) ||
+        terms.some((t, i) => t && !row.cells[i].textContent.toLocaleLowerCase().includes(t));
+    }
+    count(block);
+  }
+  search.addEventListener('input', apply);
+  document.querySelector('#reset').addEventListener('click', () => {
+    inputs.forEach(input => input.value = ''); apply();
+  });
+  block.querySelector('[data-csv-export]').addEventListener('click', () => {
+    const csv = [raw.columns, ...raw.rows].map(row => row.map(csvField).join(',')).join('\r\n') + '\r\n';
+    saveLocal(csv, 'text/csv;charset=utf-8', 'scientific-records.csv');
+  });
+}
+const linked = [...document.querySelectorAll('[data-selection-group]')];
+const selectionStatus = document.createElement('p');
+selectionStatus.setAttribute('aria-live','polite');
+selectionStatus.className = 'selection-status';
+if (linked.length) document.querySelector('.actions').after(selectionStatus);
+function clearSelection() {
+  for (const c of linked) for (const mark of c.querySelectorAll('[data-record-id]')) mark.classList.remove('selected');
+  selectionStatus.textContent = '';
+}
+for (const component of linked) {
+  for (const mark of component.querySelectorAll('[data-record-id]')) mark.tabIndex = 0;
+  function select(event) {
+    const mark = event.target.closest('[data-record-id]');
+    if (!mark || !component.contains(mark)) return;
+    if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+    if (event.target.closest('a,button,input')) return;
+    if (event.type === 'keydown') event.preventDefault();
+    const id = mark.dataset.recordId, group = component.dataset.selectionGroup;
+    clearSelection();
+    let count = 0;
+    for (const other of linked) {
+      if (other.dataset.selectionGroup !== group) continue;
+      for (const node of other.querySelectorAll('[data-record-id]')) {
+        if (node.dataset.recordId === id) { node.classList.add('selected'); count++; }
+      }
+    }
+    selectionStatus.textContent = 'Selected ' + id + ' · ' + count + ' matching marks in ' + group + ' (filters unchanged)';
+  }
+  component.addEventListener('click', select);
+  component.addEventListener('keydown', select);
+}
+document.querySelector('#reset').addEventListener('click', clearSelection);
+for (const figure of document.querySelectorAll('.component-figure')) {
+  const svg = figure.querySelector('svg'), zoom = figure.querySelector('[data-zoom]');
+  function setZoom() { svg.style.width = zoom.value + '%'; }
+  zoom.addEventListener('input', setZoom);
+  figure.querySelector('[data-zoom-reset]').addEventListener('click', () => { zoom.value = '100'; setZoom(); });
+  document.querySelector('#reset').addEventListener('click', () => { zoom.value = '100'; setZoom(); });
+  figure.querySelector('[data-svg-export]').addEventListener('click', () => {
+    const clone = svg.cloneNode(true);
+    clone.style.removeProperty('width');
+    clone.querySelectorAll('.selected').forEach(node => node.classList.remove('selected'));
+    saveLocal(new XMLSerializer().serializeToString(clone), 'image/svg+xml', 'scientific-figure.svg');
+  });
+}
