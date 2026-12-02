@@ -76,6 +76,15 @@ class DashboardContract(unittest.TestCase):
     def test_generation_is_byte_reproducible(self):
         self.assertEqual(self.output, dashboard.render())
 
+    def test_agent_coverage_and_assigned_skills_have_direct_links(self):
+        agents = json.loads((ROOT / 'registry/agents.json').read_text())['agents']
+        page = self.pages['agents.html']
+        self.assertEqual({x for x in page.ids if x.startswith('agent-') and x != 'agent-list'}, {'agent-' + a['name'] for a in agents})
+        for agent in agents:
+            for skill in agent['skills']:
+                self.assertIn('skills.html#skill-' + skill, page.links)
+            self.assertIn('agents.html#agent-' + agent['name'], self.pages['skills.html'].links)
+
 
 if __name__ == '__main__':
     unittest.main()

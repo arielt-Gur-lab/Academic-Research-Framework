@@ -62,9 +62,38 @@ document.querySelectorAll("[data-agent-filter]").forEach(button => {
     agentFilter.scrollIntoView({block: "center"});
   });
 });
+const roles = [...document.querySelectorAll('[data-role]')];
+const roleSearch = document.getElementById('role-search');
+const roleWorkflow = document.getElementById('role-workflow');
+const roleReview = document.getElementById('role-review');
+function filterRoles() {
+  if (!roleSearch) return;
+  const query = roleSearch.value.toLocaleLowerCase().trim();
+  roles.forEach(role => {
+    role.hidden = !(role.dataset.search.toLocaleLowerCase().includes(query)
+      && (!roleWorkflow.value || role.dataset.workflows.split(' ').includes(roleWorkflow.value))
+      && (!roleReview.value || role.dataset.review === roleReview.value));
+  });
+  const shown = roles.filter(role => !role.hidden).length;
+  document.getElementById('role-count').textContent = `${shown} of ${roles.length} agents`;
+  document.getElementById('no-roles').hidden = shown !== 0;
+}
+if (roleSearch) {
+  roleSearch.addEventListener('input', filterRoles);
+  roleWorkflow.addEventListener('change', filterRoles);
+  roleReview.addEventListener('change', filterRoles);
+  document.getElementById('reset-roles').addEventListener('click', () => {
+    roleSearch.value = roleWorkflow.value = roleReview.value = '';
+    filterRoles();
+  });
+}
 function revealHash() {
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!target) return;
+  if (target.matches('[data-role]') && target.hidden) {
+    roleSearch.value = roleWorkflow.value = roleReview.value = '';
+    filterRoles();
+  }
   if (target.matches("[data-skill]") && target.hidden) {
     search.value = priority.value = operation.value = "";
     if (agentFilter) agentFilter.value = "";

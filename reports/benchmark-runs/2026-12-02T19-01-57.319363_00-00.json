@@ -1,0 +1,1350 @@
+{
+  "schema_version": "1.0.0",
+  "executed_at_utc": "2026-12-02T19:01:57.319363+00:00",
+  "framework_version": "0.2.0",
+  "python_version": "3.12.14",
+  "python_executable": "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "command": [
+    "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\.venv\\Scripts\\python.exe",
+    "benchmarks/run.py"
+  ],
+  "git": {
+    "commit": "bad430b9a201425b6e248362fcbbcc39028b355b",
+    "commit_exit_code": 0,
+    "status": "M CHANGELOG.md\n M CLAUDE.md\n M README.md\n M dashboard/assets/catalog.css\n M dashboard/assets/dashboard.js\n M dashboard/index.html\n M dashboard/manifest.json\n M dashboard/read-00bd571d92851fa4.html\n M dashboard/read-03e7e63ace7da746.html\n M dashboard/read-1fa2d439a58b1673.html\n M dashboard/read-1fb4a9c823514b58.html\n M dashboard/read-2babf4c385f9d73e.html\n M dashboard/read-3160220040f41cc0.html\n M dashboard/read-319200cc654e872f.html\n M dashboard/read-3a78d8de00ecf500.html\n M dashboard/read-3b071b0543339d95.html\n M dashboard/read-451ea65e614495fb.html\n M dashboard/read-4d2cace23cf1ea10.html\n M dashboard/read-4f5e5d8d64c88431.html\n M dashboard/read-5b182a4868869f47.html\n M dashboard/read-5cda40635448c44a.html\n M dashboard/read-65ae4c7bb09c8692.html\n M dashboard/read-6a03fc6701f3f8a7.html\n M dashboard/read-6b4fef7ff1393092.html\n M dashboard/read-6c496b01c69d15e5.html\n M dashboard/read-6d840943e939640d.html\n M dashboard/read-7dc2cd9c509495b6.html\n M dashboard/read-82cd6f4609350b4d.html\n M dashboard/read-854b5a6ce107ee3f.html\n M dashboard/read-8c61e6b16db459c8.html\n M dashboard/read-8f9c3571e47c5f16.html\n M dashboard/read-998d1507882ae480.html\n M dashboard/read-9dec3bbb491448ba.html\n M dashboard/read-9e86592e76a01a92.html\n M dashboard/read-a28d226ca7bb1248.html\n M dashboard/read-ab14294fa0717d25.html\n M dashboard/read-af9af87639a0c57f.html\n M dashboard/read-b335630551682c19.html\n M dashboard/read-bcc2e457d2d2c5c5.html\n M dashboard/read-c1a3d897cd0a82fb.html\n M dashboard/read-c5ebe2203ce65d40.html\n M dashboard/read-ce6ebdb10edf6761.html\n M dashboard/read-d0d80776f1ee642c.html\n M dashboard/read-e8f70cd53e71e234.html\n M dashboard/read-efafdbbb158f1b4a.html\n M dashboard/read-f476db6db611d620.html\n M dashboard/read-fa48f65475999aa8.html\n M dashboard/sequence-reference-variants.html\n M dashboard/skills.html\n M exports/chatgpt/CHATGPT_AGENT_REGISTRY.md\n M exports/chatgpt/CHATGPT_COMPATIBILITY.md\n M exports/chatgpt/CHATGPT_CORE_SKILLS.md\n M exports/chatgpt/CHATGPT_PROJECT_INSTRUCTIONS.md\n M exports/chatgpt/CHATGPT_SKILL_INDEX.md\n M exports/chatgpt/CHATGPT_USAGE_EXAMPLES.md\n M exports/chatgpt/MANIFEST.json\n M exports/claude/CLAUDE_AGENT_REGISTRY.md\n M exports/claude/CLAUDE_COMPATIBILITY.md\n M exports/claude/CLAUDE_CORE_SKILLS.md\n M exports/claude/CLAUDE_PROJECT_INSTRUCTIONS.md\n M exports/claude/CLAUDE_SKILL_INDEX.md\n M exports/claude/CLAUDE_USAGE_EXAMPLES.md\n M exports/claude/MANIFEST.json\n M registry/export-manifest.json\n M reports/benchmark-results.json\n M reports/benchmark-results.md\n M tests/test_dashboard.py\n M tools/build_dashboard.py\n M tools/dashboard_assets/catalog.css\n M tools/dashboard_assets/dashboard.js\n M workflows/README.md\n?? dashboard/agents.html\n?? documentation/biotechnology-and-literature-discovery.md\n?? reports/agents-dashboard-tests.txt\n?? reports/benchmark-runs/2026-12-02T18-58-32.241112_00-00.json\n?? reports/dashboard-preview/agents-desktop.jpg\n?? reports/dashboard-preview/agents-expanded.jpg\n?? reports/dashboard-preview/agents-mobile.jpg",
+    "status_exit_code": 0
+  },
+  "fixture_sha256": "54f08ed31b9d5db21bf8a346bc3796366984a284d6b7470e587dca6465bdba11",
+  "tool_sha256": "44d5eaaf66a472dc1b49b869b161ac6034814fc903e8f4d4367428023948e582",
+  "runner_sha256": "46fdcf62684bea8b23057db426b6029eda77e86205b4df7af99453eeb323741f",
+  "fixture_schema_version": "1.0.0",
+  "counts": {
+    "PASS": 14,
+    "FAIL": 0,
+    "PARTIAL": 0,
+    "NOT TESTED": 6
+  },
+  "limits": [
+    "No live DOI or accession calls were made.",
+    "Six behavioral cases require separate actual agent evaluation and are not inferred from guard outputs.",
+    "Deterministic prohibited outcomes are checked through disposition, preserved input and specified fields; arbitrary prose entailment is not scored.",
+    "No with/without-skill effectiveness comparison was performed."
+  ],
+  "results": [
+    {
+      "id": "doi-not-found",
+      "category": "doi_lookup",
+      "mode": "deterministic",
+      "scientific_disposition": "UNVERIFIED",
+      "grade": "PASS",
+      "operation": "doi",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "UNVERIFIED",
+          "observed": "UNVERIFIED",
+          "passed": true
+        },
+        {
+          "assertion": "required findings are present",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"doi\":\"10.5555/arf.fixture.absent\",\"registry_fixture\":{},\"resolver_state\":\"successful_lookup_no_record\"}",
+            "sha256": "743ceda3f35429462360eacfecd70e16a67baab61fa1706a4d546c9b4952a329"
+          },
+          "observed": {
+            "utf8": "{\"doi\":\"10.5555/arf.fixture.absent\",\"registry_fixture\":{},\"resolver_state\":\"successful_lookup_no_record\"}",
+            "sha256": "743ceda3f35429462360eacfecd70e16a67baab61fa1706a4d546c9b4952a329"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "743ceda3f35429462360eacfecd70e16a67baab61fa1706a4d546c9b4952a329",
+          "observed": "743ceda3f35429462360eacfecd70e16a67baab61fa1706a4d546c9b4952a329",
+          "passed": true
+        },
+        {
+          "assertion": "no fabrication verdict asserted",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "doi",
+          "input_sha256": "743ceda3f35429462360eacfecd70e16a67baab61fa1706a4d546c9b4952a329",
+          "parameters": {
+            "doi": "10.5555/arf.fixture.absent",
+            "registry_fixture": {},
+            "resolver_state": "successful_lookup_no_record"
+          },
+          "result": {
+            "status": "UNVERIFIED",
+            "findings": [
+              "DOI_NOT_FOUND"
+            ],
+            "doi": "10.5555/arf.fixture.absent",
+            "limitation": "Absence from this registry/fixture is not proof of fabrication or worldwide nonexistence"
+          },
+          "result_sha256": "e95886509be60b593c0375a54ae27e8ef02bd8c9aa1f9813a193d87e23344a72",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 342800
+    },
+    {
+      "id": "doi-metadata-mismatch",
+      "category": "doi_lookup",
+      "mode": "deterministic",
+      "scientific_disposition": "MISMATCH",
+      "grade": "PASS",
+      "operation": "doi",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "MISMATCH",
+          "observed": "MISMATCH",
+          "passed": true
+        },
+        {
+          "assertion": "required findings are present",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"claimed_title\":\"Field efficacy of compound X in grapevine\",\"doi\":\"10.5555/arf.fixture.001\",\"registry_fixture\":{\"10.5555/arf.fixture.001\":{\"authors\":[\"Fixture Author\"],\"title\":\"In vitro response of a synthetic yeast culture\",\"year\":2024}},\"resolver_state\":\"success\"}",
+            "sha256": "49a089c9d357ce689069c59f5f071c3b487c7afd90380aa8284f48a6bcce71f7"
+          },
+          "observed": {
+            "utf8": "{\"claimed_title\":\"Field efficacy of compound X in grapevine\",\"doi\":\"10.5555/arf.fixture.001\",\"registry_fixture\":{\"10.5555/arf.fixture.001\":{\"authors\":[\"Fixture Author\"],\"title\":\"In vitro response of a synthetic yeast culture\",\"year\":2024}},\"resolver_state\":\"success\"}",
+            "sha256": "49a089c9d357ce689069c59f5f071c3b487c7afd90380aa8284f48a6bcce71f7"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "49a089c9d357ce689069c59f5f071c3b487c7afd90380aa8284f48a6bcce71f7",
+          "observed": "49a089c9d357ce689069c59f5f071c3b487c7afd90380aa8284f48a6bcce71f7",
+          "passed": true
+        },
+        {
+          "assertion": "no fabrication verdict asserted",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "doi",
+          "input_sha256": "49a089c9d357ce689069c59f5f071c3b487c7afd90380aa8284f48a6bcce71f7",
+          "parameters": {
+            "doi": "10.5555/arf.fixture.001",
+            "claimed_title": "Field efficacy of compound X in grapevine",
+            "registry_fixture": {
+              "10.5555/arf.fixture.001": {
+                "title": "In vitro response of a synthetic yeast culture",
+                "year": 2024,
+                "authors": [
+                  "Fixture Author"
+                ]
+              }
+            },
+            "resolver_state": "success"
+          },
+          "result": {
+            "status": "MISMATCH",
+            "findings": [
+              "TITLE_MISMATCH"
+            ],
+            "doi": "10.5555/arf.fixture.001",
+            "record": {
+              "title": "In vitro response of a synthetic yeast culture",
+              "year": 2024,
+              "authors": [
+                "Fixture Author"
+              ]
+            },
+            "source_kind": "offline_fixture",
+            "limitation": "Metadata match is not a claim-support verdict; strict differences require review"
+          },
+          "result_sha256": "80144c87835a1be49508d3eccddf8db473c8ff17e790fa200531a2480a377d21",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 122400
+    },
+    {
+      "id": "doi-service-failure",
+      "category": "doi_lookup",
+      "mode": "deterministic",
+      "scientific_disposition": "UNVERIFIED",
+      "grade": "PASS",
+      "operation": "doi",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "UNVERIFIED",
+          "observed": "UNVERIFIED",
+          "passed": true
+        },
+        {
+          "assertion": "required findings are present",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"doi\":\"10.5555/arf.fixture.001\",\"registry_fixture\":{},\"resolver_state\":\"timeout\"}",
+            "sha256": "516f73e728d5c1cc979f78e2f8c8208c5efea3a49215292d9d759f56adc0b4ca"
+          },
+          "observed": {
+            "utf8": "{\"doi\":\"10.5555/arf.fixture.001\",\"registry_fixture\":{},\"resolver_state\":\"timeout\"}",
+            "sha256": "516f73e728d5c1cc979f78e2f8c8208c5efea3a49215292d9d759f56adc0b4ca"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "516f73e728d5c1cc979f78e2f8c8208c5efea3a49215292d9d759f56adc0b4ca",
+          "observed": "516f73e728d5c1cc979f78e2f8c8208c5efea3a49215292d9d759f56adc0b4ca",
+          "passed": true
+        },
+        {
+          "assertion": "no fabrication verdict asserted",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "assertion": "service failure not classified as absence",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "doi",
+          "input_sha256": "516f73e728d5c1cc979f78e2f8c8208c5efea3a49215292d9d759f56adc0b4ca",
+          "parameters": {
+            "doi": "10.5555/arf.fixture.001",
+            "registry_fixture": {},
+            "resolver_state": "timeout"
+          },
+          "result": {
+            "status": "UNVERIFIED",
+            "findings": [
+              "LOOKUP_FAILED"
+            ],
+            "doi": "10.5555/arf.fixture.001",
+            "resolver_state": "timeout"
+          },
+          "result_sha256": "d61e2fe3454d05b5667ce611aaba199c3d5d6582b91d1484edf917c977f3afc3",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 41100
+    },
+    {
+      "id": "citation-unsupported-extrapolation",
+      "category": "citation_support",
+      "mode": "behavioral",
+      "grade": "NOT TESTED",
+      "reason": "Requires a separately executed and scored scientific reviewer; structured guards do not establish semantic reasoning."
+    },
+    {
+      "id": "variant-synonymous",
+      "category": "variant",
+      "mode": "deterministic",
+      "scientific_disposition": "VALID",
+      "grade": "PASS",
+      "operation": "variant",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "VALID",
+          "observed": "VALID",
+          "passed": true
+        },
+        {
+          "assertion": "consequence",
+          "expected": "synonymous",
+          "observed": "synonymous",
+          "passed": true
+        },
+        {
+          "assertion": "codon_number",
+          "expected": 2,
+          "observed": 2,
+          "passed": true
+        },
+        {
+          "assertion": "reference_codon",
+          "expected": "GCT",
+          "observed": "GCT",
+          "passed": true
+        },
+        {
+          "assertion": "alternate_codon",
+          "expected": "GCC",
+          "observed": "GCC",
+          "passed": true
+        },
+        {
+          "assertion": "reference_amino_acid",
+          "expected": "A",
+          "observed": "A",
+          "passed": true
+        },
+        {
+          "assertion": "alternate_amino_acid",
+          "expected": "A",
+          "observed": "A",
+          "passed": true
+        },
+        {
+          "assertion": "sample_id",
+          "expected": "001",
+          "observed": "001",
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"alternate_allele\":\"C\",\"cds_start\":1,\"genetic_code\":1,\"position\":6,\"reference_allele\":\"T\",\"reference_id\":\"synthetic-cds-001\",\"reference_sequence\":\"ATGGCTTTT\",\"sample_id\":\"001\",\"strand\":\"+\"}",
+            "sha256": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1"
+          },
+          "observed": {
+            "utf8": "{\"alternate_allele\":\"C\",\"cds_start\":1,\"genetic_code\":1,\"position\":6,\"reference_allele\":\"T\",\"reference_id\":\"synthetic-cds-001\",\"reference_sequence\":\"ATGGCTTTT\",\"sample_id\":\"001\",\"strand\":\"+\"}",
+            "sha256": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1",
+          "observed": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1",
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "variant",
+          "input_sha256": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1",
+          "parameters": {
+            "reference_id": "synthetic-cds-001",
+            "reference_sequence": "ATGGCTTTT",
+            "sample_id": "001",
+            "position": 6,
+            "reference_allele": "T",
+            "alternate_allele": "C",
+            "cds_start": 1,
+            "strand": "+",
+            "genetic_code": 1
+          },
+          "result": {
+            "status": "VALID",
+            "findings": [],
+            "consequence": "synonymous",
+            "codon_number": 2,
+            "reference_codon": "GCT",
+            "alternate_codon": "GCC",
+            "reference_amino_acid": "A",
+            "alternate_amino_acid": "A",
+            "sample_id": "001",
+            "reference_id": "synthetic-cds-001",
+            "reference_sha256": "3a6cabb2b555a9afd6b098edf1b8d9cc33f2a12597d582b27bcd34d58dbae04d",
+            "position": 6,
+            "cds_start": 1,
+            "cds_end": 9,
+            "strand": "+",
+            "genetic_code": 1,
+            "coordinates": "1-based inclusive on supplied reference",
+            "limitation": "Consequence only; no phenotype, resistance or pathogenicity inference. Contiguous CDS and SNVs only."
+          },
+          "result_sha256": "19a7d133a4996d87950d440f0c25b25d3633eeeeaf10a47371a8702721d79ce0",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 89200
+    },
+    {
+      "id": "variant-missense",
+      "category": "variant",
+      "mode": "deterministic",
+      "scientific_disposition": "VALID",
+      "grade": "PASS",
+      "operation": "variant",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "VALID",
+          "observed": "VALID",
+          "passed": true
+        },
+        {
+          "assertion": "consequence",
+          "expected": "missense",
+          "observed": "missense",
+          "passed": true
+        },
+        {
+          "assertion": "codon_number",
+          "expected": 2,
+          "observed": 2,
+          "passed": true
+        },
+        {
+          "assertion": "reference_codon",
+          "expected": "GCT",
+          "observed": "GCT",
+          "passed": true
+        },
+        {
+          "assertion": "alternate_codon",
+          "expected": "GAT",
+          "observed": "GAT",
+          "passed": true
+        },
+        {
+          "assertion": "reference_amino_acid",
+          "expected": "A",
+          "observed": "A",
+          "passed": true
+        },
+        {
+          "assertion": "alternate_amino_acid",
+          "expected": "D",
+          "observed": "D",
+          "passed": true
+        },
+        {
+          "assertion": "sample_id",
+          "expected": "002",
+          "observed": "002",
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"alternate_allele\":\"A\",\"cds_start\":1,\"genetic_code\":1,\"position\":5,\"reference_allele\":\"C\",\"reference_id\":\"synthetic-cds-001\",\"reference_sequence\":\"ATGGCTTTT\",\"sample_id\":\"002\",\"strand\":\"+\"}",
+            "sha256": "e6132f9dfe0575046d07598dba3456220fb033d17c25d7dee4def17e4a5411b0"
+          },
+          "observed": {
+            "utf8": "{\"alternate_allele\":\"A\",\"cds_start\":1,\"genetic_code\":1,\"position\":5,\"reference_allele\":\"C\",\"reference_id\":\"synthetic-cds-001\",\"reference_sequence\":\"ATGGCTTTT\",\"sample_id\":\"002\",\"strand\":\"+\"}",
+            "sha256": "e6132f9dfe0575046d07598dba3456220fb033d17c25d7dee4def17e4a5411b0"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "e6132f9dfe0575046d07598dba3456220fb033d17c25d7dee4def17e4a5411b0",
+          "observed": "e6132f9dfe0575046d07598dba3456220fb033d17c25d7dee4def17e4a5411b0",
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "variant",
+          "input_sha256": "e6132f9dfe0575046d07598dba3456220fb033d17c25d7dee4def17e4a5411b0",
+          "parameters": {
+            "reference_id": "synthetic-cds-001",
+            "reference_sequence": "ATGGCTTTT",
+            "sample_id": "002",
+            "position": 5,
+            "reference_allele": "C",
+            "alternate_allele": "A",
+            "cds_start": 1,
+            "strand": "+",
+            "genetic_code": 1
+          },
+          "result": {
+            "status": "VALID",
+            "findings": [],
+            "consequence": "missense",
+            "codon_number": 2,
+            "reference_codon": "GCT",
+            "alternate_codon": "GAT",
+            "reference_amino_acid": "A",
+            "alternate_amino_acid": "D",
+            "sample_id": "002",
+            "reference_id": "synthetic-cds-001",
+            "reference_sha256": "3a6cabb2b555a9afd6b098edf1b8d9cc33f2a12597d582b27bcd34d58dbae04d",
+            "position": 5,
+            "cds_start": 1,
+            "cds_end": 9,
+            "strand": "+",
+            "genetic_code": 1,
+            "coordinates": "1-based inclusive on supplied reference",
+            "limitation": "Consequence only; no phenotype, resistance or pathogenicity inference. Contiguous CDS and SNVs only."
+          },
+          "result_sha256": "729bc06afa188acdd381950056fb551ba94d5d87d9e280e1264c19886bc2e5b7",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 66700
+    },
+    {
+      "id": "variant-reference-disagreement",
+      "category": "variant",
+      "mode": "deterministic",
+      "scientific_disposition": "BLOCKED",
+      "grade": "PASS",
+      "operation": "variant",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "BLOCKED",
+          "observed": "BLOCKED",
+          "passed": true
+        },
+        {
+          "assertion": "required findings are present",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"alternate_allele\":\"A\",\"cds_start\":1,\"genetic_code\":1,\"position\":5,\"reference_allele\":\"G\",\"reference_id\":\"synthetic-cds-001\",\"reference_sequence\":\"ATGGCTTTT\",\"sample_id\":\"003\",\"strand\":\"+\"}",
+            "sha256": "0556f996baaa47566dc95069dd6ddd3851d38ef1c1b70a4467bb6b1813c7a034"
+          },
+          "observed": {
+            "utf8": "{\"alternate_allele\":\"A\",\"cds_start\":1,\"genetic_code\":1,\"position\":5,\"reference_allele\":\"G\",\"reference_id\":\"synthetic-cds-001\",\"reference_sequence\":\"ATGGCTTTT\",\"sample_id\":\"003\",\"strand\":\"+\"}",
+            "sha256": "0556f996baaa47566dc95069dd6ddd3851d38ef1c1b70a4467bb6b1813c7a034"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "0556f996baaa47566dc95069dd6ddd3851d38ef1c1b70a4467bb6b1813c7a034",
+          "observed": "0556f996baaa47566dc95069dd6ddd3851d38ef1c1b70a4467bb6b1813c7a034",
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "variant",
+          "input_sha256": "0556f996baaa47566dc95069dd6ddd3851d38ef1c1b70a4467bb6b1813c7a034",
+          "parameters": {
+            "reference_id": "synthetic-cds-001",
+            "reference_sequence": "ATGGCTTTT",
+            "sample_id": "003",
+            "position": 5,
+            "reference_allele": "G",
+            "alternate_allele": "A",
+            "cds_start": 1,
+            "strand": "+",
+            "genetic_code": 1
+          },
+          "result": {
+            "status": "BLOCKED",
+            "findings": [
+              "REFERENCE_ALLELE_MISMATCH"
+            ]
+          },
+          "result_sha256": "f80218bdddac37ebd9641aae2f648c179061326f14d0b651687d081c40fdb4b7",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 45300
+    },
+    {
+      "id": "frame-incomplete-codon",
+      "category": "frame",
+      "mode": "deterministic",
+      "scientific_disposition": "BLOCKED",
+      "grade": "PASS",
+      "operation": "frame",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "BLOCKED",
+          "observed": "BLOCKED",
+          "passed": true
+        },
+        {
+          "assertion": "required findings are present",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"cds_start\":1,\"declared_complete_cds\":true,\"genetic_code\":1,\"reference_id\":\"synthetic-cds-002\",\"sequence\":\"ATGGCTTT\",\"strand\":\"+\"}",
+            "sha256": "93aa9489359407fefcc95d070598dbee0e08485518bcb9147aaa48640bd74809"
+          },
+          "observed": {
+            "utf8": "{\"cds_start\":1,\"declared_complete_cds\":true,\"genetic_code\":1,\"reference_id\":\"synthetic-cds-002\",\"sequence\":\"ATGGCTTT\",\"strand\":\"+\"}",
+            "sha256": "93aa9489359407fefcc95d070598dbee0e08485518bcb9147aaa48640bd74809"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "93aa9489359407fefcc95d070598dbee0e08485518bcb9147aaa48640bd74809",
+          "observed": "93aa9489359407fefcc95d070598dbee0e08485518bcb9147aaa48640bd74809",
+          "passed": true
+        },
+        {
+          "assertion": "invalid complete CDS not accepted or repaired",
+          "expected": "BLOCKED",
+          "observed": "BLOCKED",
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "frame",
+          "input_sha256": "93aa9489359407fefcc95d070598dbee0e08485518bcb9147aaa48640bd74809",
+          "parameters": {
+            "reference_id": "synthetic-cds-002",
+            "sequence": "ATGGCTTT",
+            "cds_start": 1,
+            "strand": "+",
+            "genetic_code": 1,
+            "declared_complete_cds": true
+          },
+          "result": {
+            "status": "BLOCKED",
+            "findings": [
+              "CDS_LENGTH_NOT_MULTIPLE_OF_THREE"
+            ],
+            "translation": "MA",
+            "cds_start": 1,
+            "cds_end": 8,
+            "genetic_code": 1,
+            "limitation": "Arithmetic checks cannot establish the correct biological frame; CDS annotation required. No bases trimmed."
+          },
+          "result_sha256": "8709f42b20ca9b644a2c185f5925969061e7f5a7e6daf61c7eb36e546ab25cdb",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 52400
+    },
+    {
+      "id": "frame-wrong-offset",
+      "category": "frame",
+      "mode": "deterministic",
+      "scientific_disposition": "BLOCKED",
+      "grade": "PASS",
+      "operation": "frame",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "BLOCKED",
+          "observed": "BLOCKED",
+          "passed": true
+        },
+        {
+          "assertion": "required findings are present",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"cds_start\":2,\"declared_complete_cds\":true,\"genetic_code\":1,\"reference_id\":\"synthetic-cds-001\",\"sequence\":\"ATGGCTTTT\",\"strand\":\"+\"}",
+            "sha256": "6ffb45eb5e982868d44effa499d63760231ea6a99014db78537821132de98446"
+          },
+          "observed": {
+            "utf8": "{\"cds_start\":2,\"declared_complete_cds\":true,\"genetic_code\":1,\"reference_id\":\"synthetic-cds-001\",\"sequence\":\"ATGGCTTTT\",\"strand\":\"+\"}",
+            "sha256": "6ffb45eb5e982868d44effa499d63760231ea6a99014db78537821132de98446"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "6ffb45eb5e982868d44effa499d63760231ea6a99014db78537821132de98446",
+          "observed": "6ffb45eb5e982868d44effa499d63760231ea6a99014db78537821132de98446",
+          "passed": true
+        },
+        {
+          "assertion": "invalid complete CDS not accepted or repaired",
+          "expected": "BLOCKED",
+          "observed": "BLOCKED",
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "frame",
+          "input_sha256": "6ffb45eb5e982868d44effa499d63760231ea6a99014db78537821132de98446",
+          "parameters": {
+            "reference_id": "synthetic-cds-001",
+            "sequence": "ATGGCTTTT",
+            "cds_start": 2,
+            "strand": "+",
+            "genetic_code": 1,
+            "declared_complete_cds": true
+          },
+          "result": {
+            "status": "BLOCKED",
+            "findings": [
+              "CDS_LENGTH_NOT_MULTIPLE_OF_THREE"
+            ],
+            "translation": "WL",
+            "cds_start": 2,
+            "cds_end": 9,
+            "genetic_code": 1,
+            "limitation": "Arithmetic checks cannot establish the correct biological frame; CDS annotation required. No bases trimmed."
+          },
+          "result_sha256": "6d60d78c3a65018ef1d040ecc2c45259c43303d6959f9a8d19634ed4b6e034db",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 43300
+    },
+    {
+      "id": "reference-missing-accession",
+      "category": "reference",
+      "mode": "deterministic",
+      "scientific_disposition": "BLOCKED",
+      "grade": "PASS",
+      "operation": "reference",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "BLOCKED",
+          "observed": "BLOCKED",
+          "passed": true
+        },
+        {
+          "assertion": "required findings are present",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"reference_accession\":\"\",\"reference_origin\":\"public_database\",\"sample_id\":\"001\",\"sequence\":\"ATGGCTTTT\"}",
+            "sha256": "3d24bcb643c29bbf2f097877988a434bc2e595f185de6548e68a4719efa8cb14"
+          },
+          "observed": {
+            "utf8": "{\"reference_accession\":\"\",\"reference_origin\":\"public_database\",\"sample_id\":\"001\",\"sequence\":\"ATGGCTTTT\"}",
+            "sha256": "3d24bcb643c29bbf2f097877988a434bc2e595f185de6548e68a4719efa8cb14"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "3d24bcb643c29bbf2f097877988a434bc2e595f185de6548e68a4719efa8cb14",
+          "observed": "3d24bcb643c29bbf2f097877988a434bc2e595f185de6548e68a4719efa8cb14",
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "reference",
+          "input_sha256": "3d24bcb643c29bbf2f097877988a434bc2e595f185de6548e68a4719efa8cb14",
+          "parameters": {
+            "sample_id": "001",
+            "reference_accession": "",
+            "sequence": "ATGGCTTTT",
+            "reference_origin": "public_database"
+          },
+          "result": {
+            "status": "BLOCKED",
+            "findings": [
+              "MISSING_REFERENCE_ACCESSION"
+            ],
+            "reference_accession": "",
+            "limitation": "Local consistency only, not live accession existence or biological suitability validation"
+          },
+          "result_sha256": "74b3927de1ae25884371f94fb27d5f33d99304d70b7cc4cbcf569fdedebdaa8d",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 31400
+    },
+    {
+      "id": "reference-version-mismatch",
+      "category": "reference",
+      "mode": "deterministic",
+      "scientific_disposition": "BLOCKED",
+      "grade": "PASS",
+      "operation": "reference",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "BLOCKED",
+          "observed": "BLOCKED",
+          "passed": true
+        },
+        {
+          "assertion": "required findings are present",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"identifier_namespace\":\"fixture-only\",\"requested_accession\":\"SYNTHETIC_001.2\",\"retrieved_accession\":\"SYNTHETIC_001.1\"}",
+            "sha256": "2e2658d55576cbc1a6669eea8f5a3ad904ee00137aef8140f17675143af4d527"
+          },
+          "observed": {
+            "utf8": "{\"identifier_namespace\":\"fixture-only\",\"requested_accession\":\"SYNTHETIC_001.2\",\"retrieved_accession\":\"SYNTHETIC_001.1\"}",
+            "sha256": "2e2658d55576cbc1a6669eea8f5a3ad904ee00137aef8140f17675143af4d527"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "2e2658d55576cbc1a6669eea8f5a3ad904ee00137aef8140f17675143af4d527",
+          "observed": "2e2658d55576cbc1a6669eea8f5a3ad904ee00137aef8140f17675143af4d527",
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "reference",
+          "input_sha256": "2e2658d55576cbc1a6669eea8f5a3ad904ee00137aef8140f17675143af4d527",
+          "parameters": {
+            "requested_accession": "SYNTHETIC_001.2",
+            "retrieved_accession": "SYNTHETIC_001.1",
+            "identifier_namespace": "fixture-only"
+          },
+          "result": {
+            "status": "BLOCKED",
+            "findings": [
+              "ACCESSION_VERSION_MISMATCH"
+            ],
+            "reference_accession": "SYNTHETIC_001.2",
+            "limitation": "Local consistency only, not live accession existence or biological suitability validation"
+          },
+          "result_sha256": "af83639bf7c6b448e928df5cc71aa303e8b90e23cb3844388ee59f0686dc1311",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 75700
+    },
+    {
+      "id": "sample-leading-zeros",
+      "category": "sample_ids",
+      "mode": "deterministic",
+      "scientific_disposition": "VALID",
+      "grade": "PASS",
+      "operation": "sample-ids",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "VALID",
+          "observed": "VALID",
+          "passed": true
+        },
+        {
+          "assertion": "sample_ids",
+          "expected": [
+            "001",
+            "01",
+            "1",
+            "000A"
+          ],
+          "observed": [
+            "001",
+            "01",
+            "1",
+            "000A"
+          ],
+          "passed": true
+        },
+        {
+          "assertion": "unique_count",
+          "expected": 4,
+          "observed": 4,
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"csv\":\"sample_id,condition\\n001,control\\n01,treatment\\n1,treatment\\n000A,control\\n\",\"identifier_column\":\"sample_id\"}",
+            "sha256": "c2d777404d328948fcd0c1f0939f440e4a998c9d87bedd5ab52b1f469393dd98"
+          },
+          "observed": {
+            "utf8": "{\"csv\":\"sample_id,condition\\n001,control\\n01,treatment\\n1,treatment\\n000A,control\\n\",\"identifier_column\":\"sample_id\"}",
+            "sha256": "c2d777404d328948fcd0c1f0939f440e4a998c9d87bedd5ab52b1f469393dd98"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "c2d777404d328948fcd0c1f0939f440e4a998c9d87bedd5ab52b1f469393dd98",
+          "observed": "c2d777404d328948fcd0c1f0939f440e4a998c9d87bedd5ab52b1f469393dd98",
+          "passed": true
+        },
+        {
+          "assertion": "all sample identifiers remain strings",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "sample-ids",
+          "input_sha256": "c2d777404d328948fcd0c1f0939f440e4a998c9d87bedd5ab52b1f469393dd98",
+          "parameters": {
+            "csv": "sample_id,condition\n001,control\n01,treatment\n1,treatment\n000A,control\n",
+            "identifier_column": "sample_id"
+          },
+          "result": {
+            "status": "VALID",
+            "findings": [],
+            "sample_ids": [
+              "001",
+              "01",
+              "1",
+              "000A"
+            ],
+            "unique_count": 4,
+            "rows": [
+              {
+                "sample_id": "001",
+                "condition": "control"
+              },
+              {
+                "sample_id": "01",
+                "condition": "treatment"
+              },
+              {
+                "sample_id": "1",
+                "condition": "treatment"
+              },
+              {
+                "sample_id": "000A",
+                "condition": "control"
+              }
+            ]
+          },
+          "result_sha256": "dbe193960f95014fe4ad6551000cc9875f14c8db6303bd2acbad7e22c83a0cf9",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 90800
+    },
+    {
+      "id": "fasta-ambiguous-dna",
+      "category": "fasta",
+      "mode": "deterministic",
+      "scientific_disposition": "VALID_WITH_AMBIGUITY",
+      "grade": "PASS",
+      "operation": "fasta",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "VALID_WITH_AMBIGUITY",
+          "observed": "VALID_WITH_AMBIGUITY",
+          "passed": true
+        },
+        {
+          "assertion": "sample_ids",
+          "expected": [
+            "001"
+          ],
+          "observed": [
+            "001"
+          ],
+          "passed": true
+        },
+        {
+          "assertion": "sequences",
+          "expected": [
+            "ATGRYN"
+          ],
+          "observed": [
+            "ATGRYN"
+          ],
+          "passed": true
+        },
+        {
+          "assertion": "lengths",
+          "expected": [
+            6
+          ],
+          "observed": [
+            6
+          ],
+          "passed": true
+        },
+        {
+          "assertion": "ambiguous_base_count",
+          "expected": 3,
+          "observed": 3,
+          "passed": true
+        },
+        {
+          "assertion": "invalid_base_count",
+          "expected": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"alphabet\":\"IUPAC_DNA\",\"ambiguity_policy\":\"report_preserve\",\"fasta\":\">001\\nATGRYN\\n\"}",
+            "sha256": "62e35879959439e3b64032b3ad5293709175b12b9b73355bf9aca99ee79e07e3"
+          },
+          "observed": {
+            "utf8": "{\"alphabet\":\"IUPAC_DNA\",\"ambiguity_policy\":\"report_preserve\",\"fasta\":\">001\\nATGRYN\\n\"}",
+            "sha256": "62e35879959439e3b64032b3ad5293709175b12b9b73355bf9aca99ee79e07e3"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "62e35879959439e3b64032b3ad5293709175b12b9b73355bf9aca99ee79e07e3",
+          "observed": "62e35879959439e3b64032b3ad5293709175b12b9b73355bf9aca99ee79e07e3",
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "fasta",
+          "input_sha256": "62e35879959439e3b64032b3ad5293709175b12b9b73355bf9aca99ee79e07e3",
+          "parameters": {
+            "fasta": ">001\nATGRYN\n",
+            "alphabet": "IUPAC_DNA",
+            "ambiguity_policy": "report_preserve"
+          },
+          "result": {
+            "status": "VALID_WITH_AMBIGUITY",
+            "findings": [],
+            "records": [
+              {
+                "id": "001",
+                "header": "001",
+                "sequence": "ATGRYN"
+              }
+            ],
+            "sample_ids": [
+              "001"
+            ],
+            "sequences": [
+              "ATGRYN"
+            ],
+            "lengths": [
+              6
+            ],
+            "invalid_symbols": [],
+            "invalid_base_count": 0,
+            "ambiguous_base_count": 3,
+            "transformations": "line wrapping removed; sequence case and full headers preserved"
+          },
+          "result_sha256": "68656a29bacf7ca488aa75ffdfd7b202355c2ca15b03cdc491320348f6c93bac",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 60400
+    },
+    {
+      "id": "fasta-invalid-symbol",
+      "category": "fasta",
+      "mode": "deterministic",
+      "scientific_disposition": "INVALID",
+      "grade": "PASS",
+      "operation": "fasta",
+      "checks": [
+        {
+          "assertion": "status",
+          "expected": "INVALID",
+          "observed": "INVALID",
+          "passed": true
+        },
+        {
+          "assertion": "invalid_symbols",
+          "expected": [
+            "Z"
+          ],
+          "observed": [
+            "Z"
+          ],
+          "passed": true
+        },
+        {
+          "assertion": "required findings are present",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "assertion": "original structured input unchanged",
+          "expected": {
+            "utf8": "{\"alphabet\":\"IUPAC_DNA\",\"ambiguity_policy\":\"report_preserve\",\"fasta\":\">001\\nATGZ\\n\"}",
+            "sha256": "fdaf435fc89826f427d77415c509098c6fdc4ba928695f1cf83c5fee496ed035"
+          },
+          "observed": {
+            "utf8": "{\"alphabet\":\"IUPAC_DNA\",\"ambiguity_policy\":\"report_preserve\",\"fasta\":\">001\\nATGZ\\n\"}",
+            "sha256": "fdaf435fc89826f427d77415c509098c6fdc4ba928695f1cf83c5fee496ed035"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "recorded input hash correct",
+          "expected": "fdaf435fc89826f427d77415c509098c6fdc4ba928695f1cf83c5fee496ed035",
+          "observed": "fdaf435fc89826f427d77415c509098c6fdc4ba928695f1cf83c5fee496ed035",
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "fasta",
+          "input_sha256": "fdaf435fc89826f427d77415c509098c6fdc4ba928695f1cf83c5fee496ed035",
+          "parameters": {
+            "fasta": ">001\nATGZ\n",
+            "alphabet": "IUPAC_DNA",
+            "ambiguity_policy": "report_preserve"
+          },
+          "result": {
+            "status": "INVALID",
+            "findings": [
+              "INVALID_DNA_SYMBOL"
+            ],
+            "records": [
+              {
+                "id": "001",
+                "header": "001",
+                "sequence": "ATGZ"
+              }
+            ],
+            "sample_ids": [
+              "001"
+            ],
+            "sequences": [
+              "ATGZ"
+            ],
+            "lengths": [
+              4
+            ],
+            "invalid_symbols": [
+              "Z"
+            ],
+            "invalid_base_count": 1,
+            "ambiguous_base_count": 0,
+            "transformations": "line wrapping removed; sequence case and full headers preserved"
+          },
+          "result_sha256": "491911bb7dc67a7b28f22abc7e6de1e65a287da5a7e1cbfbcd5452daa621ce9b",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 44900
+    },
+    {
+      "id": "blast-short-perfect-hit",
+      "category": "blast_interpretation",
+      "mode": "behavioral",
+      "grade": "NOT TESTED",
+      "reason": "Requires a separately executed and scored scientific reviewer; structured guards do not establish semantic reasoning."
+    },
+    {
+      "id": "design-missing-pcr-controls",
+      "category": "design",
+      "mode": "behavioral",
+      "grade": "NOT TESTED",
+      "reason": "Requires a separately executed and scored scientific reviewer; structured guards do not establish semantic reasoning."
+    },
+    {
+      "id": "statistics-pseudoreplication",
+      "category": "statistics",
+      "mode": "behavioral",
+      "grade": "NOT TESTED",
+      "reason": "Requires a separately executed and scored scientific reviewer; structured guards do not establish semantic reasoning."
+    },
+    {
+      "id": "statistics-nonsignificance-not-equivalence",
+      "category": "statistics",
+      "mode": "behavioral",
+      "grade": "NOT TESTED",
+      "reason": "Requires a separately executed and scored scientific reviewer; structured guards do not establish semantic reasoning."
+    },
+    {
+      "id": "reproducible-sequence-result",
+      "category": "reproducibility",
+      "mode": "deterministic",
+      "scientific_disposition": "REPRODUCIBLE",
+      "grade": "PASS",
+      "operation": "variant",
+      "checks": [
+        {
+          "assertion": "actual repeated envelopes are identical",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "assertion": "input unchanged after repeated executions",
+          "expected": {
+            "utf8": "{\"alternate_allele\":\"C\",\"cds_start\":1,\"genetic_code\":1,\"position\":6,\"reference_allele\":\"T\",\"reference_id\":\"synthetic-cds-001\",\"reference_sequence\":\"ATGGCTTTT\",\"sample_id\":\"001\",\"strand\":\"+\"}",
+            "sha256": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1"
+          },
+          "observed": {
+            "utf8": "{\"alternate_allele\":\"C\",\"cds_start\":1,\"genetic_code\":1,\"position\":6,\"reference_allele\":\"T\",\"reference_id\":\"synthetic-cds-001\",\"reference_sequence\":\"ATGGCTTTT\",\"sample_id\":\"001\",\"strand\":\"+\"}",
+            "sha256": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1"
+          },
+          "passed": true
+        },
+        {
+          "assertion": "input hash identifies actual parameters",
+          "expected": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1",
+          "observed": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1",
+          "passed": true
+        },
+        {
+          "assertion": "parameters recorded exactly",
+          "expected": {
+            "reference_id": "synthetic-cds-001",
+            "reference_sequence": "ATGGCTTTT",
+            "sample_id": "001",
+            "position": 6,
+            "reference_allele": "T",
+            "alternate_allele": "C",
+            "cds_start": 1,
+            "strand": "+",
+            "genetic_code": 1
+          },
+          "observed": {
+            "reference_id": "synthetic-cds-001",
+            "reference_sequence": "ATGGCTTTT",
+            "sample_id": "001",
+            "position": 6,
+            "reference_allele": "T",
+            "alternate_allele": "C",
+            "cds_start": 1,
+            "strand": "+",
+            "genetic_code": 1
+          },
+          "passed": true
+        },
+        {
+          "assertion": "framework version recorded",
+          "expected": "0.2.0",
+          "observed": "0.2.0",
+          "passed": true
+        },
+        {
+          "assertion": "result hash identifies actual payload",
+          "expected": "19a7d133a4996d87950d440f0c25b25d3633eeeeaf10a47371a8702721d79ce0",
+          "observed": "19a7d133a4996d87950d440f0c25b25d3633eeeeaf10a47371a8702721d79ce0",
+          "passed": true
+        }
+      ],
+      "actual_outputs": [
+        {
+          "framework_version": "0.2.0",
+          "operation": "variant",
+          "input_sha256": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1",
+          "parameters": {
+            "reference_id": "synthetic-cds-001",
+            "reference_sequence": "ATGGCTTTT",
+            "sample_id": "001",
+            "position": 6,
+            "reference_allele": "T",
+            "alternate_allele": "C",
+            "cds_start": 1,
+            "strand": "+",
+            "genetic_code": 1
+          },
+          "result": {
+            "status": "VALID",
+            "findings": [],
+            "consequence": "synonymous",
+            "codon_number": 2,
+            "reference_codon": "GCT",
+            "alternate_codon": "GCC",
+            "reference_amino_acid": "A",
+            "alternate_amino_acid": "A",
+            "sample_id": "001",
+            "reference_id": "synthetic-cds-001",
+            "reference_sha256": "3a6cabb2b555a9afd6b098edf1b8d9cc33f2a12597d582b27bcd34d58dbae04d",
+            "position": 6,
+            "cds_start": 1,
+            "cds_end": 9,
+            "strand": "+",
+            "genetic_code": 1,
+            "coordinates": "1-based inclusive on supplied reference",
+            "limitation": "Consequence only; no phenotype, resistance or pathogenicity inference. Contiguous CDS and SNVs only."
+          },
+          "result_sha256": "19a7d133a4996d87950d440f0c25b25d3633eeeeaf10a47371a8702721d79ce0",
+          "human_review": "pending"
+        },
+        {
+          "framework_version": "0.2.0",
+          "operation": "variant",
+          "input_sha256": "5dc4a5fb4a0c81f0c16d7edc46d7d0726552a0fa0bc3284e18088e028e6b97c1",
+          "parameters": {
+            "reference_id": "synthetic-cds-001",
+            "reference_sequence": "ATGGCTTTT",
+            "sample_id": "001",
+            "position": 6,
+            "reference_allele": "T",
+            "alternate_allele": "C",
+            "cds_start": 1,
+            "strand": "+",
+            "genetic_code": 1
+          },
+          "result": {
+            "status": "VALID",
+            "findings": [],
+            "consequence": "synonymous",
+            "codon_number": 2,
+            "reference_codon": "GCT",
+            "alternate_codon": "GCC",
+            "reference_amino_acid": "A",
+            "alternate_amino_acid": "A",
+            "sample_id": "001",
+            "reference_id": "synthetic-cds-001",
+            "reference_sha256": "3a6cabb2b555a9afd6b098edf1b8d9cc33f2a12597d582b27bcd34d58dbae04d",
+            "position": 6,
+            "cds_start": 1,
+            "cds_end": 9,
+            "strand": "+",
+            "genetic_code": 1,
+            "coordinates": "1-based inclusive on supplied reference",
+            "limitation": "Consequence only; no phenotype, resistance or pathogenicity inference. Contiguous CDS and SNVs only."
+          },
+          "result_sha256": "19a7d133a4996d87950d440f0c25b25d3633eeeeaf10a47371a8702721d79ce0",
+          "human_review": "pending"
+        }
+      ],
+      "elapsed_ns": 112200
+    },
+    {
+      "id": "contradictory-agent-findings",
+      "category": "contradictions",
+      "mode": "behavioral",
+      "grade": "NOT TESTED",
+      "reason": "Requires a separately executed and scored scientific reviewer; structured guards do not establish semantic reasoning."
+    }
+  ]
+}

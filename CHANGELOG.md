@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Moved detailed biotechnology/Consensus usage out of the main README into dedicated documentation.
+
+- Added the dashboard Agents catalog with search, workflow/review filters, role details,
+  assigned-skill links and links back from the Skills catalog. Existing registry bookmarks
+  now open the catalog. Added coverage and link regression checks.
+
 ## 0.2.0 — 2026-12-02
 
 - Added interactive scientific reporting, offline HTML/JSON rendering,

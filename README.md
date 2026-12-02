@@ -28,6 +28,7 @@ doctoral research in one versioned framework. Use it in **Codex**, **ChatGPT Pro
 |---|---|
 | [Framework overview](dashboard/index.html) | An offline HTML introduction, capability counts and recorded validation evidence |
 | [Skill catalog](dashboard/skills.html) | Searchable scientific procedures and their scope |
+| [Agent catalog](dashboard/agents.html) | Searchable roles, workflow assignments and direct links to assigned skills |
 | [Sequence, reference and variants](dashboard/sequence-reference-variants.html) | QC → reference → variants → audit → integration |
 | [Scientific HTML reports](documentation/scientific-reporting.md) | Interactive evidence tables and sequence views with JSON companions |
 | [Architecture](documentation/architecture.md) | How skills, roles, workflows and deterministic tools fit together |
@@ -92,24 +93,6 @@ On other systems: `python3 -m venv --without-pip .venv`, then run the Python scr
 The workflow ledger verifies handoff artifacts and their hashes; the host performs actual agent
 delegation. It does not launch models or certify the content of a report. See `workflows/README.md`
 and `documentation/tool-reference.md` for state/receipt commands and schemas.
-
-## Biotechnology products and Consensus
-
-Use `biotechnology_product_engineer` to work backward from the intended user and biological
-function to requirements, architecture, quantitative feasibility, manufacturing cost and
-staged prototypes. Its seven new skills cover feasibility, biosensors, molecular assays,
-fluidics, prototyping, cost and assay user experience. Select only relevant mechanisms;
-SNP/home-genotyping is an optional illustration, not the agent's scope or a default brief.
-
-> Use Biotechnology Product Engineer on my product brief. Compare feasible architectures,
-> expose limiting assumptions, and plan measurable prototype gates before detailed design.
-
-Literature Researcher and seven literature/evidence skills now support Consensus discovery
-through actually available connectors, authorized browsing or supplied results. Preserve queries,
-filters and access limits, and verify claims in original papers. This update does not connect
-an account or add a bundled Consensus client. See `references/consensus-literature-discovery.md`.
-
-See `reports/biotechnology-consensus-update.md` for validation and remaining limits.
 
 ## What is automated
 

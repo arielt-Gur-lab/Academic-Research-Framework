@@ -47,3 +47,6 @@ For small tasks, use an individual skill rather than forcing a full workflow. Pa
 ## Biotechnology product development
 
 `biotechnology-product-development.json` starts with the intended user, biological function and requirements. It compares mechanisms and budgets before prototype planning. Its specialist routing map is conditional and does not automatically run every assay, sequence or fluidic skill. Preserve unresolved specialist questions as gates. The SNP scenario in `references/instrument-free-genotyping.md` is optional illustration only; no target, instrument constraint, cost ceiling or readout is inherited from it.
+
+For biotechnology product requirements and literature-discovery examples, see the
+[dedicated usage guide](../documentation/biotechnology-and-literature-discovery.md).

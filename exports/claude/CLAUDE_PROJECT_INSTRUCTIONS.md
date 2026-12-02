@@ -1,5 +1,5 @@
 ARF version: 0.2.0
-Canonical SHA-256: ce3336c8a713a6f8ba1e906563f1a7c89445f851180a329c7b2c5682afcbb2bf
+Canonical SHA-256: c45d10eaab84dc45bd71a34188e4d2a8b24fca7ea8cff07fe6bdb2154b27cf18
 Generated snapshot; no automatic synchronization.
 
 # Claude Project instructions

@@ -83,7 +83,7 @@ def shell(title, content, version, active):
                ("Services", "documentation/service-access.md"), ("Validation", "reports/release-report.md"),
                ("Benchmarks", "reports/benchmark-results.md"), ("Audits", "reports/upstream-audit.md"),
                ("User guide", "README.md")]
-    links = ''.join(f'<a href="../{path}"' + (' aria-current="page"' if active == 'skills' and label == 'Skills' else '') + f'>{label}<span>{"Catalog" if label == "Skills" else "Read →"}</span></a>' for label, path in sources)
+    links = ''.join(f'<a href="../{path}"' + (' aria-current="page"' if active == label.lower() else '') + f'>{label}<span>{"Catalog" if label in {"Skills", "Agents"} else "Read →"}</span></a>' for label, path in sources)
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
@@ -250,6 +250,49 @@ def workflow(d, src):
 <section class="closing-note"><strong>A workflow definition is not evidence of execution.</strong><p>Host delegation, installed engines, original evidence and actual results must be recorded for each research run.</p>{source_link('workflows/README.md', 'Execution & receipt requirements')}</section>'''
 
 
+def agents_catalog(d, src):
+    rows = []
+    review_roles = set()
+    for agent in d['agents']:
+        name = agent['name']
+        text = src.text(agent['source'])
+        title = text.splitlines()[0].lstrip('# ')
+        scope = section(text, 'Role and scope')
+        scope_preview = scope.split('. ', 1)[0].rstrip('.') + '.'
+        stages = [(flow, st) for flow in d['flows'] for st in flow['stages'] if st['agent'] == name]
+        flows = {flow['id']: flow for flow, st in stages}
+        reviews = sum(st['independent_review'] for flow, st in stages)
+        if reviews:
+            review_roles.add(name)
+        skill_links = ''.join(f'<li><a href="skills.html#skill-{e(skill)}"><strong>{e(skill_title(skill))}</strong><span>{e(d["skill_map"][skill]["description"])}</span></a></li>' for skill in agent['skills'])
+        workflow_rows = []
+        for fid, flow in flows.items():
+            link = f'<a href="{FLOW}.html">{e(flow["name"])}</a>' if fid == FLOW else source_link('workflows/' + fid + '.json', flow['name'])
+            assignments = ', '.join(human(st['id']) + (' (independent review)' if st['independent_review'] else '') for f, st in stages if f['id'] == fid)
+            workflow_rows.append(f'<li>{link}<small>{e(assignments)}</small></li>')
+        prompt = f"Use the {name} role for my supplied research task. Read its canonical role and relevant skills, check required inputs, and report limitations. Record whether actual delegation was available; do not label a single-model role pass as independent review."
+        sections = ''.join(f'<details class="catalog-method"><summary>{e(heading)}</summary><p dir="auto">{e(section(text, heading))}</p></details>' for heading in ('Scientific quality', 'Tool permissions', 'Escalation', 'Handoff', 'Acceptance criteria'))
+        if '## Reporting contract\n' in text:
+            sections += '<details class="catalog-method"><summary>Reporting contract</summary><p>' + inline(section(text, 'Reporting contract')) + '</p></details>'
+        rows.append(f'''<details class="catalog-entry agent-entry" id="agent-{e(name)}" data-role data-search="{e(name + ' ' + title + ' ' + scope + ' ' + ' '.join(agent['skills']))}" data-workflows="{e(' '.join(flows))}" data-review="{'review' if reviews else 'other'}">
+<summary><span class="catalog-name"><strong>{e(title)}</strong><span class="catalog-description" dir="auto">{inline(scope_preview)}</span></span><span class="agent-assignment"><strong>{len(agent['skills'])}</strong> skills</span><span class="agent-assignment"><strong>{len(flows)}</strong> {'workflow' if len(flows) == 1 else 'workflows'}<small>{str(reviews) + (' review stage' if reviews == 1 else ' review stages') if reviews else 'No independent review stage'}</small></span><span class="catalog-chevron" aria-hidden="true">+</span></summary>
+<div class="catalog-expanded"><div class="catalog-detail-main"><section><h3>Role and scope</h3><p dir="auto">{inline(scope)}</p></section><div class="catalog-io"><section><h3>What to provide</h3><p dir="auto">{e(section(text, 'Required inputs'))}</p></section><section><h3>What you receive</h3><p dir="auto">{e(section(text, 'Expected outputs'))}</p></section></div>
+<section class="catalog-limits"><h3>Role boundaries</h3><p dir="auto">{e(section(text, 'Limitations'))}</p></section>{sections}
+<details class="catalog-method"><summary>Copy a role request</summary><div class="catalog-invocation"><code id="request-{e(name)}">{e(prompt)}</code><button type="button" data-copy="request-{e(name)}">Copy request</button></div><p class="catalog-help">This requests a role; it does not launch an agent or grant tool permissions.</p></details>
+<details class="catalog-provenance"><summary>Technical provenance</summary><dl><dt>Role identifier</dt><dd><code>{e(name)}</code></dd><dt>Canonical definition</dt><dd><code>{e(agent['source'])}</code></dd><dt>Native configuration</dt><dd><code>{e(agent['native_config'])}</code></dd><dt>Version</dt><dd>{e(agent['version'])}</dd></dl></details>
+<section class="agent-workflow-section"><h3>Workflow responsibilities</h3><ul class="catalog-workflows">{''.join(workflow_rows) or '<li>No workflow stage assigned in the definitions. This role can still be requested for an individual task.</li>'}</ul></section></div>
+<aside class="catalog-detail-side"><h3>Assigned skills <span>{len(agent['skills'])}</span></h3><p class="catalog-help">Open a skill to inspect its method and computational limits.</p><ul class="agent-skills">{skill_links}</ul></aside></div></details>''')
+    options = ''.join(f'<option value="{e(f["id"])}">{e(human(f["id"]))}</option>' for f in d['flows'])
+    return f'''<div class="catalog-heading"><div><div class="eyebrow">RESEARCH TEAM</div><h1>Know who does what.</h1><p class="lede">Explore each agent’s responsibilities, skills and handoffs. <br>Role definitions describe work; actual execution must be recorded separately.</p></div><span class="catalog-version">ARF {e(d['version'])}<br>Agent catalog</span></div>
+<div class="catalog-overview"><div><strong>{len(d['agents'])}</strong> agent roles</div><div><strong>{len(d['skills'])}</strong> registered skills</div><div><strong>{len(d['flows'])}</strong> workflows</div><div><strong>{len(review_roles)}</strong> roles assigned independent review</div></div>
+<div class="catalog-controls"><label class="catalog-search"><span>Search agents</span><input type="search" id="role-search" placeholder="Find a role, responsibility, or assigned skill…" aria-controls="agent-list" dir="auto"></label><div class="catalog-filter-row"><label>Workflow<select id="role-workflow"><option value="">All workflows</option>{options}</select></label><label>Review assignment<select id="role-review"><option value="">All roles</option><option value="review">Assigned independent review</option><option value="other">No independent review stage</option></select></label><button id="reset-roles" type="button">Clear filters</button></div></div>
+<div class="catalog-results"><span id="role-count" role="status" aria-live="polite">{len(d['agents'])} of {len(d['agents'])} agents</span><span>Alphabetical · select a role to explore</span></div>
+<div class="catalog-columns agent-columns" aria-hidden="true"><span>AGENT &amp; RESPONSIBILITY</span><span>SKILLS</span><span>WORKFLOWS</span><span></span></div><div id="agent-list">{''.join(rows)}</div>
+<div id="no-roles" class="catalog-empty" hidden><h2>No agents match these filters.</h2><p>Try another responsibility, or clear the filters above.</p></div>
+<noscript><p>All role details remain readable. Search and filters require JavaScript.</p></noscript>
+<div class="catalog-footnote"><strong>A role is not an execution record.</strong><p>Independent review labels describe workflow requirements, not completed reviews. Actual delegation, original-evidence access and scientific findings require separate evidence. Human review remains required.</p></div>'''
+
+
 def skills_catalog(d, src):
     """A task-oriented catalog; metadata stays in progressive disclosures."""
     rows = []
@@ -260,7 +303,7 @@ def skills_catalog(d, src):
         text = src.text(skill['path'])
         assigned = [a for a in d['agents'] if name in a['skills']]
         flows = [f for f in d['flows'] if any(name in st['skills'] for st in f['stages'])]
-        role_buttons = ''.join(f'<button class="role-filter" type="button" data-agent-filter="{e(a["name"])}">{e(human(a["name"]))}</button>' for a in assigned)
+        role_buttons = ''.join(f'<a class="role-filter" href="agents.html#agent-{e(a["name"])}">{e(human(a["name"]))}</a>' for a in assigned)
         flow_links = ''.join('<li>' + (f'<a href="{FLOW}.html#skill-{e(name)}">{e(f["name"])}</a>' if f['id'] == FLOW else source_link('workflows/' + f['id'] + '.json', f['name'])) + '</li>' for f in flows)
         steps = ''.join('<li>' + inline(re.sub(r'^\d+\.\s*', '', line)) + '</li>' for line in section(text, 'Method').splitlines() if line.strip())
         tool = ('<div class="catalog-tool"><span class="catalog-label">LOCAL OPERATION</span><h3><code>' + e(op) + '</code></h3><p>' + inline(d['tools'][op][1]) + '</p><details><summary>Required tool input fields</summary><p>' + inline(d['tools'][op][0]) + '</p></details></div>') if op else '<div class="catalog-procedure"><span class="catalog-label">EXECUTION BOUNDARY</span><p>This skill provides a scientific procedure. No local computational operation is mapped in the registry; external tools may be needed.</p></div>'
@@ -272,7 +315,7 @@ def skills_catalog(d, src):
 <section class="catalog-limits"><h3>Scientific limitations</h3><p dir="auto">{e(section(text, 'Limitations'))}</p></section>
 <details class="catalog-method"><summary>Failure and escalation</summary><p>{e(section(text, 'Failure and escalation'))}</p></details>
 <details class="catalog-provenance"><summary>Technical provenance</summary><dl><dt>Canonical source</dt><dd><code>{e(skill['path'])}</code></dd><dt>Version</dt><dd>{e(skill['version'])}</dd><dt>SHA-256</dt><dd><code>{e(skill['sha256'])}</code></dd><dt>Origin</dt><dd>{e(skill['provenance'])}</dd></dl></details></div>
-<aside class="catalog-detail-side">{tool}<section><h3>Assigned agents <span>{len(assigned)}</span></h3><p class="catalog-help">Select an agent to see its assigned skills.</p><div class="role-buttons">{role_buttons or '<p>No registry assignment.</p>'}</div></section><section><h3>Used in workflows <span>{len(flows)}</span></h3><ul class="catalog-workflows">{flow_links or '<li>No workflow assignment recorded.</li>'}</ul></section><p class="catalog-validation">{e(skill['validation'])}</p></aside></div></details>''')
+<aside class="catalog-detail-side">{tool}<section><h3>Assigned agents <span>{len(assigned)}</span></h3><p class="catalog-help">Select an agent to inspect its role and assigned skills.</p><div class="role-buttons">{role_buttons or '<p>No registry assignment.</p>'}</div></section><section><h3>Used in workflows <span>{len(flows)}</span></h3><ul class="catalog-workflows">{flow_links or '<li>No workflow assignment recorded.</li>'}</ul></section><p class="catalog-validation">{e(skill['validation'])}</p></aside></div></details>''')
     agent_options = ''.join(f'<option value="{e(a["name"])}">{e(human(a["name"]))}</option>' for a in d['agents'])
     return f'''<div class="catalog-heading"><div><div class="eyebrow">CAPABILITY LIBRARY</div><h1>Find the right research skill.</h1><p class="lede">Choose a capability, check its requirements, and copy its invocation. <br>Every skill keeps its scientific scope and limitations visible.</p></div><span class="catalog-version">ARF {e(d['version'])}<br>Local catalog</span></div>
 <div class="catalog-overview"><div><strong>{len(d['skills'])}</strong> skills</div><div><strong>{tool_count}</strong> with a local tool</div><div><strong>{len(d['skills']) - tool_count}</strong> guided procedures</div><div><strong>{len(d['agents'])}</strong> assigned agent roles</div></div>
@@ -328,13 +371,15 @@ def render(root=ROOT):
     root = Path(root).resolve()
     src, data = load(root)
     catalog = shell('Skills', skills_catalog(data, src), data['version'], 'skills')
-    output = {'skills.html': catalog, 'index.html': shell('Overview', overview(data), data['version'], 'overview'),
+    output = {'agents.html': shell('Agents', agents_catalog(data, src), data['version'], 'agents'), 'skills.html': catalog, 'index.html': shell('Overview', overview(data), data['version'], 'overview'),
               FLOW + '.html': shell('Workflows', workflow(data, src), data['version'], 'workflow')}
     # Every repository-source link gets a readable local HTML companion.
     pending = list(output)
     def page_name(path):
         if path == 'registry/skills.json':
             return 'skills.html'
+        if path == 'registry/agents.json':
+            return 'agents.html'
         return 'read-' + hashlib.sha256(path.encode()).hexdigest()[:16] + '.html'
     while pending:
         name = pending.pop()
@@ -352,6 +397,7 @@ def render(root=ROOT):
         output[name] = output[name].replace('Two HTML pages. Library links open existing Markdown or JSON sources.', 'Local HTML library generated from canonical sources.').replace('Source ↗', 'Read →')
     # Preserve existing bookmarks to the formerly generic registry view.
     output['read-' + hashlib.sha256(b'registry/skills.json').hexdigest()[:16] + '.html'] = output['skills.html']
+    output['read-' + hashlib.sha256(b'registry/agents.json').hexdigest()[:16] + '.html'] = output['agents.html']
     for name in ('dashboard.css', 'catalog.css', 'dashboard.js'):
         output['assets/' + name] = src.text((ASSETS / name).as_posix())
     src.text('tools/build_dashboard.py')

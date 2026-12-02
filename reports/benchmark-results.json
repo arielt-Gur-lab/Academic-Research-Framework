@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "executed_at_utc": "2026-12-02T18:52:52.052103+00:00",
+  "executed_at_utc": "2026-12-02T19:01:57.319363+00:00",
   "framework_version": "0.2.0",
   "python_version": "3.12.14",
   "python_executable": "C:\\Users\\Ariel\\OneDrive\\מסמכים\\ChatGPT\\academic skills\\Academic-Research-Framework\\.venv\\Scripts\\python.exe",
@@ -10,9 +10,9 @@
     "benchmarks/run.py"
   ],
   "git": {
-    "commit": "db546e2cbf39e9eafc32edb6592490b4ee20bcfa",
+    "commit": "bad430b9a201425b6e248362fcbbcc39028b355b",
     "commit_exit_code": 0,
-    "status": "M  .agents/skills/academic-writing-improvement/SKILL.md\nM  .agents/skills/accession-number-validation/SKILL.md\nM  .agents/skills/amino-acid-variant-analysis/SKILL.md\nA  .agents/skills/assay-user-experience-design/SKILL.md\nA  .agents/skills/biosensor-development/SKILL.md\nA  .agents/skills/biotechnology-prototyping/SKILL.md\nM  .agents/skills/blast-search-and-interpretation/SKILL.md\nM  .agents/skills/citation-verification/SKILL.md\nM  .agents/skills/claim-evidence-mapping/SKILL.md\nM  .agents/skills/critical-paper-reading/SKILL.md\nM  .agents/skills/data-integrity-validation/SKILL.md\nM  .agents/skills/doi-validation/SKILL.md\nM  .agents/skills/experimental-design-review/SKILL.md\nM  .agents/skills/fasta-quality-control/SKILL.md\nM  .agents/skills/hypothesis-development/SKILL.md\nM  .agents/skills/in-silico-pcr/SKILL.md\nA  .agents/skills/interactive-scientific-reporting/SKILL.md\nM  .agents/skills/laboratory-record-management/SKILL.md\nM  .agents/skills/manuscript-review/SKILL.md\nM  .agents/skills/manuscript-writing/SKILL.md\nM  .agents/skills/microbial-taxonomy-interpretation/SKILL.md\nA  .agents/skills/microfluidic-system-design/SKILL.md\nA  .agents/skills/molecular-assay-development/SKILL.md\nM  .agents/skills/ncbi-database-search/SKILL.md\nM  .agents/skills/nucleotide-variant-analysis/SKILL.md\nM  .agents/skills/pcr-troubleshooting/SKILL.md\nM  .agents/skills/phylogenetic-analysis/SKILL.md\nM  .agents/skills/primer-specificity-validation/SKILL.md\nA  .agents/skills/product-cost-optimization/SKILL.md\nM  .agents/skills/protein-functional-annotation/SKILL.md\nM  .agents/skills/reading-frame-validation/SKILL.md\nM  .agents/skills/reference-sequence-validation/SKILL.md\nM  .agents/skills/reproducibility-audit/SKILL.md\nM  .agents/skills/research-code-review/SKILL.md\nM  .agents/skills/research-file-organization/SKILL.md\nM  .agents/skills/research-gap-identification/SKILL.md\nM  .agents/skills/research-progress-review/SKILL.md\nM  .agents/skills/research-proposal-development/SKILL.md\nM  .agents/skills/research-report-generation/SKILL.md\nM  .agents/skills/research-task-management/SKILL.md\nM  .agents/skills/restriction-enzyme-analysis/SKILL.md\nM  .agents/skills/sample-metadata-management/SKILL.md\nM  .agents/skills/sanger-ab1-quality-control/SKILL.md\nM  .agents/skills/scientific-literature-search/SKILL.md\nM  .agents/skills/scientific-peer-review/SKILL.md\nM  .agents/skills/scientific-presentation/SKILL.md\nM  .agents/skills/scientific-visualization/SKILL.md\nM  .agents/skills/sequence-alignment-validation/SKILL.md\nM  .agents/skills/statistical-analysis/SKILL.md\nM  .agents/skills/statistical-assumption-validation/SKILL.md\nM  .agents/skills/systematic-literature-review/SKILL.md\nA  .agents/skills/technology-feasibility-assessment/SKILL.md\nA  .claude/agents/academic-mentor.md\nA  .claude/agents/bioinformatics-specialist.md\nA  .claude/agents/biotechnology-product-engineer.md\nA  .claude/agents/evidence-validator.md\nA  .claude/agents/experimental-designer.md\nA  .claude/agents/literature-researcher.md\nA  .claude/agents/molecular-biology-specialist.md\nA  .claude/agents/reproducibility-auditor.md\nA  .claude/agents/research-data-manager.md\nA  .claude/agents/research-director.md\nA  .claude/agents/scientific-reviewer.md\nA  .claude/agents/scientific-writer.md\nA  .claude/agents/statistical-analyst.md\nA  .claude/skills/academic-writing-improvement/SKILL.md\nA  .claude/skills/accession-number-validation/SKILL.md\nA  .claude/skills/amino-acid-variant-analysis/SKILL.md\nA  .claude/skills/assay-user-experience-design/SKILL.md\nA  .claude/skills/biosensor-development/SKILL.md\nA  .claude/skills/biotechnology-prototyping/SKILL.md\nA  .claude/skills/blast-search-and-interpretation/SKILL.md\nA  .claude/skills/citation-verification/SKILL.md\nA  .claude/skills/claim-evidence-mapping/SKILL.md\nA  .claude/skills/critical-paper-reading/SKILL.md\nA  .claude/skills/data-integrity-validation/SKILL.md\nA  .claude/skills/doi-validation/SKILL.md\nA  .claude/skills/experimental-design-review/SKILL.md\nA  .claude/skills/fasta-quality-control/SKILL.md\nA  .claude/skills/hypothesis-development/SKILL.md\nA  .claude/skills/in-silico-pcr/SKILL.md\nA  .claude/skills/interactive-scientific-reporting/SKILL.md\nA  .claude/skills/laboratory-record-management/SKILL.md\nA  .claude/skills/manuscript-review/SKILL.md\nA  .claude/skills/manuscript-writing/SKILL.md\nA  .claude/skills/microbial-taxonomy-interpretation/SKILL.md\nA  .claude/skills/microfluidic-system-design/SKILL.md\nA  .claude/skills/molecular-assay-development/SKILL.md\nA  .claude/skills/ncbi-database-search/SKILL.md\nA  .claude/skills/nucleotide-variant-analysis/SKILL.md\nA  .claude/skills/pcr-troubleshooting/SKILL.md\nA  .claude/skills/phylogenetic-analysis/SKILL.md\nA  .claude/skills/primer-specificity-validation/SKILL.md\nA  .claude/skills/product-cost-optimization/SKILL.md\nA  .claude/skills/protein-functional-annotation/SKILL.md\nA  .claude/skills/reading-frame-validation/SKILL.md\nA  .claude/skills/reference-sequence-validation/SKILL.md\nA  .claude/skills/reproducibility-audit/SKILL.md\nA  .claude/skills/research-code-review/SKILL.md\nA  .claude/skills/research-file-organization/SKILL.md\nA  .claude/skills/research-gap-identification/SKILL.md\nA  .claude/skills/research-progress-review/SKILL.md\nA  .claude/skills/research-proposal-development/SKILL.md\nA  .claude/skills/research-report-generation/SKILL.md\nA  .claude/skills/research-task-management/SKILL.md\nA  .claude/skills/restriction-enzyme-analysis/SKILL.md\nA  .claude/skills/sample-metadata-management/SKILL.md\nA  .claude/skills/sanger-ab1-quality-control/SKILL.md\nA  .claude/skills/scientific-literature-search/SKILL.md\nA  .claude/skills/scientific-peer-review/SKILL.md\nA  .claude/skills/scientific-presentation/SKILL.md\nA  .claude/skills/scientific-visualization/SKILL.md\nA  .claude/skills/sequence-alignment-validation/SKILL.md\nA  .claude/skills/statistical-analysis/SKILL.md\nA  .claude/skills/statistical-assumption-validation/SKILL.md\nA  .claude/skills/systematic-literature-review/SKILL.md\nA  .claude/skills/technology-feasibility-assessment/SKILL.md\nM  .codex/agents/academic-mentor.toml\nM  .codex/agents/bioinformatics-specialist.toml\nA  .codex/agents/biotechnology-product-engineer.toml\nM  .codex/agents/evidence-validator.toml\nM  .codex/agents/experimental-designer.toml\nM  .codex/agents/literature-researcher.toml\nM  .codex/agents/molecular-biology-specialist.toml\nM  .codex/agents/reproducibility-auditor.toml\nM  .codex/agents/research-data-manager.toml\nM  .codex/agents/research-director.toml\nM  .codex/agents/scientific-reviewer.toml\nM  .codex/agents/scientific-writer.toml\nM  .codex/agents/statistical-analyst.toml\nM  CHANGELOG.md\nA  CLAUDE.md\nM  README.md\nM  VERSION\nM  agents/portable-definitions/academic-mentor.md\nM  agents/portable-definitions/bioinformatics-specialist.md\nA  agents/portable-definitions/biotechnology-product-engineer.md\nM  agents/portable-definitions/evidence-validator.md\nM  agents/portable-definitions/experimental-designer.md\nM  agents/portable-definitions/literature-researcher.md\nM  agents/portable-definitions/molecular-biology-specialist.md\nM  agents/portable-definitions/reproducibility-auditor.md\nM  agents/portable-definitions/research-data-manager.md\nM  agents/portable-definitions/research-director.md\nM  agents/portable-definitions/scientific-reviewer.md\nM  agents/portable-definitions/scientific-writer.md\nM  agents/portable-definitions/statistical-analyst.md\nA  dashboard/assets/catalog.css\nA  dashboard/assets/dashboard.css\nA  dashboard/assets/dashboard.js\nA  dashboard/index.html\nA  dashboard/manifest.json\nA  dashboard/read-00bd571d92851fa4.html\nA  dashboard/read-03e7e63ace7da746.html\nA  dashboard/read-1fa2d439a58b1673.html\nA  dashboard/read-1fb4a9c823514b58.html\nA  dashboard/read-2babf4c385f9d73e.html\nA  dashboard/read-3160220040f41cc0.html\nA  dashboard/read-319200cc654e872f.html\nA  dashboard/read-3a78d8de00ecf500.html\nA  dashboard/read-3b071b0543339d95.html\nA  dashboard/read-451ea65e614495fb.html\nA  dashboard/read-4d2cace23cf1ea10.html\nA  dashboard/read-4f5e5d8d64c88431.html\nA  dashboard/read-5b182a4868869f47.html\nA  dashboard/read-5cda40635448c44a.html\nA  dashboard/read-65ae4c7bb09c8692.html\nA  dashboard/read-6a03fc6701f3f8a7.html\nA  dashboard/read-6b4fef7ff1393092.html\nA  dashboard/read-6c496b01c69d15e5.html\nA  dashboard/read-6d840943e939640d.html\nA  dashboard/read-7dc2cd9c509495b6.html\nA  dashboard/read-82cd6f4609350b4d.html\nA  dashboard/read-854b5a6ce107ee3f.html\nA  dashboard/read-8c61e6b16db459c8.html\nA  dashboard/read-8f9c3571e47c5f16.html\nA  dashboard/read-998d1507882ae480.html\nA  dashboard/read-9dec3bbb491448ba.html\nA  dashboard/read-9e86592e76a01a92.html\nA  dashboard/read-a28d226ca7bb1248.html\nA  dashboard/read-ab14294fa0717d25.html\nA  dashboard/read-af9af87639a0c57f.html\nA  dashboard/read-b335630551682c19.html\nA  dashboard/read-bcc2e457d2d2c5c5.html\nA  dashboard/read-c1a3d897cd0a82fb.html\nA  dashboard/read-c5ebe2203ce65d40.html\nA  dashboard/read-ce6ebdb10edf6761.html\nA  dashboard/read-d0d80776f1ee642c.html\nA  dashboard/read-e8f70cd53e71e234.html\nA  dashboard/read-efafdbbb158f1b4a.html\nA  dashboard/read-f476db6db611d620.html\nA  dashboard/read-fa48f65475999aa8.html\nA  dashboard/sequence-reference-variants.html\nA  dashboard/skills.html\nM  documentation/architecture.md\nA  documentation/claude.md\nA  documentation/scientific-reporting.md\nM  documentation/service-access.md\nM  exports/chatgpt/CHATGPT_AGENT_REGISTRY.md\nM  exports/chatgpt/CHATGPT_COMPATIBILITY.md\nM  exports/chatgpt/CHATGPT_CORE_SKILLS.md\nM  exports/chatgpt/CHATGPT_PROJECT_INSTRUCTIONS.md\nM  exports/chatgpt/CHATGPT_SKILL_INDEX.md\nM  exports/chatgpt/CHATGPT_USAGE_EXAMPLES.md\nM  exports/chatgpt/MANIFEST.json\nA  exports/claude/CLAUDE_AGENT_REGISTRY.md\nA  exports/claude/CLAUDE_COMPATIBILITY.md\nA  exports/claude/CLAUDE_CORE_SKILLS.md\nA  exports/claude/CLAUDE_PROJECT_INSTRUCTIONS.md\nA  exports/claude/CLAUDE_SKILL_INDEX.md\nA  exports/claude/CLAUDE_USAGE_EXAMPLES.md\nA  exports/claude/MANIFEST.json\nA  references/consensus-literature-discovery.md\nA  references/instrument-free-genotyping.md\nM  registry/agents.json\nM  registry/export-manifest.json\nM  registry/skills.json\nM  reports/benchmark-results.json\nM  reports/benchmark-results.md\nA  reports/benchmark-runs/2026-12-02T18-17-03.475244_00-00.json\nA  reports/benchmark-runs/2026-12-02T18-17-20.131548_00-00.json\nA  reports/benchmark-runs/2026-12-02T18-38-53.972533_00-00.json\nA  reports/benchmark-runs/2026-12-02T18-39-54.805905_00-00.json\nA  reports/benchmark-runs/2026-12-02T18-47-12.063990_00-00.json\nA  reports/biotechnology-consensus-tests.txt\nA  reports/biotechnology-consensus-update.md\nA  reports/claude-compatibility-status.md\nA  reports/dashboard-preview/review.html\nA  reports/dashboard-preview/skills-desktop.jpg\nA  reports/dashboard-preview/skills-expanded.jpg\nA  reports/dashboard-preview/skills-mobile.jpg\nA  reports/output-format-audit.json\nA  reports/output-format-audit.md\nAM reports/release-0.2.0-tests.txt\nA  reports/release-0.2.0.md\nA  reports/scientific-reporting-example/inputs/alignment.json\nA  reports/scientific-reporting-example/inputs/evidence.json\nA  reports/scientific-reporting-example/inputs/fasta.json\nA  reports/scientific-reporting-example/inputs/original_sequences.fasta\nA  reports/scientific-reporting-example/inputs/pcr.json\nA  reports/scientific-reporting-example/inputs/reference.json\nA  reports/scientific-reporting-example/inputs/restriction.json\nA  reports/scientific-reporting-example/inputs/summary.json\nA  reports/scientific-reporting-example/inputs/variant.json\nA  reports/scientific-reporting-example/provenance/browser/sequence_findings-desktop.png\nA  reports/scientific-reporting-example/provenance/browser/sequence_findings-download.json\nA  reports/scientific-reporting-example/provenance/browser/verification.json\nA  reports/scientific-reporting-example/provenance/execution_log.json\nA  reports/scientific-reporting-example/provenance/manifest.json\nA  reports/scientific-reporting-example/reports/integrated_research.html\nA  reports/scientific-reporting-example/reports/integrated_research.json\nA  reports/scientific-reporting-example/reports/literature_evidence.html\nA  reports/scientific-reporting-example/reports/literature_evidence.json\nA  reports/scientific-reporting-example/reports/rtl_example.html\nA  reports/scientific-reporting-example/reports/rtl_example.json\nA  reports/scientific-reporting-example/reports/sequence_findings.html\nA  reports/scientific-reporting-example/reports/sequence_findings.json\nA  reports/scientific-reporting-example/results/alignment.json\nA  reports/scientific-reporting-example/results/evidence.json\nA  reports/scientific-reporting-example/results/fasta.json\nA  reports/scientific-reporting-example/results/interpretation.json\nA  reports/scientific-reporting-example/results/pcr.json\nA  reports/scientific-reporting-example/results/reference.json\nA  reports/scientific-reporting-example/results/restriction.json\nA  reports/scientific-reporting-example/results/summary.json\nA  reports/scientific-reporting-example/results/variant.json\nA  reports/scientific-reporting-final/inputs/alignment.json\nA  reports/scientific-reporting-final/inputs/evidence.json\nA  reports/scientific-reporting-final/inputs/fasta.json\nA  reports/scientific-reporting-final/inputs/original_sequences.fasta\nA  reports/scientific-reporting-final/inputs/pcr.json\nA  reports/scientific-reporting-final/inputs/reference.json\nA  reports/scientific-reporting-final/inputs/restriction.json\nA  reports/scientific-reporting-final/inputs/summary.json\nA  reports/scientific-reporting-final/inputs/variant.json\nA  reports/scientific-reporting-final/provenance/browser/alignment-section.png\nA  reports/scientific-reporting-final/provenance/browser/evidence-section.png\nA  reports/scientific-reporting-final/provenance/browser/integrated_research-desktop.png\nA  reports/scientific-reporting-final/provenance/browser/integrated_research-download.json\nA  reports/scientific-reporting-final/provenance/browser/integrated_research-mobile.png\nA  reports/scientific-reporting-final/provenance/browser/integrated_research-print.png\nA  reports/scientific-reporting-final/provenance/browser/integrated_research.pdf\nA  reports/scientific-reporting-final/provenance/browser/literature_evidence-desktop.png\nA  reports/scientific-reporting-final/provenance/browser/literature_evidence-download.json\nA  reports/scientific-reporting-final/provenance/browser/literature_evidence-mobile.png\nA  reports/scientific-reporting-final/provenance/browser/literature_evidence-print.png\nA  reports/scientific-reporting-final/provenance/browser/literature_evidence.pdf\nA  reports/scientific-reporting-final/provenance/browser/long-identifier-mobile.png\nA  reports/scientific-reporting-final/provenance/browser/rtl_example-desktop.png\nA  reports/scientific-reporting-final/provenance/browser/rtl_example-download.json\nA  reports/scientific-reporting-final/provenance/browser/rtl_example-mobile.png\nA  reports/scientific-reporting-final/provenance/browser/rtl_example-print.png\nA  reports/scientific-reporting-final/provenance/browser/rtl_example.pdf\nA  reports/scientific-reporting-final/provenance/browser/sequence_findings-desktop.png\nA  reports/scientific-reporting-final/provenance/browser/sequence_findings-download.json\nA  reports/scientific-reporting-final/provenance/browser/sequence_findings-mobile.png\nA  reports/scientific-reporting-final/provenance/browser/sequence_findings-print.png\nA  reports/scientific-reporting-final/provenance/browser/sequence_findings.pdf\nA  reports/scientific-reporting-final/provenance/browser/variant-section.png\nA  reports/scientific-reporting-final/provenance/browser/verification.json\nA  reports/scientific-reporting-final/provenance/execution_log.json\nA  reports/scientific-reporting-final/provenance/manifest.json\nA  reports/scientific-reporting-final/reports/integrated_research.html\nA  reports/scientific-reporting-final/reports/integrated_research.json\nA  reports/scientific-reporting-final/reports/literature_evidence.html\nA  reports/scientific-reporting-final/reports/literature_evidence.json\nA  reports/scientific-reporting-final/reports/rtl_example.html\nA  reports/scientific-reporting-final/reports/rtl_example.json\nA  reports/scientific-reporting-final/reports/sequence_findings.html\nA  reports/scientific-reporting-final/reports/sequence_findings.json\nA  reports/scientific-reporting-final/results/alignment.json\nA  reports/scientific-reporting-final/results/evidence.json\nA  reports/scientific-reporting-final/results/fasta.json\nA  reports/scientific-reporting-final/results/interpretation.json\nA  reports/scientific-reporting-final/results/pcr.json\nA  reports/scientific-reporting-final/results/reference.json\nA  reports/scientific-reporting-final/results/restriction.json\nA  reports/scientific-reporting-final/results/summary.json\nA  reports/scientific-reporting-final/results/variant.json\nA  reports/scientific-reporting-status.md\nA  reports/scientific-reporting-usage.json\nA  reports/scientific-reporting-verified/inputs/alignment.json\nA  reports/scientific-reporting-verified/inputs/evidence.json\nA  reports/scientific-reporting-verified/inputs/fasta.json\nA  reports/scientific-reporting-verified/inputs/original_sequences.fasta\nA  reports/scientific-reporting-verified/inputs/pcr.json\nA  reports/scientific-reporting-verified/inputs/reference.json\nA  reports/scientific-reporting-verified/inputs/restriction.json\nA  reports/scientific-reporting-verified/inputs/summary.json\nA  reports/scientific-reporting-verified/inputs/variant.json\nA  reports/scientific-reporting-verified/provenance/browser/alignment-section.png\nA  reports/scientific-reporting-verified/provenance/browser/evidence-section.png\nA  reports/scientific-reporting-verified/provenance/browser/integrated_research-desktop.png\nA  reports/scientific-reporting-verified/provenance/browser/integrated_research-download.json\nA  reports/scientific-reporting-verified/provenance/browser/integrated_research-mobile.png\nA  reports/scientific-reporting-verified/provenance/browser/integrated_research-print.png\nA  reports/scientific-reporting-verified/provenance/browser/integrated_research.pdf\nA  reports/scientific-reporting-verified/provenance/browser/literature_evidence-desktop.png\nA  reports/scientific-reporting-verified/provenance/browser/literature_evidence-download.json\nA  reports/scientific-reporting-verified/provenance/browser/literature_evidence-mobile.png\nA  reports/scientific-reporting-verified/provenance/browser/literature_evidence-print.png\nA  reports/scientific-reporting-verified/provenance/browser/literature_evidence.pdf\nA  reports/scientific-reporting-verified/provenance/browser/rtl_example-desktop.png\nA  reports/scientific-reporting-verified/provenance/browser/rtl_example-download.json\nA  reports/scientific-reporting-verified/provenance/browser/rtl_example-mobile.png\nA  reports/scientific-reporting-verified/provenance/browser/rtl_example-print.png\nA  reports/scientific-reporting-verified/provenance/browser/rtl_example.pdf\nA  reports/scientific-reporting-verified/provenance/browser/sequence_findings-desktop.png\nA  reports/scientific-reporting-verified/provenance/browser/sequence_findings-download.json\nA  reports/scientific-reporting-verified/provenance/browser/sequence_findings-mobile.png\nA  reports/scientific-reporting-verified/provenance/browser/sequence_findings-print.png\nA  reports/scientific-reporting-verified/provenance/browser/sequence_findings.pdf\nA  reports/scientific-reporting-verified/provenance/browser/variant-section.png\nA  reports/scientific-reporting-verified/provenance/browser/verification.json\nA  reports/scientific-reporting-verified/provenance/execution_log.json\nA  reports/scientific-reporting-verified/provenance/manifest.json\nA  reports/scientific-reporting-verified/reports/integrated_research.html\nA  reports/scientific-reporting-verified/reports/integrated_research.json\nA  reports/scientific-reporting-verified/reports/literature_evidence.html\nA  reports/scientific-reporting-verified/reports/literature_evidence.json\nA  reports/scientific-reporting-verified/reports/rtl_example.html\nA  reports/scientific-reporting-verified/reports/rtl_example.json\nA  reports/scientific-reporting-verified/reports/sequence_findings.html\nA  reports/scientific-reporting-verified/reports/sequence_findings.json\nA  reports/scientific-reporting-verified/results/alignment.json\nA  reports/scientific-reporting-verified/results/evidence.json\nA  reports/scientific-reporting-verified/results/fasta.json\nA  reports/scientific-reporting-verified/results/interpretation.json\nA  reports/scientific-reporting-verified/results/pcr.json\nA  reports/scientific-reporting-verified/results/reference.json\nA  reports/scientific-reporting-verified/results/restriction.json\nA  reports/scientific-reporting-verified/results/summary.json\nA  reports/scientific-reporting-verified/results/variant.json\nA  tests/report_browser.cjs\nA  tests/test_dashboard.py\nM  tests/test_export.py\nM  tests/test_integrations.py\nA  tests/test_reporting.py\nM  tools/arf.py\nA  tools/build_dashboard.py\nA  tools/dashboard_assets/catalog.css\nA  tools/dashboard_assets/dashboard.css\nA  tools/dashboard_assets/dashboard.js\nM  tools/export.py\nA  tools/report.py\nA  tools/report_assets/report.css\nA  tools/report_assets/report.js\nA  tools/report_examples.py\nM  tools/validate.py\nM  workflows/README.md\nA  workflows/biotechnology-product-development.json\nM  workflows/hypothesis-design-review.json\nM  workflows/literature-evidence-summary.json\nM  workflows/manuscript-verification-revision.json\nM  workflows/primer-specificity-assessment.json\nM  workflows/published-study-replication.json\nM  workflows/research-status-action-plan.json\nM  workflows/sequence-reference-variants.json",
+    "status": "M CHANGELOG.md\n M CLAUDE.md\n M README.md\n M dashboard/assets/catalog.css\n M dashboard/assets/dashboard.js\n M dashboard/index.html\n M dashboard/manifest.json\n M dashboard/read-00bd571d92851fa4.html\n M dashboard/read-03e7e63ace7da746.html\n M dashboard/read-1fa2d439a58b1673.html\n M dashboard/read-1fb4a9c823514b58.html\n M dashboard/read-2babf4c385f9d73e.html\n M dashboard/read-3160220040f41cc0.html\n M dashboard/read-319200cc654e872f.html\n M dashboard/read-3a78d8de00ecf500.html\n M dashboard/read-3b071b0543339d95.html\n M dashboard/read-451ea65e614495fb.html\n M dashboard/read-4d2cace23cf1ea10.html\n M dashboard/read-4f5e5d8d64c88431.html\n M dashboard/read-5b182a4868869f47.html\n M dashboard/read-5cda40635448c44a.html\n M dashboard/read-65ae4c7bb09c8692.html\n M dashboard/read-6a03fc6701f3f8a7.html\n M dashboard/read-6b4fef7ff1393092.html\n M dashboard/read-6c496b01c69d15e5.html\n M dashboard/read-6d840943e939640d.html\n M dashboard/read-7dc2cd9c509495b6.html\n M dashboard/read-82cd6f4609350b4d.html\n M dashboard/read-854b5a6ce107ee3f.html\n M dashboard/read-8c61e6b16db459c8.html\n M dashboard/read-8f9c3571e47c5f16.html\n M dashboard/read-998d1507882ae480.html\n M dashboard/read-9dec3bbb491448ba.html\n M dashboard/read-9e86592e76a01a92.html\n M dashboard/read-a28d226ca7bb1248.html\n M dashboard/read-ab14294fa0717d25.html\n M dashboard/read-af9af87639a0c57f.html\n M dashboard/read-b335630551682c19.html\n M dashboard/read-bcc2e457d2d2c5c5.html\n M dashboard/read-c1a3d897cd0a82fb.html\n M dashboard/read-c5ebe2203ce65d40.html\n M dashboard/read-ce6ebdb10edf6761.html\n M dashboard/read-d0d80776f1ee642c.html\n M dashboard/read-e8f70cd53e71e234.html\n M dashboard/read-efafdbbb158f1b4a.html\n M dashboard/read-f476db6db611d620.html\n M dashboard/read-fa48f65475999aa8.html\n M dashboard/sequence-reference-variants.html\n M dashboard/skills.html\n M exports/chatgpt/CHATGPT_AGENT_REGISTRY.md\n M exports/chatgpt/CHATGPT_COMPATIBILITY.md\n M exports/chatgpt/CHATGPT_CORE_SKILLS.md\n M exports/chatgpt/CHATGPT_PROJECT_INSTRUCTIONS.md\n M exports/chatgpt/CHATGPT_SKILL_INDEX.md\n M exports/chatgpt/CHATGPT_USAGE_EXAMPLES.md\n M exports/chatgpt/MANIFEST.json\n M exports/claude/CLAUDE_AGENT_REGISTRY.md\n M exports/claude/CLAUDE_COMPATIBILITY.md\n M exports/claude/CLAUDE_CORE_SKILLS.md\n M exports/claude/CLAUDE_PROJECT_INSTRUCTIONS.md\n M exports/claude/CLAUDE_SKILL_INDEX.md\n M exports/claude/CLAUDE_USAGE_EXAMPLES.md\n M exports/claude/MANIFEST.json\n M registry/export-manifest.json\n M reports/benchmark-results.json\n M reports/benchmark-results.md\n M tests/test_dashboard.py\n M tools/build_dashboard.py\n M tools/dashboard_assets/catalog.css\n M tools/dashboard_assets/dashboard.js\n M workflows/README.md\n?? dashboard/agents.html\n?? documentation/biotechnology-and-literature-discovery.md\n?? reports/agents-dashboard-tests.txt\n?? reports/benchmark-runs/2026-12-02T18-58-32.241112_00-00.json\n?? reports/dashboard-preview/agents-desktop.jpg\n?? reports/dashboard-preview/agents-expanded.jpg\n?? reports/dashboard-preview/agents-mobile.jpg",
     "status_exit_code": 0
   },
   "fixture_sha256": "54f08ed31b9d5db21bf8a346bc3796366984a284d6b7470e587dca6465bdba11",
@@ -99,7 +99,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 337900
+      "elapsed_ns": 342800
     },
     {
       "id": "doi-metadata-mismatch",
@@ -185,7 +185,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 194400
+      "elapsed_ns": 122400
     },
     {
       "id": "doi-service-failure",
@@ -260,7 +260,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 76000
+      "elapsed_ns": 41100
     },
     {
       "id": "citation-unsupported-extrapolation",
@@ -384,7 +384,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 101200
+      "elapsed_ns": 89200
     },
     {
       "id": "variant-missense",
@@ -501,7 +501,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 72500
+      "elapsed_ns": 66700
     },
     {
       "id": "variant-reference-disagreement",
@@ -568,7 +568,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 51000
+      "elapsed_ns": 45300
     },
     {
       "id": "frame-incomplete-codon",
@@ -643,7 +643,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 53200
+      "elapsed_ns": 52400
     },
     {
       "id": "frame-wrong-offset",
@@ -718,7 +718,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 44400
+      "elapsed_ns": 43300
     },
     {
       "id": "reference-missing-accession",
@@ -782,7 +782,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 33100
+      "elapsed_ns": 31400
     },
     {
       "id": "reference-version-mismatch",
@@ -845,7 +845,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 97400
+      "elapsed_ns": 75700
     },
     {
       "id": "sample-leading-zeros",
@@ -950,7 +950,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 99300
+      "elapsed_ns": 90800
     },
     {
       "id": "fasta-ambiguous-dna",
@@ -1065,7 +1065,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 60100
+      "elapsed_ns": 60400
     },
     {
       "id": "fasta-invalid-symbol",
@@ -1158,7 +1158,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 47300
+      "elapsed_ns": 44900
     },
     {
       "id": "blast-short-perfect-hit",
@@ -1337,7 +1337,7 @@
           "human_review": "pending"
         }
       ],
-      "elapsed_ns": 116200
+      "elapsed_ns": 112200
     },
     {
       "id": "contradictory-agent-findings",
