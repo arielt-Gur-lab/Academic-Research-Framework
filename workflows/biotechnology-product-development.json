@@ -296,7 +296,34 @@
       "rendered report checked when generated; otherwise NOT TESTED"
     ],
     "audience": "human",
-    "ledger_compatibility": "Requires/produces IDs remain stable. New runs enforce output_contracts; historical ledgers without content_contract retain legacy semantics. Optional presentation companions remain additive."
+    "ledger_compatibility": "Requires/produces IDs remain stable. New runs enforce output_contracts; historical ledgers without content_contract retain legacy semantics. Optional presentation companions remain additive.",
+    "component_profile": {
+      "families": [
+        "table",
+        "matrix",
+        "scatter",
+        "interval",
+        "timeline",
+        "layout"
+      ],
+      "inputs": [
+        "requirements, supplied quantitative performance, currency, cost basis and status, prototype gates and control allocation"
+      ],
+      "conditional": [
+        "layout only when positions supplied",
+        "interval only for documented bounds"
+      ],
+      "native": [
+        "budget",
+        "requirements",
+        "prototype protocol",
+        "performance evidence",
+        "test logs"
+      ],
+      "selection": "Select only components that address the research question; preserve source-native data and limitations.",
+      "artifacts": "One optional integrated HTML plus same-stem JSON; record paths and hashes in existing final artifact.",
+      "verification": "Validate component contracts, compare exact source values and IDs, exercise offline interactions, record browser/print checks as NOT TESTED when absent."
+    }
   },
   "content_contract": "arf-content-contract/1"
 }
