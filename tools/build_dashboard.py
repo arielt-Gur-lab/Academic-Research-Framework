@@ -166,8 +166,8 @@ def overview(d):
         ("Inspect an analysis script", "research-code-review"),
         ("Interpret a sequence variant", "nucleotide-variant-analysis"),
     ]
-    steps = ''.join(f'<li><span>{i:02}</span><a href="skills.html#skill-{e(name)}">{e(label)}</a></li>'
-                    for i, (label, name) in enumerate(examples, 1))
+    steps = ''.join(f'<li><a href="skills.html#skill-{e(name)}">{e(label)}</a></li>'
+                    for label, name in examples)
     bench, behavior, release = d['benchmark'], d['behavior'], d['release']
     counts = bench['counts']
     behavior_rows = ''.join(f'<li>{e(x)}</li>' for x in behavior['limitations'])
@@ -186,7 +186,7 @@ def overview(d):
 <p><a class="button primary" href="skills.html">Browse the skill library</a> · <a href="showcase.html">See worked examples</a></p><section aria-labelledby="framework-inventory"><h2 id="framework-inventory">Framework inventory</h2><div class="stats">{strip}</div></section>
 <div class="overview-grid"><section class="featured"><div class="section-kicker">START WITH YOUR TASK</div>
 <div class="arf-feature-heading"><h2>Skills for everyday research</h2></div><p>Open a skill to see when it applies, what evidence it needs, and how to use it.</p>
-<ol class="mini-flow">{steps}</ol>
+<ul class="skill-starts">{steps}</ul>
 <p class="small">Use one skill or a small combination. No agent or workflow is required.</p>
 <a class="button primary" href="skills.html">Explore all {len(d['skills'])} skills <span aria-hidden="true">→</span></a></section>
 <section class="quick-start"><div class="section-kicker">QUICK START</div><h2>Ask in your own words</h2><p>Share ARF with your assistant, supply your research question and use this prompt. You do not need to know a skill name.</p>
