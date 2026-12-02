@@ -31,9 +31,10 @@ const operation = document.getElementById("operation");
 const agentFilter = document.getElementById("agent-filter");
 function filterSkills() {
   if (!search) return;
-  const query = search.value.toLocaleLowerCase().trim();
+  const terms = search.value.toLocaleLowerCase().trim().split(/[\s-]+/).filter(Boolean);
   skills.forEach(skill => {
-    skill.hidden = !(skill.dataset.search.toLocaleLowerCase().includes(query)
+    const haystack = skill.dataset.search.toLocaleLowerCase().replace(/-/g, " ");
+    skill.hidden = !(terms.every(term => haystack.includes(term))
       && (!priority.value || priority.value === skill.dataset.priority)
       && (!operation.value || operation.value === skill.dataset.operation)
       && (!agentFilter?.value || (skill.dataset.agents || "").split(" ").includes(agentFilter.value)));
