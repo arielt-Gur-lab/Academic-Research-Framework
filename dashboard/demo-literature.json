@@ -1,24 +1,24 @@
 {
   "schema": "arf-scientific-report/1",
-  "title": "Literature: reconcile a corrected study and conflicting evidence",
+  "title": "Urban transport | Reconciling evidence on reduced bus fares",
   "synthetic": true,
   "language": "en",
   "human_review": "pending",
   "sources": [
     {
       "file": "demo-literature-input.json",
-      "sha256": "7dd04ffe279e21ab9dcb0764c51143561d1c7d731818b0ce6a57b029d8dab8a4"
+      "sha256": "06059af12ac153e895d712a99f0e338c891cea0ca7d29b76e024452a8b87d560"
     }
   ],
   "analyses": [
     {
       "schema": "arf-report-section/1",
-      "title": "Literature: reconcile a corrected study and conflicting evidence",
+      "title": "Urban transport | Reconciling evidence on reduced bus fares",
       "status": "ILLUSTRATIVE_REVIEW",
       "kind": "interpretation",
       "provenance": {
         "source": "fixtures/showcase.json",
-        "source_sha256": "40f6885690c70fb2bb67a865ff45ed5dc88127db4b0fefef4dafa8c576acc848",
+        "source_sha256": "70abb111bf56c348cf088e6c66e8ab21bcabad6304fbe449366077f24613834e",
         "execution": "Authored educational walkthrough; not an independent agent run.",
         "relevant_skills": [
           "critical-paper-reading",
@@ -27,24 +27,36 @@
         ]
       },
       "notes": [
-        "Research question: Does the supplied evidence justify recommending a treatment for field use?",
-        "Worked deliverable: The supplied evidence does not justify a field-use recommendation. S1’s correction withdraws the significance claim and reveals one plot per condition, preventing treatment effects from being separated from plot effects (S1-C). The independent study estimates an 8% reduction, but its 95% interval spans -12% to 28% (S2). This leaves both benefit and harm compatible with the supplied summary. It does not prove that the treatment is ineffective. A decision requires replicated field evidence, original methods and a predefined threshold for a useful effect."
+        "Research question: Do three evaluations justify a permanent citywide fare reduction to improve access to employment?",
+        "Worked deliverable: The evidence supports continued evaluation of affordable fares, not a permanent citywide employment-access claim. The pilot documents increased boardings but coincided with added service (L1). The corrected district comparison retains an uncertain observational contrast but loses its clean comparison group (L2, L2-C). The voucher trial provides the most direct employment evidence for eligible jobseekers, with an imprecise offer-of-voucher effect (L3). Commission a bounded comparison of fare support versus service improvements using employment access, trip frequency and cost per participant as separate outcomes. Preserve affordability as a policy objective independent of whether an employment effect is demonstrated."
       ],
       "tables": [
         {
           "caption": "Supplied synthetic evidence",
           "rows": [
             {
-              "source": "S1 — original abstract",
-              "evidence": "Reported 40% lower disease and p < 0.05 across 24 leaves; described allocation as randomized."
+              "source": "L1 — policy brief, six-month pilot",
+              "evidence": "Bus boardings rose 18% relative to the previous year in three districts. The same period included a 12% increase in scheduled bus service. No comparison districts were analyzed."
             },
             {
-              "source": "S1-C — correction",
-              "evidence": "The 24 leaves came from one treated and one control plot. Allocation was not randomized. The significance claim was withdrawn."
+              "source": "L2 — evaluation report, Table 2",
+              "evidence": "Eight intervention and eight comparison districts. Estimated change in weekly trips per resident: +0.6 (95% CI 0.1 to 1.1); employment was not measured. Pre-intervention trends are not supplied."
             },
             {
-              "source": "S2 — independent synthetic study",
-              "evidence": "Four randomized plots per group. Estimated reduction 8%; 95% confidence interval -12% to 28%. No equivalence margin specified."
+              "source": "L2-C — subsequent correction",
+              "evidence": "The intervention estimate is unchanged, but two comparison districts introduced discounted fares during follow-up. The authors withdraw their causal interpretation."
+            },
+            {
+              "source": "L3 — randomized voucher trial, Results",
+              "evidence": "Among 420 eligible jobseekers, employment at six months was 3 percentage points higher with vouchers (95% CI -5 to +11); voucher take-up was 61%. This was an offer-of-voucher estimate, not a citywide policy estimate."
+            },
+            {
+              "source": "L4 — municipal survey",
+              "evidence": "Among 310 respondents who already use buses, 58% cite fare cost as a barrier. People who do not use buses were not sampled."
+            },
+            {
+              "source": "Decision brief",
+              "evidence": "Council seeks evidence on employment access and affordability, not ridership alone. A permanent policy would compete with investment in service frequency; no comparative cost data are supplied."
             }
           ]
         },
@@ -52,14 +64,29 @@
           "caption": "Reasoning and consequences",
           "rows": [
             {
-              "finding": "The correction supersedes the original inference.",
-              "basis": "S1-C",
-              "consequence": "Treat plot, not leaf, as the independent unit; S1 cannot separate treatment from plot effects."
+              "finding": "Ridership growth does not isolate the fare effect.",
+              "basis": "L1; service expansion coincided with the pilot.",
+              "consequence": "Retain the 18% descriptive change; do not interpret it as causal."
             },
             {
-              "finding": "S2 leaves substantial uncertainty.",
-              "basis": "S2",
-              "consequence": "The interval allows lower or higher disease; it establishes neither efficacy nor equivalence."
+              "finding": "The corrected comparison no longer represents a clean untreated counterfactual.",
+              "basis": "L2 and L2-C",
+              "consequence": "Use the corrected report; request rollout dates and pre-trends before attempting a revised comparison."
+            },
+            {
+              "finding": "The employment endpoint remains uncertain and targets a different intervention.",
+              "basis": "L3",
+              "consequence": "The offer of a voucher is not equivalent to universal fare reduction; the interval includes harm and benefit."
+            },
+            {
+              "finding": "The survey identifies a reported barrier but cannot estimate unmet demand across residents.",
+              "basis": "L4",
+              "consequence": "Do not extrapolate the 58% to all residents."
+            },
+            {
+              "finding": "No supplied record compares affordability and service-frequency investment on common outcomes.",
+              "basis": "Decision brief; L1–L4",
+              "consequence": "Do not pool unlike endpoints or recommend a permanent policy on a cost-effectiveness basis."
             }
           ]
         },
@@ -68,20 +95,25 @@
           "rows": [
             {
               "priority": "1",
-              "action": "Obtain full methods, plot-level observations and the correction record.",
-              "completion": "Source identity and experimental units verified."
+              "action": "Request the corrected district-level dataset, fare rollout dates and service schedules.",
+              "completion": "Identify untreated comparison periods and whether pre-trends can be assessed."
             },
             {
               "priority": "2",
-              "action": "Plan adequately replicated field testing with a prespecified meaningful effect.",
-              "completion": "Design and analysis reviewed before data collection."
+              "action": "Extract trial eligibility, outcome definition, attrition and voucher take-up from the full report.",
+              "completion": "Define which population and intervention the employment estimate represents."
+            },
+            {
+              "priority": "3",
+              "action": "Specify a comparative pilot with common outcomes and cost accounting.",
+              "completion": "Decision criteria agreed before evaluation; no pooled effect claimed from incompatible endpoints."
             }
           ]
         }
       ],
       "limitations": [
-        "All sources are fictional, supplied excerpts; no DOI lookup or literature search was performed.",
-        "This is an authored reasoning walkthrough, not a recorded independent agent evaluation."
+        "All records are fictional excerpts, not real publications or municipal data. No citation lookup, full-text verification, causal reanalysis or economic model was executed.",
+        "Authored walkthrough; independent agent execution and domain review have not occurred."
       ]
     }
   ]

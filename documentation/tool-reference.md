@@ -10,6 +10,7 @@ result files private too. Hashes do not anonymize small or guessable identifiers
 
 | OP | Required JSON fields | Scope |
 |---|---|---|
+| `pcr-bench` | `experiment`, `programs`, `recipes`, `groups`, `excess_percent`, `gel`; see references/pcr-bench-sheet.md | Explicit reaction expansion, controls, decimal mix volumes, cycles, strips, sample key and gel capacity; supplied conditions only. Optional ReportLab PDF renderer |
 | `fasta` | `fasta`: FASTA string | IUPAC DNA, full headers and IDs, invalid symbols, ambiguity, duplicate/empty IDs; preserves sequence case |
 | `frame` | `sequence`, `cds_start` (1-based), `strand:"+"`, `genetic_code:1`; optional `cds_end`, `require_start_stop` | Contiguous plus-strand CDS arithmetic, internal stops, ambiguity. No biological frame discovery |
 | `variant` | `reference_id`, `reference_sequence`, `sample_id` string, `position`, `reference_allele`, `alternate_allele`, `cds_start`, `strand:"+"`, `genetic_code:1`; optional `cds_end` | Single-base coding consequence, not phenotype. One-based positions on supplied reference. No splicing, indels, minus strand or alternate genetic codes |
@@ -59,3 +60,9 @@ and `original_evidence_reviewed_first:true` for review stages. Record limits and
 Missing outputs, changed originals and reused inputs block advancement. Completed workflows remain
 AWAITING_HUMAN_REVIEW. This ledger records caller attestations; it does not authenticate host runs,
 run agents itself, judge scientific content, or convert role-play into independent review.
+
+## PCR bench sheet
+
+`pcr-bench` validates an explicit PCR plan. See `references/pcr-bench-sheet.md` for fields,
+examples, controls and supported limits. `tools/pcr_bench_pdf.py` renders the validated plan
+to A4 PDF with an optional ReportLab installation; it does not design or optimize an assay.

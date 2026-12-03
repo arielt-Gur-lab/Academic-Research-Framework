@@ -1,0 +1,106 @@
+{
+  "schema": "arf-scientific-report/1",
+  "title": "Survey research: check participant IDs before merging records",
+  "synthetic": true,
+  "language": "en",
+  "human_review": "pending",
+  "sources": [
+    {
+      "file": "demo-identifiers-input.json",
+      "sha256": "81a8805acb1e946ca232e37451d15dac5d9366d9a32931490eb826763ad10851"
+    }
+  ],
+  "analyses": [
+    {
+      "framework_version": "0.3.0",
+      "operation": "sample-ids",
+      "input_sha256": "44864db0bdd95817682a6edffebdb1697fc8ef7bd97062224cd07a1e264dcc06",
+      "parameters": {
+        "identifier_column": "participant_id",
+        "csv": "participant_id,site,score\n001,A,18\n01,A,21\n002,B,19\n007,B,16\n007,C,22\n,C,17\n009 ,C,20\n010,A,23\n"
+      },
+      "result": {
+        "status": "INVALID",
+        "findings": [
+          "MISSING_SAMPLE_ID",
+          "DUPLICATE_SAMPLE_ID",
+          "IDENTIFIER_WHITESPACE"
+        ],
+        "sample_ids": [
+          "001",
+          "01",
+          "002",
+          "007",
+          "007",
+          "",
+          "009 ",
+          "010"
+        ],
+        "unique_count": 7,
+        "rows": [
+          {
+            "participant_id": "001",
+            "site": "A",
+            "score": "18"
+          },
+          {
+            "participant_id": "01",
+            "site": "A",
+            "score": "21"
+          },
+          {
+            "participant_id": "002",
+            "site": "B",
+            "score": "19"
+          },
+          {
+            "participant_id": "007",
+            "site": "B",
+            "score": "16"
+          },
+          {
+            "participant_id": "007",
+            "site": "C",
+            "score": "22"
+          },
+          {
+            "participant_id": "",
+            "site": "C",
+            "score": "17"
+          },
+          {
+            "participant_id": "009 ",
+            "site": "C",
+            "score": "20"
+          },
+          {
+            "participant_id": "010",
+            "site": "A",
+            "score": "23"
+          }
+        ]
+      },
+      "result_sha256": "3bcb387f4a9ff5a9f830cd230b64c6c11380b93f0797df356812126a91969d1b",
+      "human_review": "pending"
+    },
+    {
+      "schema": "arf-report-section/1",
+      "title": "Interpretation and next decision",
+      "status": "HUMAN_REVIEW_PENDING",
+      "kind": "interpretation",
+      "provenance": {
+        "execution": "Interpretation authored for the example; preceding identifier check computed at build time.",
+        "relevant_skills": [
+          "sample-metadata-management"
+        ]
+      },
+      "notes": [
+        "Question: can a one-row-per-participant survey export be joined to follow-up records?",
+        "Preserve 001 and 01 as distinct strings. Repeated 007, a blank ID and a trailing space must be investigated against original records before joining. Do not silently deduplicate, trim or infer a replacement ID."
+      ],
+      "limitations": [
+        "Synthetic survey records. The operation checks identifier integrity; it cannot establish which person a record belongs to, correct IDs or verify a real join."
+      ]
+    }
+  ]
+}

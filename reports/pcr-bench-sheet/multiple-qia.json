@@ -1,0 +1,518 @@
+{
+  "framework_version": "0.3.0",
+  "operation": "pcr-bench",
+  "input_sha256": "601a4cc0fb43fea1927042d50000c9f6fc88dd3049e246215f6689a3b4e7a049",
+  "parameters": {
+    "experiment": "Synthetic two-program PCR",
+    "synthetic": true,
+    "excess_percent": "10",
+    "programs": {
+      "A": {
+        "total_cycles": 30,
+        "blocks": [
+          {
+            "name": "Initial",
+            "repeats": 1,
+            "cycling": false,
+            "steps": [
+              {
+                "temperature_c": 95,
+                "seconds": 180
+              }
+            ]
+          },
+          {
+            "name": "Cycling",
+            "repeats": 30,
+            "cycling": true,
+            "steps": [
+              {
+                "temperature_c": 95,
+                "seconds": 20
+              },
+              {
+                "temperature_c": 60,
+                "seconds": 20
+              },
+              {
+                "temperature_c": 72,
+                "seconds": 30
+              }
+            ]
+          },
+          {
+            "name": "Final",
+            "repeats": 1,
+            "cycling": false,
+            "steps": [
+              {
+                "temperature_c": 72,
+                "seconds": 300
+              },
+              {
+                "temperature_c": 4,
+                "hold": true
+              }
+            ]
+          }
+        ]
+      },
+      "B": {
+        "total_cycles": 30,
+        "blocks": [
+          {
+            "name": "Initial",
+            "repeats": 1,
+            "cycling": false,
+            "steps": [
+              {
+                "temperature_c": 95,
+                "seconds": 180
+              }
+            ]
+          },
+          {
+            "name": "Block 1",
+            "repeats": 10,
+            "cycling": true,
+            "steps": [
+              {
+                "temperature_c": 95,
+                "seconds": 20
+              },
+              {
+                "temperature_c": 60,
+                "seconds": 20
+              },
+              {
+                "temperature_c": 72,
+                "seconds": 30
+              }
+            ]
+          },
+          {
+            "name": "Block 2",
+            "repeats": 20,
+            "cycling": true,
+            "steps": [
+              {
+                "temperature_c": 95,
+                "seconds": 20
+              },
+              {
+                "temperature_c": 58,
+                "seconds": 20
+              },
+              {
+                "temperature_c": 72,
+                "seconds": 30
+              }
+            ]
+          },
+          {
+            "name": "Final",
+            "repeats": 1,
+            "cycling": false,
+            "steps": [
+              {
+                "temperature_c": 72,
+                "seconds": 300
+              },
+              {
+                "temperature_c": 4,
+                "hold": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "recipes": {
+      "R1": {
+        "primer_pair": "PAIR-1",
+        "gene": "Synthetic target",
+        "forward": "SYN-F",
+        "reverse": "SYN-R",
+        "reaction_ul": "20",
+        "template_ul": "1",
+        "components": [
+          {
+            "name": "2x reaction mix",
+            "stock_value": "2",
+            "stock_unit": "x",
+            "volume_ul": "10"
+          },
+          {
+            "name": "SYN-F",
+            "stock_value": "10",
+            "stock_unit": "uM",
+            "volume_ul": "0.5"
+          },
+          {
+            "name": "SYN-R",
+            "stock_value": "10",
+            "stock_unit": "uM",
+            "volume_ul": "0.5"
+          },
+          {
+            "name": "Water",
+            "stock_value": "1",
+            "stock_unit": "neat",
+            "volume_ul": "8"
+          }
+        ]
+      }
+    },
+    "groups": [
+      {
+        "recipe": "R1",
+        "program": "A",
+        "samples": [
+          "001",
+          "002",
+          "DNA-03",
+          "DNA-04",
+          null
+        ],
+        "replicates": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "B",
+        "samples": [
+          "001",
+          "002",
+          "DNA-03",
+          "DNA-04",
+          null
+        ],
+        "replicates": 1
+      }
+    ],
+    "gel": {
+      "row_capacities": [
+        12
+      ]
+    }
+  },
+  "result": {
+    "status": "VALIDATED_PLAN",
+    "experiment": "Synthetic two-program PCR",
+    "synthetic": true,
+    "language": "en",
+    "labels": {},
+    "excess_percent": "10",
+    "reaction_count": 12,
+    "counts": {
+      "sample": 10,
+      "ntc": 2
+    },
+    "reactions": [
+      {
+        "recipe": "R1",
+        "program": "A",
+        "primer_pair": "PAIR-1",
+        "sample": "001",
+        "replicate": 1,
+        "kind": "sample",
+        "tube": 1,
+        "mix": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "A",
+        "primer_pair": "PAIR-1",
+        "sample": "002",
+        "replicate": 1,
+        "kind": "sample",
+        "tube": 2,
+        "mix": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "A",
+        "primer_pair": "PAIR-1",
+        "sample": "DNA-03",
+        "replicate": 1,
+        "kind": "sample",
+        "tube": 3,
+        "mix": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "A",
+        "primer_pair": "PAIR-1",
+        "sample": "DNA-04",
+        "replicate": 1,
+        "kind": "sample",
+        "tube": 4,
+        "mix": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "A",
+        "primer_pair": "PAIR-1",
+        "sample": null,
+        "replicate": 1,
+        "kind": "sample",
+        "tube": 5,
+        "mix": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "A",
+        "primer_pair": "PAIR-1",
+        "sample": "NTC",
+        "replicate": 1,
+        "kind": "ntc",
+        "tube": 6,
+        "mix": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "B",
+        "primer_pair": "PAIR-1",
+        "sample": "001",
+        "replicate": 1,
+        "kind": "sample",
+        "tube": 7,
+        "mix": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "B",
+        "primer_pair": "PAIR-1",
+        "sample": "002",
+        "replicate": 1,
+        "kind": "sample",
+        "tube": 8,
+        "mix": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "B",
+        "primer_pair": "PAIR-1",
+        "sample": "DNA-03",
+        "replicate": 1,
+        "kind": "sample",
+        "tube": 9,
+        "mix": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "B",
+        "primer_pair": "PAIR-1",
+        "sample": "DNA-04",
+        "replicate": 1,
+        "kind": "sample",
+        "tube": 10,
+        "mix": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "B",
+        "primer_pair": "PAIR-1",
+        "sample": null,
+        "replicate": 1,
+        "kind": "sample",
+        "tube": 11,
+        "mix": 1
+      },
+      {
+        "recipe": "R1",
+        "program": "B",
+        "primer_pair": "PAIR-1",
+        "sample": "NTC",
+        "replicate": 1,
+        "kind": "ntc",
+        "tube": 12,
+        "mix": 1
+      }
+    ],
+    "mixes": [
+      {
+        "id": 1,
+        "recipes": [
+          "R1"
+        ],
+        "tubes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "count": 12,
+        "components": [
+          {
+            "name": "2x reaction mix",
+            "stock_value": "2",
+            "stock_unit": "x",
+            "volume_ul": "10",
+            "total_ul": "132"
+          },
+          {
+            "name": "SYN-F",
+            "stock_value": "10",
+            "stock_unit": "uM",
+            "volume_ul": "0.5",
+            "total_ul": "6.6"
+          },
+          {
+            "name": "SYN-R",
+            "stock_value": "10",
+            "stock_unit": "uM",
+            "volume_ul": "0.5",
+            "total_ul": "6.6"
+          },
+          {
+            "name": "Water",
+            "stock_value": "1",
+            "stock_unit": "neat",
+            "volume_ul": "8",
+            "total_ul": "105.6"
+          }
+        ],
+        "mix_ul": "19",
+        "template_ul": "1",
+        "reaction_ul": "20",
+        "reaction_equivalents": "13.2",
+        "total_mix_ul": "250.8"
+      }
+    ],
+    "strips": [
+      {
+        "id": 1,
+        "programs": [
+          "A"
+        ],
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          "-",
+          "-"
+        ]
+      },
+      {
+        "id": 2,
+        "programs": [
+          "B"
+        ],
+        "positions": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          "-",
+          "-"
+        ]
+      }
+    ],
+    "sample_key": [
+      {
+        "tube": 1,
+        "sample": "001"
+      },
+      {
+        "tube": 2,
+        "sample": "002"
+      },
+      {
+        "tube": 3,
+        "sample": "DNA-03"
+      },
+      {
+        "tube": 4,
+        "sample": "DNA-04"
+      },
+      {
+        "tube": 5,
+        "sample": null
+      },
+      {
+        "tube": 6,
+        "sample": "NTC"
+      },
+      {
+        "tube": 7,
+        "sample": "001"
+      },
+      {
+        "tube": 8,
+        "sample": "002"
+      },
+      {
+        "tube": 9,
+        "sample": "DNA-03"
+      },
+      {
+        "tube": 10,
+        "sample": "DNA-04"
+      },
+      {
+        "tube": 11,
+        "sample": null
+      },
+      {
+        "tube": 12,
+        "sample": "NTC"
+      }
+    ],
+    "gel_rows": [
+      {
+        "row": 1,
+        "capacity": 12,
+        "lanes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "first": 1,
+        "last": 12
+      }
+    ],
+    "marker_label": null,
+    "results": false,
+    "limitations": [
+      "Arithmetic and allocation checks only; scientific conditions are supplied, not optimized or experimentally validated."
+    ]
+  },
+  "result_sha256": "a09f8056090a366c45a41ebece762f7c5e430cf420b86aab4c07599d5ae61f6c",
+  "human_review": "pending",
+  "raw_input_sha256": "7f0f3f72cbb022b4aea3884768b97978db6df9e73601584ca70d9e1abded0f9d",
+  "rendering": {
+    "tool": "reportlab",
+    "version": "4.4.9",
+    "python": "3.12.16",
+    "pdf_sha256": "a7e58d1616c5b9832d8fc955ccb861dc390daad3988dbb6d1f10825eb24dde07",
+    "command": [
+      "tools/pcr_bench_pdf.py",
+      "fixtures/examples/pcr-bench-multiple.json",
+      "--output",
+      "reports/pcr-bench-sheet/multiple-qia.pdf"
+    ],
+    "font_sha256": null
+  }
+}

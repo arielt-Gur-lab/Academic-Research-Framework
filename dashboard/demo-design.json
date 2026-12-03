@@ -1,24 +1,24 @@
 {
   "schema": "arf-scientific-report/1",
-  "title": "Experimental design: repair pseudoreplication before collecting more data",
+  "title": "Education | Designing a classroom intervention under scheduling constraints",
   "synthetic": true,
   "language": "en",
   "human_review": "pending",
   "sources": [
     {
       "file": "demo-design-input.json",
-      "sha256": "4deb1e58b2b6811a6ae525fef701cb1399f3b9f6582e6551f3491d8ffaff5874"
+      "sha256": "2855d38b894cdf6eb09145103a68402e20878a56efb41f1973fb642ff21dbbdf"
     }
   ],
   "analyses": [
     {
       "schema": "arf-report-section/1",
-      "title": "Experimental design: repair pseudoreplication before collecting more data",
+      "title": "Education | Designing a classroom intervention under scheduling constraints",
       "status": "ILLUSTRATIVE_REVIEW",
       "kind": "interpretation",
       "provenance": {
         "source": "fixtures/showcase.json",
-        "source_sha256": "40f6885690c70fb2bb67a865ff45ed5dc88127db4b0fefef4dafa8c576acc848",
+        "source_sha256": "70abb111bf56c348cf088e6c66e8ab21bcabad6304fbe449366077f24613834e",
         "execution": "Authored educational walkthrough; not an independent agent run.",
         "relevant_skills": [
           "experimental-design-review",
@@ -26,20 +26,36 @@
         ]
       },
       "notes": [
-        "Research question: Can 12 leaves from each of two plants establish a treatment effect?",
-        "Worked deliverable: Use four blocks of four plants. Within each block, randomly assign two plants to treatment and two to control, giving eight plants per condition. Predefine the primary outcome and measurement time; standardize leaf selection and blind measurement where feasible. Preserve plant IDs and treat leaves as subsamples. Analyze plant summaries with block adjustment, or use a prespecified hierarchical model that respects leaf nesting. Assess sample-size adequacy using justified effect and variance assumptions before committing the study."
+        "Research question: Can a reading-support intervention be evaluated across 12 classrooms without confounding treatment with school, teacher or assessment timing?",
+        "Worked deliverable: Allocate six intervention and six usual-teaching classes, with two of each per school. Record the randomization procedure before allocation and baseline testing before exposure. Use a common reading assessment at baseline and eight weeks, aligned to each class's start date. Specify an intention-to-treat contrast based on assigned class; account for school blocking and classroom clustering, with small-sample inference appropriate to only 12 clusters. Record missing outcomes, reasons and intervention exposure; use a prespecified sensitivity analysis rather than silently deleting absent pupils. If plausible precision is inadequate, frame the study as a feasibility pilot or recruit additional classes rather than treating more pupils within the same classes as independent replication."
       ],
       "tables": [
         {
           "caption": "Supplied synthetic evidence",
           "rows": [
             {
-              "source": "Draft protocol",
-              "evidence": "One treated plant and one control plant; 12 leaves measured per plant; analyze 24 leaves as independent observations."
+              "source": "D1 — research aim",
+              "evidence": "Estimate the effect of eight weeks of supplementary reading instruction on a prespecified standardized reading score, compared with usual teaching."
             },
             {
-              "source": "Available resources",
-              "evidence": "16 plants in four greenhouse shelf blocks; treatment is applied to whole plants; no variance or target effect is supplied."
+              "source": "D2 — recruitment",
+              "evidence": "Three schools, four eligible classes per school, approximately 24 pupils per class. Each class has a different teacher. Intervention is delivered to the entire class."
+            },
+            {
+              "source": "D3 — proposed allocation",
+              "evidence": "School A starts now (four intervention classes); schools B and C provide eight control classes. Investigators plan a pupil-level t-test."
+            },
+            {
+              "source": "D4 — timetable",
+              "evidence": "All three schools can start in the same two-week window. Each can host two intervention classes and two usual-teaching classes. One coach can support at most six classes."
+            },
+            {
+              "source": "D5 — pilot records",
+              "evidence": "Pupil reading scores vary by class; the pilot has only two classes and provides no credible intraclass correlation estimate. Schools use different routine reading assessments."
+            },
+            {
+              "source": "D6 — follow-up",
+              "evidence": "Transfers and absences are expected. The intervention teachers cannot be blinded; an external assessor can score a common test without allocation labels."
             }
           ]
         },
@@ -47,19 +63,29 @@
           "caption": "Reasoning and consequences",
           "rows": [
             {
-              "finding": "The plant is the experimental unit.",
-              "basis": "Treatment assigned per plant",
-              "consequence": "The original design has n=1 per condition. More leaves cannot repair missing biological replication."
+              "finding": "The draft allocation aliases treatment with school.",
+              "basis": "D2–D4",
+              "consequence": "Randomize two of four classes within each school, subject to consent and logistics."
             },
             {
-              "finding": "Shelf position may confound growth.",
-              "basis": "Four shelf blocks",
-              "consequence": "Randomize treatment within each block and retain block identities."
+              "finding": "Class, not pupil, is the randomized unit.",
+              "basis": "D1–D3",
+              "consequence": "A pupil-level independent t-test is unsuitable. Twelve clusters, rather than 288 independent pupils, govern much of the precision."
             },
             {
-              "finding": "Precision is not yet established.",
-              "basis": "No variance or meaningful effect specified",
-              "consequence": "Sixteen plants describe feasibility, not a demonstrated adequate sample size."
+              "finding": "Teacher effects remain possible even after randomization.",
+              "basis": "D2; one teacher per class",
+              "consequence": "Randomization balances teacher factors in expectation, not necessarily in this small sample. Collect baseline class measures; do not claim separate teacher and class effects."
+            },
+            {
+              "finding": "Routine scores are not necessarily comparable across schools.",
+              "basis": "D5–D6",
+              "consequence": "Use the same baseline and follow-up instrument and comparable timing; blind scoring."
+            },
+            {
+              "finding": "Power and missing-data sensitivity are unresolved.",
+              "basis": "D5–D6",
+              "consequence": "Assess precision across plausible intraclass correlations and attrition rates before deciding whether this is a confirmatory study or a pilot."
             }
           ]
         },
@@ -68,20 +94,25 @@
           "rows": [
             {
               "priority": "1",
-              "action": "Define the primary outcome, meaningful effect and exclusion criteria.",
-              "completion": "Written protocol fixed before observing outcomes."
+              "action": "Confirm school agreements, common assessment, consent and allocation feasibility.",
+              "completion": "All 12 classes registered before randomization; coach capacity confirmed."
             },
             {
               "priority": "2",
-              "action": "Estimate variance from relevant prior data or a pilot and review power/precision.",
-              "completion": "Documented calculation; revise plant count if necessary."
+              "action": "Compare precision under plausible class correlation, baseline adjustment and missingness assumptions.",
+              "completion": "Document a meaningful effect and a justified pilot/confirmatory decision; no power value invented."
+            },
+            {
+              "priority": "3",
+              "action": "Freeze allocation, scoring, analysis and missing-outcome procedures.",
+              "completion": "Protocol reviewed before treatment; assessment timing and classroom IDs retained."
             }
           ]
         }
       ],
       "limitations": [
-        "No numerical statistical test, power calculation or experiment was run.",
-        "The redesigned study is a teaching example requiring domain and feasibility review."
+        "Synthetic protocol and resource records; no participants were recruited, randomized or assessed.",
+        "No power calculation, statistical model or independent methodological review was executed. Ethics and school approvals remain prerequisites."
       ]
     }
   ]

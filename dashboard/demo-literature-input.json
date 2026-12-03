@@ -1,17 +1,29 @@
 {
-  "question": "Does the supplied evidence justify recommending a treatment for field use?",
+  "question": "Do three evaluations justify a permanent citywide fare reduction to improve access to employment?",
   "records": [
     {
-      "source": "S1 — original abstract",
-      "evidence": "Reported 40% lower disease and p < 0.05 across 24 leaves; described allocation as randomized."
+      "source": "L1 — policy brief, six-month pilot",
+      "evidence": "Bus boardings rose 18% relative to the previous year in three districts. The same period included a 12% increase in scheduled bus service. No comparison districts were analyzed."
     },
     {
-      "source": "S1-C — correction",
-      "evidence": "The 24 leaves came from one treated and one control plot. Allocation was not randomized. The significance claim was withdrawn."
+      "source": "L2 — evaluation report, Table 2",
+      "evidence": "Eight intervention and eight comparison districts. Estimated change in weekly trips per resident: +0.6 (95% CI 0.1 to 1.1); employment was not measured. Pre-intervention trends are not supplied."
     },
     {
-      "source": "S2 — independent synthetic study",
-      "evidence": "Four randomized plots per group. Estimated reduction 8%; 95% confidence interval -12% to 28%. No equivalence margin specified."
+      "source": "L2-C — subsequent correction",
+      "evidence": "The intervention estimate is unchanged, but two comparison districts introduced discounted fares during follow-up. The authors withdraw their causal interpretation."
+    },
+    {
+      "source": "L3 — randomized voucher trial, Results",
+      "evidence": "Among 420 eligible jobseekers, employment at six months was 3 percentage points higher with vouchers (95% CI -5 to +11); voucher take-up was 61%. This was an offer-of-voucher estimate, not a citywide policy estimate."
+    },
+    {
+      "source": "L4 — municipal survey",
+      "evidence": "Among 310 respondents who already use buses, 58% cite fare cost as a barrier. People who do not use buses were not sampled."
+    },
+    {
+      "source": "Decision brief",
+      "evidence": "Council seeks evidence on employment access and affordability, not ridership alone. A permanent policy would compete with investment in service frequency; no comparative cost data are supplied."
     }
   ],
   "synthetic": true

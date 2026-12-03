@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Add the standalone `pcr-bench-sheet` skill and deterministic `pcr-bench` calculation tool.
+  Validate explicit reactions and controls, decimal master mixes, cycling blocks, strip IDs,
+  sample keys and real gel capacity. Optional ReportLab output fits small plans on one A4 page.
+- Include synthetic single/two-program fixtures, PCR regression tests and inspected PDF examples;
+  integrate discovery, dashboard and portable/plugin exports without adding agents or workflows.
+
 ## 0.3.0 — 2026-12-02
 
 - Refocus ARF on discovery and direct application of reusable skills. Keep roles, workflows,

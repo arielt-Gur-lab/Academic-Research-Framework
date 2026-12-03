@@ -31,7 +31,7 @@ def validate():
             skills[name]=path
         except (ValueError,KeyError,TypeError) as exc:
             problems.append(f"invalid skill {path}: {exc}")
-    check(len(skills)==52,f"expected 52 skills, found {len(skills)}")
+    check(len(skills)==53,f"expected 53 skills, found {len(skills)}")
     registry=json.loads(read(ROOT/"registry/skills.json"))
     check({s["name"] for s in registry["skills"]}==set(skills),"skill registry coverage mismatch")
     agents=json.loads(read(ROOT/"registry/agents.json"))["agents"]
@@ -93,7 +93,7 @@ def validate():
     check(plugin.get("version")==VERSION,"plugin version mismatch")
     for name,path in skills.items():
         check(read(package/"skills"/name/"SKILL.md")==read(path),f"stale packaged skill: {name}")
-    check(len(list((package/"skills").glob("*/SKILL.md")))==52,"stale/extra packaged skills")
+    check(len(list((package/"skills").glob("*/SKILL.md")))==53,"stale/extra packaged skills")
     package_members={path.relative_to(package).as_posix():path for path in package.rglob("*") if path.is_file()}
     check(set(package_members)==set(manifest["package_files"]),"unexpected/missing packaged files")
     for name,digest in manifest["package_files"].items():

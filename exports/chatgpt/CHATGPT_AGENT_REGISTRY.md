@@ -1,5 +1,5 @@
 ARF version: 0.3.0
-Canonical SHA-256: f68eb6d803ff964939dc954bbe393780bbda0e691bbaddb4b046431154ee63f2
+Canonical SHA-256: 02e311ea6cda4f35920e68f02e7f5b15f1b4c53195ded3bddee9e418a370df5c
 Generated snapshot; no automatic synchronization.
 
 # Portable agent registry

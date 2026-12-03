@@ -436,7 +436,10 @@ def summary(data):
                   limitation="Descriptive numbers; no independence, model assumptions, confidence interval or hypothesis test asserted")
 
 
-OPERATIONS = {"fasta":fasta,"frame":frame,"variant":variant,"reference":reference,"sample-ids":sample_ids,
+from pcr_bench import prepare as pcr_bench
+
+
+OPERATIONS = {"pcr-bench":pcr_bench,"fasta":fasta,"frame":frame,"variant":variant,"reference":reference,"sample-ids":sample_ids,
               "doi":doi,"evidence":evidence,"blast":blast,"design":design,"statistics":statistics,
               "contradictions":contradictions,"alignment":alignment,"pcr":pcr,"restriction":restriction,"summary":summary}
 

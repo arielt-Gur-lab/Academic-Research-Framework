@@ -204,3 +204,10 @@ supported components and limitations. Reproduce the labeled demonstration with
 `python tools/report_examples.py NEW_RUN_DIRECTORY`. The renderer does not decode AB1, infer
 trees or supply missing scientific engines. See `reports/scientific-reporting-status.md` for stages
 and executed verification. The framework dashboard introduces ARF; scientific reports present analysis-specific findings.
+
+### PCR bench sheets
+
+Use `$pcr-bench-sheet` to format an already-defined PCR experiment as an English A4 PDF.
+The deterministic `pcr-bench` operation checks counts, mixes, strips and gel capacity.
+PDF rendering uses optional ReportLab; calculations remain dependency-free. See
+[the input reference](references/pcr-bench-sheet.md) and synthetic fixtures under `fixtures/examples/pcr-bench-*.json`.

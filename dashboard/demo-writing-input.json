@@ -1,17 +1,29 @@
 {
-  "question": "How should a results paragraph change when the evidence supports less than the draft claims?",
+  "question": "How should a manuscript distinguish measured surface cooling, uncertain air-temperature changes and unmeasured health benefits?",
   "records": [
     {
-      "source": "Draft paragraph",
-      "evidence": "Our compound prevents grapevine infection in the field. The treatments were equally effective because their difference was not significant. This confirms a practical solution."
+      "source": "W1 — draft abstract",
+      "evidence": "Tree canopy reduced neighborhood heat by 4.2 degrees and protected residents from heat-related illness. Cooling was equally effective in all neighborhoods."
     },
     {
-      "source": "E1 — supplied observation",
-      "evidence": "Colony diameter was measured on agar; no plant infection or field experiment was performed."
+      "source": "W2 — Methods, sampling",
+      "evidence": "Observational comparison of 24 shaded and 24 unshaded street segments on six clear summer afternoons; paired by neighborhood, not randomized. Surface temperature measured by infrared instrument; air temperature at 1.5 m."
     },
     {
-      "source": "E2 — supplied summary",
-      "evidence": "Difference 3 response units; 95% CI -5 to 11; p=0.42; no prespecified equivalence margin."
+      "source": "W3 — Results, surface temperature",
+      "evidence": "Shaded minus unshaded surface temperature: -4.2 °C (95% CI -5.6 to -2.8). The supplied interval uses a model accounting for repeated segment observations."
+    },
+    {
+      "source": "W4 — Results, air temperature",
+      "evidence": "Shaded minus unshaded air temperature: -0.4 °C (95% CI -1.1 to +0.3). Same measurement periods; no nighttime data."
+    },
+    {
+      "source": "W5 — supplement",
+      "evidence": "Neighborhood interaction p=0.31; no equivalence bounds or neighborhood-specific precision estimates supplied. Shaded segments also differed in pavement material."
+    },
+    {
+      "source": "W6 — study scope",
+      "evidence": "No personal exposure, health records or intervention cost data were collected."
     }
   ],
   "synthetic": true

@@ -1,0 +1,4 @@
+{
+  "identifier_column": "participant_id",
+  "csv": "participant_id,site,score\n001,A,18\n01,A,21\n002,B,19\n007,B,16\n007,C,22\n,C,17\n009 ,C,20\n010,A,23\n"
+}

@@ -1,0 +1,193 @@
+{
+  "experiment": "Synthetic two-program PCR",
+  "synthetic": true,
+  "excess_percent": "10",
+  "programs": {
+    "A": {
+      "total_cycles": 30,
+      "blocks": [
+        {
+          "name": "Initial",
+          "repeats": 1,
+          "cycling": false,
+          "steps": [
+            {
+              "temperature_c": 95,
+              "seconds": 180
+            }
+          ]
+        },
+        {
+          "name": "Cycling",
+          "repeats": 30,
+          "cycling": true,
+          "steps": [
+            {
+              "temperature_c": 95,
+              "seconds": 20
+            },
+            {
+              "temperature_c": 60,
+              "seconds": 20
+            },
+            {
+              "temperature_c": 72,
+              "seconds": 30
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "repeats": 1,
+          "cycling": false,
+          "steps": [
+            {
+              "temperature_c": 72,
+              "seconds": 300
+            },
+            {
+              "temperature_c": 4,
+              "hold": true
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "total_cycles": 30,
+      "blocks": [
+        {
+          "name": "Initial",
+          "repeats": 1,
+          "cycling": false,
+          "steps": [
+            {
+              "temperature_c": 95,
+              "seconds": 180
+            }
+          ]
+        },
+        {
+          "name": "Block 1",
+          "repeats": 10,
+          "cycling": true,
+          "steps": [
+            {
+              "temperature_c": 95,
+              "seconds": 20
+            },
+            {
+              "temperature_c": 60,
+              "seconds": 20
+            },
+            {
+              "temperature_c": 72,
+              "seconds": 30
+            }
+          ]
+        },
+        {
+          "name": "Block 2",
+          "repeats": 20,
+          "cycling": true,
+          "steps": [
+            {
+              "temperature_c": 95,
+              "seconds": 20
+            },
+            {
+              "temperature_c": 58,
+              "seconds": 20
+            },
+            {
+              "temperature_c": 72,
+              "seconds": 30
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "repeats": 1,
+          "cycling": false,
+          "steps": [
+            {
+              "temperature_c": 72,
+              "seconds": 300
+            },
+            {
+              "temperature_c": 4,
+              "hold": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "recipes": {
+    "R1": {
+      "primer_pair": "PAIR-1",
+      "gene": "Synthetic target",
+      "forward": "SYN-F",
+      "reverse": "SYN-R",
+      "reaction_ul": "20",
+      "template_ul": "1",
+      "components": [
+        {
+          "name": "2x reaction mix",
+          "stock_value": "2",
+          "stock_unit": "x",
+          "volume_ul": "10"
+        },
+        {
+          "name": "SYN-F",
+          "stock_value": "10",
+          "stock_unit": "uM",
+          "volume_ul": "0.5"
+        },
+        {
+          "name": "SYN-R",
+          "stock_value": "10",
+          "stock_unit": "uM",
+          "volume_ul": "0.5"
+        },
+        {
+          "name": "Water",
+          "stock_value": "1",
+          "stock_unit": "neat",
+          "volume_ul": "8"
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "recipe": "R1",
+      "program": "A",
+      "samples": [
+        "001",
+        "002",
+        "DNA-03",
+        "DNA-04",
+        null
+      ],
+      "replicates": 1
+    },
+    {
+      "recipe": "R1",
+      "program": "B",
+      "samples": [
+        "001",
+        "002",
+        "DNA-03",
+        "DNA-04",
+        null
+      ],
+      "replicates": 1
+    }
+  ],
+  "gel": {
+    "row_capacities": [
+      12
+    ]
+  }
+}

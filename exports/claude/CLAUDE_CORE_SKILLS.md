@@ -1,5 +1,5 @@
 ARF version: 0.3.0
-Canonical SHA-256: f68eb6d803ff964939dc954bbe393780bbda0e691bbaddb4b046431154ee63f2
+Canonical SHA-256: 02e311ea6cda4f35920e68f02e7f5b15f1b4c53195ded3bddee9e418a370df5c
 Generated snapshot; no automatic synchronization.
 
 # Complete portable skill library
@@ -1653,6 +1653,103 @@ The initial deterministic tool does not replace read mapping, genotype likelihoo
 Positive: a single unambiguous substitution is reported at the correct reference position. Negative: an `N` or gap in uncallable sequence remains uncertain rather than a confident mutation.
 
 These acceptance scenarios are not execution claims; actual results belong in framework test reports.
+
+
+---
+
+---
+name: pcr-bench-sheet
+description: "Turn an already-defined PCR experiment into a validated printable bench sheet with reaction counts, master mixes, thermal programs, tube mapping and gel loading."
+license: MIT
+metadata:
+  version: "0.3.0"
+  priority: "P1"
+  provenance: "original-arf"
+---
+
+# pcr-bench-sheet
+
+## Required inputs
+
+Experiment title, gene and primer names, explicit sample/primer-pair/program/replicate combinations,
+reaction and template volumes, component volumes and stock concentrations, complete thermal blocks
+and expected cycling total, chosen mix excess and actual gel row capacities. Positive controls follow
+the supplied plan. Unknown sample codes may be null writing slots; preserve known codes exactly.
+Read `references/pcr-bench-sheet.md` for the executable JSON schema and synthetic examples.
+
+## Method
+
+1. Convert only the already-defined experiment into explicit groups; do not generate an unintended
+   Cartesian product. Count each sample x primer pair x program x replicate that is actually planned.
+   Add one NTC per used primer-pair/program by default; record explicit overrides, including zero.
+   Ask for missing chemistry, timings, concentrations, capacities or excess; never borrow them from examples.
+2. Run `python tools/arf.py analyze pcr-bench input.json --output plan.json` from the repository or
+   generated plugin root. Deterministic decimal calculations check volume conservation. DNA/template
+   (or matching water volume for NTC) is added separately, never included in the master mix excess.
+   Share mixes only for identical primer identity, composition, stock concentrations and volumes.
+3. Check the thermal blocks and sum of cycling repeats. Allocate unique sequential tube numbers,
+   default eight-position strips, separate programs per strip, and dash-marked unused positions.
+   Strip size and explicit mixed-program allocation are configurable; mixed programs require suitable
+   equipment and explicit user intent. Tube ranges such as 1-6/7-12 are examples, not fixed rules.
+4. Produce exactly one two-column tube-number/sample-or-DNA-code key. Each row is one physical
+   tube, including repeat samples in other programs. Leave handwriting space for unknown codes;
+   prefill controls. Write only tube numbers on caps. Show tube-to-mix assignments at the strips.
+5. Allocate gel row ranges in numerical tube order against the actual supplied capacities. Reserve
+   marker lanes only when requested. Results tables are also opt-in; do not fabricate results.
+   For the user's QIA gels, use 12 wells per row (including any marker); this is separate from
+   eight-position PCR strips. Other gel formats require their actual capacity.
+6. Run `python tools/pcr_bench_pdf.py input.json --output fresh.pdf` with the optional ReportLab
+   dependency available. This revalidates the source and writes an A4 PDF and hashed JSON receipt.
+   Default language is English, with restrained section colors and repeatable headers. Prefer one
+   A4 page for small experiments; the renderer measures a two-column layout before using it and
+   paginates larger plans without shrinking text or removing writing space. Follow the
+   language/font options and renderer limits in the reference for another requested language.
+7. Render every PDF page to images and inspect legibility, clipping, table splits, blank writing
+   space and identifier fidelity. Check the final PDF against the JSON before handing it to the bench.
+
+## Expected outputs
+
+Printable English A4 PDF and separate source-linked JSON plan/receipt with counts, mixtures,
+reaction identities, strip positions, one sample key, gel allocation and explicit limitations.
+Keep the source JSON unchanged. Date and run identifier remain writable at the top.
+
+## Content audience
+
+The PDF is a human bench document; the JSON is the machine-readable calculation record.
+Use `references/content-audiences.md` for other consumers. No HTML report, dedicated agent or
+coordinated workflow is needed for this focused skill.
+
+## Verification and tools
+
+`tools/pcr_bench.py` is standard-library-only and exposed as `pcr-bench` in the normal ARF CLI.
+The optional PDF renderer is `tools/pcr_bench_pdf.py`; it imports ReportLab only for PDF output.
+Check `tests/test_pcr_bench.py` for regression cases. Every tube must occur once in strips, key,
+mix allocation and gel loading, and mix count must include controls. Retain hashes and rendering
+versions from the receipt. Report visual inspection separately from arithmetic validation.
+
+## Failure and escalation
+
+Stop the affected output for missing parameters, conflicting recipes for one pair/program,
+duplicate reaction identities, invalid volumes/cycles, insufficient gel capacity or unsupported
+text rendering. Ask only for the missing facts; never silently adjust chemistry or omit tubes.
+If PDF tooling is unavailable, provide the validated JSON and disclose that no PDF was generated.
+Use fresh output paths; do not overwrite raw files. Scientific review remains the researcher's role.
+
+## Limitations
+
+This formats a supplied plan; it does not design primers, optimize PCR, establish assay validity,
+or infer positive controls. Concentration values and units are supplied and compared conservatively;
+the utility does not convert units or compute chemistry from desired final concentrations.
+It supports fixed-temperature blocks and final indefinite holds, not instrument programming or
+automatic gradients. Synthetic conditions are software fixtures, not recommended protocols.
+
+## Test cases
+
+Single program: three sample slots in duplicate plus one positive control and one default NTC
+produce eight tubes in one default strip. Two programs: five sample tubes and one NTC each
+produce twelve tubes in two strips, sharing a mix only if recipes are compatible. Changed stocks
+must split mixes; wrong volume sums, cycling totals and insufficient gel capacity must fail.
+Actual test and visual-review results belong in `reports/pcr-bench-sheet-validation.md`.
 
 
 ---
@@ -3584,3 +3681,97 @@ These three references were supplied by the user. Retrieval on 2026-12-02 throug
 | [Visualised genotyping assay with oral swabs in a closed tube by nested invasive reaction assisted with gold nanoparticle probes](https://pmc.ncbi.nlm.nih.gov/articles/PMC10190604/), supplied DOI [10.1049/nbt2.12123](https://doi.org/10.1049/nbt2.12123) | PCR/cycling and sample preparation, all genotype classes, naked-eye reading, crude matrix performance and equipment used outside the closed tube |
 
 Log each source as supplied, discovered, metadata-verified, abstract-accessed or full-text/methods-reviewed. Do not copy the supplied numerical claims into a demonstrated-performance column until their actual support is inspected.
+
+
+---
+
+## Embedded reference: references/pcr-bench-sheet.md
+
+# PCR bench-sheet input and execution
+
+This utility formats an already-defined experiment, not an assay recommendation. All example
+parameters are synthetic software fixtures. Python >=3.11 runs calculations without third-party
+packages. PDF output additionally uses ReportLab; it is optional and not installed by ARF setup.
+
+Run from the repository or generated plugin root:
+
+```sh
+python tools/arf.py analyze pcr-bench input.json --output fresh-plan.json
+python tools/pcr_bench_pdf.py input.json --output fresh-bench.pdf
+pdftoppm -png -r 120 fresh-bench.pdf fresh-bench
+```
+
+Open every rendered page; verify no clipping, substitutions, broken tables or lost handwriting
+space. The PDF command creates a same-stem JSON receipt with original parameters, canonical/raw
+input hashes, result hash, PDF hash, Python/ReportLab versions and command. Output paths must be fresh.
+`VALIDATED_PLAN` means arithmetic/allocation validation, not experimental validation.
+
+Small plans use a measured compact layout: mix/program panels above a strip map, then a single
+two-column sample key beside gel instructions. The 8- and 12-tube fixtures fit one A4 page.
+Larger or longer content falls back to flowing pages, retaining readable text and writing space.
+Numeric input is bounded to at most nine decimal places, eighteen significant digits and values
+below 1e10 to keep decimal arithmetic exact within the supported calculation bounds.
+
+## JSON schema (strict fields)
+
+Required top-level fields:
+
+- `experiment`: nonempty title; `excess_percent`: explicit finite nonnegative decimal, at most 100.
+- `programs`: object keyed by exact program IDs. Each has `total_cycles` and `blocks`.
+  Each block has `name`, integer `repeats`, boolean `cycling`, and a nonempty `steps` list.
+  Each step has `temperature_c` (0..110) and positive `seconds`. For a final indefinite
+  hold only, use `hold: true` and omit `seconds`. Noncycling blocks repeat once.
+  Total cycles equal the sum of repeats of cycling blocks, not the number of steps.
+- `recipes`: object keyed by recipe IDs. Each has `primer_pair`, `gene`, `forward`, `reverse`
+  (names, not inferred sequences), `reaction_ul`, `template_ul`, and `components`.
+  Each component has unique `name`, positive numeric `stock_value`, nonempty `stock_unit`,
+  and nonnegative `volume_ul`. For neat water use stock value 1, unit `neat`; this is an
+  explicit identity convention, not a molarity. Include every dispensed component explicitly.
+  Sum of component volumes plus template volume must equal reaction volume exactly.
+  Decimal strings are recommended; no pipetting rounding or unit conversion is performed.
+- `groups`: explicit list of objects with `recipe`, `program`, `samples`, `replicates` and
+  optional `kind` (`sample`, default; or `positive`). `samples` is a list of exact string
+  identifiers or null writing slots. Replicate counts are required; a group expands only its
+  supplied samples. Positive controls need a label. Do not enumerate an NTC as a sample.
+- `gel`: `row_capacities` is a nonempty list of actual integer well capacities. Optional
+  `marker_lanes` supplies a list of 1-based reserved lane numbers for each row, accompanied
+  by `marker_label` if any lanes are reserved. Every reaction is loaded once. No marker is
+  inferred. Unused wells are allowed; missing capacity is an error.
+
+The user's QIA gel convention is 12 wells per row. Both bundled examples explicitly use
+`"row_capacities": [12]`. A requested marker consumes one of these 12 wells; twelve PCR
+products plus a marker require another row. This does not change the eight-tube strip default.
+
+Optional fields:
+
+- `ntc_overrides`: list of `{primer_pair, program, count}` for used combinations. Default
+  count is one per combination, irrespective of the number of groups/replicates. Zero is
+  permitted only as an explicit choice. Positive controls are only the declared groups.
+- `strip_size`: integer 1..24, default 8. `mix_programs`: boolean, default false.
+- `share_mixes`: boolean, default true. Shared mixes require the same primer pair, names,
+  volumes and stock values/units. Reordered components and equivalent decimal spellings
+  compare equally. Units with different spelling do not merge. A conflicting recipe for
+  one pair/program is rejected rather than choosing an arbitrary NTC recipe.
+- `synthetic`: boolean, default false; true prints a prominent example notice.
+- `results`: boolean, default false; adds only an empty observations table when true.
+- `language`: default `en`; `labels`: optional custom display-label dictionary. The renderer
+  exposes label keys in `tools/pcr_bench_pdf.py` (`LABELS`). Other languages require all
+  labels translated. Non-ASCII Latin text requires `--font path/to/covering.ttf`. Identifiers
+  are never translated. RTL and complex shaping are explicitly unsupported by this renderer;
+  keep the validated JSON and use a suitable alternate renderer with visual review.
+
+Tube order follows program insertion order, then group/sample/replicate order; NTCs follow
+the declared reactions within each program. Null slots remain distinct physical tubes.
+The two-column key is the only sample-to-tube key; reaction metadata remains in JSON.
+Mix excess multiplies only pooled components. Template/water is always per tube, outside the mix.
+Limits of 10,000 total reactions and 1,000 repeats per block bound accidental oversized inputs.
+
+## Synthetic examples
+
+`fixtures/examples/pcr-bench-single.json`: three sample slots x two repeats, one declared positive
+and one automatic NTC = eight tubes. Includes a leading-zero ID and blank handwriting slots.
+
+`fixtures/examples/pcr-bench-multiple.json`: five samples in each of two programs, plus one NTC
+per program = twelve tubes. Two cycling blocks demonstrate cycle summation. Program separation
+leaves two unused positions per strip. Both programs use the same compatible pooled recipe.
+These fixtures are also shipped under the same paths in the generated plugin package.

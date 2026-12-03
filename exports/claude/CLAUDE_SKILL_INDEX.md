@@ -1,5 +1,5 @@
 ARF version: 0.3.0
-Canonical SHA-256: f68eb6d803ff964939dc954bbe393780bbda0e691bbaddb4b046431154ee63f2
+Canonical SHA-256: 02e311ea6cda4f35920e68f02e7f5b15f1b4c53195ded3bddee9e418a370df5c
 Generated snapshot; no automatic synchronization.
 
 # Skill index
@@ -31,6 +31,7 @@ Generated snapshot; no automatic synchronization.
 | molecular-assay-development | P1 | Develop molecular assay strategies from specimen preparation through detection or quantification, including mechanism-specific controls and comparison with a separate reference method; add genotype calling only when relevant. | Use ARF skill `molecular-assay-development` |
 | ncbi-database-search | P1 | Find and retrieve relevant public NCBI records for an explicitly defined organism, gene or accession question. | Use ARF skill `ncbi-database-search` |
 | nucleotide-variant-analysis | P1 | Describe nucleotide differences against a validated reference while preserving strand, positions and uncertainty. | Use ARF skill `nucleotide-variant-analysis` |
+| pcr-bench-sheet | P1 | Turn an already-defined PCR experiment into a validated printable bench sheet with reaction counts, master mixes, thermal programs, tube mapping and gel loading. | Use ARF skill `pcr-bench-sheet` |
 | pcr-troubleshooting | P1 | Diagnose reported PCR failure or unexpected bands using experimental evidence and prioritized control-based explanations. | Use ARF skill `pcr-troubleshooting` |
 | phylogenetic-analysis | P1 | Plan, run with available vetted engines, or review a phylogenetic analysis with alignment, model and support checks. | Use ARF skill `phylogenetic-analysis` |
 | primer-specificity-validation | P1 | Evaluate whether supplied PCR primers are plausibly specific in a declared biological and database context. | Use ARF skill `primer-specificity-validation` |

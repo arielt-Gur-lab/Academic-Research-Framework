@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 VERSION=(ROOT/"VERSION").read_text(encoding="utf-8").strip()
-OPS={"doi-validation":"doi","citation-verification":"evidence","claim-evidence-mapping":"evidence",
+OPS={"pcr-bench-sheet":"pcr-bench","doi-validation":"doi","citation-verification":"evidence","claim-evidence-mapping":"evidence",
      "statistical-assumption-validation":"statistics","data-integrity-validation":"sample-ids",
      "accession-number-validation":"reference","reference-sequence-validation":"reference",
      "blast-search-and-interpretation":"blast","primer-specificity-validation":"pcr","in-silico-pcr":"pcr",
@@ -86,7 +86,7 @@ def source_files():
     files=[ROOT/name for name in ("VERSION","AGENTS.md","README.md","LICENSE","requirements.lock",".codex/config.toml","registry/dependencies.json")]
     for directory,pattern in ((".agents/skills","*/SKILL.md"),("agents/portable-definitions","*.md"),
                               ("workflows","*.json"),("workflows","*.md"),("tools","*.py"),("tools","*.ps1"),
-                              ("references","*.md"),("templates","*"),("documentation","*.md"),
+                              ("references","*.md"),("fixtures/examples","pcr-bench-*.json"),("templates","*"),("documentation","*.md"),
                               ("tools/report_assets","*.css"),("tools/report_assets","*.js")):
         files.extend((ROOT/directory).glob(pattern))
     return sorted(set(files),key=lambda p:p.relative_to(ROOT).as_posix())
@@ -114,8 +114,8 @@ def build():
                        "content_policy":"references/content-audiences.md","output_selection":"consumer-dependent",
                        "operation":OPS.get(name),"validation":"See reports; structural validity is not scientific validation",
                        "upstream_decisions":"registry/upstream-candidates.json"})
-    if len(skills)!=52:
-        raise ValueError(f"expected 52 canonical skills, found {len(skills)}")
+    if len(skills)!=53:
+        raise ValueError(f"expected 53 canonical skills, found {len(skills)}")
     agents=[]
     for path in sorted((ROOT/"agents/portable-definitions").glob("*.md")):
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",path.stem):
@@ -232,7 +232,7 @@ neither automatic access nor synchronization; verify the version/hash after ever
 
 1. Open ChatGPT in your own account and create a Project, for example Academic Research Framework.
 2. In Project settings → Instructions, paste CHATGPT_PROJECT_INSTRUCTIONS.md (including its version).
-3. Upload the five other CHATGPT_*.md files from this bundle. CORE_SKILLS contains all 52 actual
+3. Upload the five other CHATGPT_*.md files from this bundle. CORE_SKILLS contains all 53 actual
    skill procedures and shared references, and AGENT_REGISTRY contains all 13 full role definitions. These are not links
    to inaccessible local files. File limits depend on plan; if only a smaller allowance is
    available, prioritize CORE_SKILLS, AGENT_REGISTRY and USAGE_EXAMPLES.
@@ -329,8 +329,10 @@ UNVERIFIED/NOT TESTED rather than inventing results.
                   "Portable roles in agents/portable-definitions are instructions; this package does not install Codex native roles.\n"
                   "Use original evidence, preserve IDs/coordinates, distinguish predictions from validation, and require human scientific review.\n"
                   "Do not edit this generated distribution as a separate source; update the canonical repository and regenerate.\n")
-    for name in ("arf.py","public_api.py","workflow.py","report.py","content_contract.py"):
+    for name in ("arf.py","public_api.py","workflow.py","report.py","content_contract.py","pcr_bench.py","pcr_bench_pdf.py"):
         package_write(Path("tools")/name,read(ROOT/"tools"/name))
+    for path in sorted((ROOT/"fixtures/examples").glob("pcr-bench-*.json")):
+        package_write(path.relative_to(ROOT),read(path))
     for path in sorted((ROOT/"tools/report_assets").glob("*")):
         if path.suffix in {".css",".js"}:
             package_write(path.relative_to(ROOT),read(path))

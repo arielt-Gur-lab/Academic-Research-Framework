@@ -26,7 +26,7 @@ class ExportIntegrity(unittest.TestCase):
         self.base = Path(self.tmp.name)
         self.repo = self.base / "repository"
         self.repo.mkdir()
-        for directory in (".agents/skills", "agents/portable-definitions", "workflows", "tools", "references", "templates", "documentation"):
+        for directory in (".agents/skills", "agents/portable-definitions", "workflows", "tools", "references", "templates", "documentation", "fixtures/examples"):
             shutil.copytree(ROOT / directory, self.repo / directory,
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         for name in ("VERSION", "AGENTS.md", "LICENSE", "README.md", "requirements.lock", ".codex/config.toml", "registry/dependencies.json"):
@@ -67,6 +67,19 @@ class ExportIntegrity(unittest.TestCase):
         self.build()
         after = {p.name: p.read_bytes() for p in (self.repo / "exports").glob("*.zip")}
         self.assertEqual(after, before)
+
+    def test_pcr_skill_and_executable_resources_ship_together(self):
+        import subprocess
+        package = self.repo/'plugins/academic-research-framework'
+        registry = json.loads((self.repo/'registry/skills.json').read_text())
+        self.assertEqual(next(s for s in registry['skills'] if s['name']=='pcr-bench-sheet')['operation'], 'pcr-bench')
+        for name in ('tools/pcr_bench.py','tools/pcr_bench_pdf.py','references/pcr-bench-sheet.md',
+                     'fixtures/examples/pcr-bench-single.json','fixtures/examples/pcr-bench-multiple.json'):
+            self.assertEqual((package/name).read_text(encoding='utf-8'),(self.repo/name).read_text(encoding='utf-8'))
+        command = [sys.executable,'-B',str(package/'tools/arf.py'),'analyze','pcr-bench',str(package/'fixtures/examples/pcr-bench-single.json')]
+        ran = subprocess.run(command,cwd=self.base,capture_output=True,text=True)
+        self.assertEqual(ran.returncode,0,ran.stderr)
+        self.assertEqual(json.loads(ran.stdout)['result']['reaction_count'],8)
 
     def test_changed_skill_requires_regeneration(self):
         path = next((self.repo / ".agents/skills").glob("*/SKILL.md"))
