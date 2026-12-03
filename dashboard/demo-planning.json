@@ -1,24 +1,24 @@
 {
   "schema": "arf-scientific-report/1",
-  "title": "Research planning: turn incomplete findings into a defensible next experiment",
+  "title": "Materials science | Allocating 12 tests before a research deadline",
   "synthetic": true,
   "language": "en",
   "human_review": "pending",
   "sources": [
     {
       "file": "demo-planning-input.json",
-      "sha256": "9f64e699ef4d96c6ebfd99207a5f8c8276ce0391f40f0e6b95e0ca972712163f"
+      "sha256": "a5eccf99e90c72952cd54bb249825faf5dcf0726b97bb9ce794ae7ff0784a23c"
     }
   ],
   "analyses": [
     {
       "schema": "arf-report-section/1",
-      "title": "Research planning: turn incomplete findings into a defensible next experiment",
+      "title": "Materials science | Allocating 12 tests before a research deadline",
       "status": "ILLUSTRATIVE_REVIEW",
       "kind": "interpretation",
       "provenance": {
         "source": "fixtures/showcase.json",
-        "source_sha256": "40f6885690c70fb2bb67a865ff45ed5dc88127db4b0fefef4dafa8c576acc848",
+        "source_sha256": "70abb111bf56c348cf088e6c66e8ab21bcabad6304fbe449366077f24613834e",
         "execution": "Authored educational walkthrough; not an independent agent run.",
         "relevant_skills": [
           "research-progress-review",
@@ -27,24 +27,48 @@
         ]
       },
       "notes": [
-        "Research question: What should the project do next when controls fail and a deadline is approaching?",
-        "Worked deliverable: Spend the available day investigating the positive no-template control and repeating a small controlled batch. Include a no-template control, extraction blank, known positive and appropriate inhibition assessment. Preserve earlier runs as uninterpretable or limited records rather than deleting them. Advance to sample interpretation only after control acceptance criteria pass; confirm representative product identity using an appropriate method before making target-specific claims. Broad field sampling and product-readiness work remain downstream."
+        "Research question: Which experiments should a thermal-energy-storage materials project run next to distinguish formulation effects from processing effects and choose a candidate for further study?",
+        "Worked deliverable: Use the eight fresh-batch slots for a balanced 2 × 2 comparison of B and D at X and Y, with two independent batches per cell. Randomize characterization order where feasible and retain batch, curing and instrument identifiers. Treat previous results as contextual evidence rather than silently pooling across campaigns. This design addresses the process confounding in the two leading formulations; it does not establish a full filler-dose response or molecular mechanism. Rank the newly characterized formulation-condition combinations using P9. In weeks 3–5, test two independent batches from each of the two highest-ranked eligible combinations for 100-cycle mass loss. If only one combination qualifies, use two cycling slots for it and keep the other two unallocated pending review; if none qualifies, stop candidate validation and revise the research question. A candidate that meets all three screening thresholds is promising for further validation, not field-ready or proven optimal."
       ],
       "tables": [
         {
           "caption": "Supplied synthetic evidence",
           "rows": [
             {
-              "source": "Run A",
-              "evidence": "Expected-size bands in 6/8 field extracts; no extraction blank or inhibition control; target identity unconfirmed."
+              "source": "P1 — project objectives",
+              "evidence": "Screen phase-change composite formulations for thermal conductivity >=0.80 W/(m K), latent heat >=140 J/g and mass loss <=2% after 100 thermal cycles. These are project screening thresholds, not industry standards."
             },
             {
-              "source": "Run B",
-              "evidence": "Known positive amplified, but the no-template control also amplified."
+              "source": "P2 — formulation A, reference",
+              "evidence": "Two independently prepared batches at curing condition X: conductivity 0.62 and 0.65 W/(m K); latent heat 165 and 162 J/g. One cycling result: 1.1% mass loss."
             },
             {
-              "source": "Constraint",
-              "evidence": "One laboratory day available this week. The immediate decision is whether sample results are interpretable, not whether the assay is field-ready."
+              "source": "P3 — formulation B, low filler",
+              "evidence": "Two independent batches at X: conductivity 0.82 and 0.86; latent heat 151 and 148. No cycling result."
+            },
+            {
+              "source": "P4 — formulation C, high filler",
+              "evidence": "Two independent batches at Y: conductivity 1.01 and 1.05; latent heat 135 and 132. No cycling result."
+            },
+            {
+              "source": "P5 — formulation D, intermediate filler",
+              "evidence": "One batch at Y: conductivity 0.94; latent heat 146. No cycling result. No independent repeat."
+            },
+            {
+              "source": "P6 — process log",
+              "evidence": "Curing condition changed from X to Y between B and C. No formulation has been prepared under both conditions. Instrument check passed; batch-to-batch variability at Y is not established."
+            },
+            {
+              "source": "P7 — competing explanations",
+              "evidence": "H1: filler fraction drives the conductivity/latent-heat trade-off. H2: curing condition contributes to the observed change. Both are working hypotheses, not established mechanisms."
+            },
+            {
+              "source": "P8 — resources and deadline",
+              "evidence": "Six weeks remain. Twelve test slots total: eight fresh-batch characterization slots in weeks 1–2 (each includes conductivity and latent heat), and four 100-cycle tests in weeks 3–5. Each cycling test uses one previously characterized batch; four specimens can be run in parallel. Week 6 is reserved for analysis and writing. Material for A–D is available."
+            },
+            {
+              "source": "P9 — decision rule",
+              "evidence": "Prioritize a candidate that meets both fresh-property thresholds in two independently prepared batches at the same curing condition. Among eligible candidates prioritize the higher minimum observed conductivity; if tied, higher minimum latent heat. Then require <=2% mass loss in each of two cycling tests before calling the candidate promising for further validation."
             }
           ]
         },
@@ -52,19 +76,29 @@
           "caption": "Reasoning and consequences",
           "rows": [
             {
-              "finding": "Run B is compromised by contamination or another false-positive mechanism.",
-              "basis": "Amplified no-template control",
-              "consequence": "Resolve the failure before interpreting positives."
+              "finding": "B is the strongest existing replicated fresh-property candidate; D is promising but unreplicated.",
+              "basis": "P3, P5, P9",
+              "consequence": "B passes both thresholds in two batches; D passes in one. Neither has cycling evidence."
             },
             {
-              "finding": "Run A does not establish target identity or reliable negatives.",
-              "basis": "Missing extraction blank, inhibition assessment and identity confirmation",
-              "consequence": "Do not combine 6/8 into a prevalence or sensitivity estimate."
+              "finding": "C has higher conductivity but misses the latent-heat threshold in both batches.",
+              "basis": "P4, P9",
+              "consequence": "Do not select C solely on conductivity. Preserve it as a mechanistic comparison."
             },
             {
-              "finding": "The next decision depends on control validity.",
-              "basis": "One-day constraint",
-              "consequence": "Prioritize a controlled diagnostic run over collecting more field samples."
+              "finding": "Formulation and curing are confounded in the existing record.",
+              "basis": "P2–P7",
+              "consequence": "Measure B and D under both X and Y; comparisons within formulation and curing condition are needed."
+            },
+            {
+              "finding": "A full four-formulation by two-condition design with two batches per cell would require 16 fresh slots.",
+              "basis": "P2–P8",
+              "consequence": "The eight-slot limit forces a trade-off. Focus new characterization on B and D; do not claim the whole design space was optimized."
+            },
+            {
+              "finding": "Cycling evidence is a separate decision gate.",
+              "basis": "P8–P9",
+              "consequence": "Reserve four slots for two eligible formulation-condition combinations, two independent batches each. Do not spend them before fresh-property results are reviewed."
             }
           ]
         },
@@ -72,26 +106,31 @@
           "caption": "Next actions and completion criteria",
           "rows": [
             {
-              "priority": "1 — prerequisite",
-              "action": "Investigate contamination sources and rerun controls in a bounded diagnostic batch.",
-              "completion": "Controls meet prespecified acceptance criteria; retain failures and corrective actions."
+              "priority": "1 | Weeks 1–2 | 8 slots",
+              "action": "Prepare and characterize B-X (2), B-Y (2), D-X (2), D-Y (2).",
+              "completion": "Eight independent batch records; each has conductivity, latent heat and curing metadata."
             },
             {
-              "priority": "2 — after controls pass",
-              "action": "Confirm product identity and reassess ambiguous/negative extracts.",
-              "completion": "Identity evidence and inhibition checks support interpretation."
+              "priority": "2 | End of week 2 | gate",
+              "action": "Compare B versus D at each cure and X versus Y within each formulation; apply P9 to new batches.",
+              "completion": "Eligibility and rank documented; no mechanism asserted from screening contrasts alone."
             },
             {
-              "priority": "3 — later",
-              "action": "Define the validation design for intended use.",
-              "completion": "Sensitivity/specificity claims tied to a suitable reference and independent samples."
+              "priority": "3 | Weeks 3–5 | up to 4 slots",
+              "action": "Cycle the top two eligible combinations (two independent batches per combination). If fewer qualify, leave unused slots unallocated.",
+              "completion": "Each tested combination has two batch-specific mass-loss results; both must meet the threshold."
+            },
+            {
+              "priority": "4 | Week 6",
+              "action": "Prepare results and limitations; retain failed and incomplete batches. Compare against the original objectives.",
+              "completion": "Decision and evidence matrix complete; distinguish screening, process comparison and remaining validation."
             }
           ]
         }
       ],
       "limitations": [
-        "The run records are fictional. No experiment, diagnostic validation or external tracker update occurred.",
-        "The plan is an illustrative decision aid, not laboratory certification."
+        "All formulations, measurements, thresholds and resources are fictional but internally specified. No material was prepared or characterized.",
+        "The allocation is a justified feasible plan, not the result of numerical optimization, a power analysis or independent agent execution. Two batches per cell provide limited precision; domain review of feasibility and thresholds remains pending."
       ]
     }
   ]

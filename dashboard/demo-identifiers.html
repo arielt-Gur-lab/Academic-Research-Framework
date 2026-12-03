@@ -1,0 +1,144 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Survey research: check participant IDs before merging records</title><style>:root{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#243347;background:#f3f5f7;--line:#dce3ea;--muted:#536579;--accent:#176c72}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:40px auto;padding:0 28px}h1{font-size:2.4rem;line-height:1.2;letter-spacing:-.035em;margin:.35em 0 .6em}h2{font-size:1.4rem;margin:.2em 0 .8em}p{max-width:85ch}section,.report-header{background:white;border:1px solid var(--line);border-radius:8px;padding:28px;margin-bottom:24px}.report-header{border-top:5px solid var(--accent)}.eyebrow{font-size:.76rem;font-weight:650;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0}.status{display:inline-block;padding:4px 10px;margin:0 0 16px;border:1px solid #b6cbd1;background:#edf4f5;font:650 .8rem ui-monospace,monospace;border-radius:4px}.notice,.synthetic{padding:12px 16px;border-inline-start:4px solid #b77921;background:#fff7e7;font-size:.92rem}.synthetic{font-weight:650}.findings{color:#8c3f1d}.actions{display:flex;gap:10px;flex-wrap:wrap}button,input{font:inherit}button{cursor:pointer;color:var(--accent);background:#f5f9f9;border:1px solid #bdced2;border-radius:4px;padding:7px 12px}button:hover{background:#e7f0f0}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3372a5;outline-offset:2px}.table-block{margin:20px 0}.filter{display:inline-flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted);max-width:100%;flex-wrap:wrap}.filter input{border:1px solid #bfcbd5;border-radius:4px;padding:7px 10px;width:230px;max-width:100%}.row-count{font-size:.8rem;color:var(--muted);margin-inline-start:14px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px;text-align:start}caption{text-align:start;font-weight:650;color:#344c61;padding:7px 0}th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top;overflow-wrap:anywhere;min-width:80px}th{background:#f0f4f7;white-space:nowrap;text-align:start}th button{border:0;background:none;color:#243347;padding:0;text-align:start;font-weight:650}tbody tr:nth-child(even){background:#fafbfd}td{max-width:440px}.missing,.empty{color:#775c36;font-style:italic}details{border-top:1px solid var(--line);padding:12px 0;margin-top:12px}summary{cursor:pointer;font-weight:600;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.77rem;background:#f6f8fa;padding:16px;max-height:400px;overflow:auto}figure{margin:20px 0}svg{display:block;width:100%;height:auto;min-width:450px;background:#fbfcfd;border:1px solid var(--line);border-radius:4px;color:var(--accent)}svg text{font:13px system-ui;fill:#344c61}.small{font-size:10px}.axis{stroke:#a6b6c5;stroke-width:2}.feature,circle{fill:#277e83}figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}.codon{font-size:1.7rem}.codon code{background:#edf4f5;padding:5px 12px}.codon span{font-size:.95rem;color:var(--muted);margin-inline-start:12px}.alignment>div{display:flex;white-space:nowrap}.alignment strong{flex:0 0 160px;font:12px ui-monospace,monospace;padding:4px}.alignment code{display:flex}.base,.coordinates span{display:inline-block;text-align:center;width:32px;flex:0 0 32px;font:13px/26px ui-monospace,monospace}.base-A{background:#e5f1e5}.base-C{background:#e4edf8}.base-G{background:#fff2ce}.base-T{background:#f8e4e4}.base-other{background:#eee}.variable{text-decoration:underline;text-decoration-thickness:2px;font-weight:700}.coordinates span{font-size:10px}footer{font-size:.8rem;color:var(--muted);padding:0 0 40px}html[dir=rtl] .scroll table{direction:rtl}html[dir=rtl] svg{direction:ltr}@media(max-width:650px){main{margin:15px auto;padding:0 12px}section,.report-header{padding:18px}h1{font-size:1.8rem}th,td{padding:8px}.row-count{display:block;margin:6px 0}}@media print{@page{size:A4;margin:14mm}:root{font-size:10pt;background:white;color:black}main{max-width:none;margin:0;padding:0}section,.report-header{border:0;border-radius:0;padding:0;margin:0 0 18pt}h1{font-size:23pt}h2{font-size:15pt;break-after:avoid}.actions,.filter,.row-count{display:none!important}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}th,td{min-width:0;padding:5pt;white-space:normal!important;word-break:break-word}thead{display:table-header-group}tr{break-inside:avoid}tr[hidden]{display:table-row!important}pre{max-height:none;overflow:visible;font-size:7pt}details::details-content{content-visibility:visible}details{break-inside:auto}svg{min-width:0;max-height:240mm}figure{break-inside:avoid}.alignment>div{white-space:normal}.alignment code{flex-wrap:wrap}.alignment strong{flex-basis:90px}.base,.coordinates span{width:20px;flex-basis:20px}a{color:black}footer{padding-bottom:0}}
+
+figure{overflow-x:auto}
+/* Scientific identifiers are indivisible; intrinsic column widths grow with their contents. */
+table{table-layout:auto}
+th,td,pre{overflow-wrap:normal;word-break:normal;hyphens:none}
+td{max-width:none}
+.word,td a{white-space:nowrap}
+@media print{
+  figure{overflow:visible}
+  table{table-layout:auto;zoom:var(--print-scale,1)}
+  th,td{word-break:normal;overflow-wrap:normal}
+}
+</style></head><body><main><nav><a href="showcase.html">Back to demonstrations</a></nav><header class="report-header"><p class="eyebrow">ARF · Scientific research output</p><h1>Survey research: check participant IDs before merging records</h1><p class="synthetic">SYNTHETIC DEMONSTRATION DATA · Not evidence about real samples, publications or assays.</p><p>Human scientific review pending. Analysis status describes the bounded check; it does not certify biological validity.</p><div class="actions"><button id="print" type="button">Print report</button><button id="reset" type="button">Reset filters</button><button id="download" type="button">Download report JSON</button></div></header><section><h2>Findings at a glance</h2><div class="table-block"><label class="filter">Filter Analysis status <input type="search" placeholder="Search all columns" /></label><span class="row-count" aria-live="polite"></span><div class="scroll"><table><caption>Analysis status</caption><thead><tr><th scope="col"><button type="button" data-sort="0">analysis<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="1">status<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="2">evidence kind<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="3">human review<span aria-hidden="true"> ↕</span></button></th></tr></thead><tbody><tr><td><span class="word">Sample</span> <span class="word">Ids</span></td><td><span class="word">INVALID</span></td><td><span class="word">deterministic</span> <span class="word">check</span> <span class="word">/</span> <span class="word">prediction;</span> <span class="word">see</span> <span class="word">limitations</span></td><td><span class="word">pending</span></td></tr><tr><td><span class="word">Interpretation</span> <span class="word">and</span> <span class="word">next</span> <span class="word">decision</span></td><td><span class="word">HUMAN_REVIEW_PENDING</span></td><td><span class="word">interpretation</span></td><td><span class="word">pending</span></td></tr></tbody></table></div></div></section><section id="analysis-1"><header><p class="eyebrow">deterministic check / prediction; see limitations</p><h2>01 · Sample Ids</h2><p class="status">INVALID</p></header><ul class="findings"><li>MISSING_SAMPLE_ID</li><li>DUPLICATE_SAMPLE_ID</li><li>IDENTIFIER_WHITESPACE</li></ul><div class="table-block"><label class="filter">Filter Analysis results and limitations <input type="search" placeholder="Search all columns" /></label><span class="row-count" aria-live="polite"></span><div class="scroll"><table><caption>Analysis results and limitations</caption><thead><tr><th scope="col"><button type="button" data-sort="0">field<span aria-hidden="true"> ↕</span></button></th><th scope="col"><button type="button" data-sort="1">value<span aria-hidden="true"> ↕</span></button></th></tr></thead><tbody><tr><td><span class="word">unique_count</span></td><td><span class="word">7</span></td></tr></tbody></table></div></div><details><summary>Complete structured result</summary><pre dir="ltr">{
+  &quot;status&quot;: &quot;INVALID&quot;,
+  &quot;findings&quot;: [
+    &quot;MISSING_SAMPLE_ID&quot;,
+    &quot;DUPLICATE_SAMPLE_ID&quot;,
+    &quot;IDENTIFIER_WHITESPACE&quot;
+  ],
+  &quot;sample_ids&quot;: [
+    &quot;001&quot;,
+    &quot;01&quot;,
+    &quot;002&quot;,
+    &quot;007&quot;,
+    &quot;007&quot;,
+    &quot;&quot;,
+    &quot;009 &quot;,
+    &quot;010&quot;
+  ],
+  &quot;unique_count&quot;: 7,
+  &quot;rows&quot;: [
+    {
+      &quot;participant_id&quot;: &quot;001&quot;,
+      &quot;site&quot;: &quot;A&quot;,
+      &quot;score&quot;: &quot;18&quot;
+    },
+    {
+      &quot;participant_id&quot;: &quot;01&quot;,
+      &quot;site&quot;: &quot;A&quot;,
+      &quot;score&quot;: &quot;21&quot;
+    },
+    {
+      &quot;participant_id&quot;: &quot;002&quot;,
+      &quot;site&quot;: &quot;B&quot;,
+      &quot;score&quot;: &quot;19&quot;
+    },
+    {
+      &quot;participant_id&quot;: &quot;007&quot;,
+      &quot;site&quot;: &quot;B&quot;,
+      &quot;score&quot;: &quot;16&quot;
+    },
+    {
+      &quot;participant_id&quot;: &quot;007&quot;,
+      &quot;site&quot;: &quot;C&quot;,
+      &quot;score&quot;: &quot;22&quot;
+    },
+    {
+      &quot;participant_id&quot;: &quot;&quot;,
+      &quot;site&quot;: &quot;C&quot;,
+      &quot;score&quot;: &quot;17&quot;
+    },
+    {
+      &quot;participant_id&quot;: &quot;009 &quot;,
+      &quot;site&quot;: &quot;C&quot;,
+      &quot;score&quot;: &quot;20&quot;
+    },
+    {
+      &quot;participant_id&quot;: &quot;010&quot;,
+      &quot;site&quot;: &quot;A&quot;,
+      &quot;score&quot;: &quot;23&quot;
+    }
+  ]
+}</pre></details><details><summary>Methods, parameters and provenance</summary><pre dir="ltr">{
+  &quot;framework_version&quot;: &quot;0.3.0&quot;,
+  &quot;operation&quot;: &quot;sample-ids&quot;,
+  &quot;input_sha256&quot;: &quot;44864db0bdd95817682a6edffebdb1697fc8ef7bd97062224cd07a1e264dcc06&quot;,
+  &quot;parameters&quot;: {
+    &quot;identifier_column&quot;: &quot;participant_id&quot;,
+    &quot;csv&quot;: &quot;participant_id,site,score\n001,A,18\n01,A,21\n002,B,19\n007,B,16\n007,C,22\n,C,17\n009 ,C,20\n010,A,23\n&quot;
+  },
+  &quot;result_sha256&quot;: &quot;3bcb387f4a9ff5a9f830cd230b64c6c11380b93f0797df356812126a91969d1b&quot;,
+  &quot;human_review&quot;: &quot;pending&quot;
+}</pre></details></section><section id="analysis-2"><header><p class="eyebrow">interpretation</p><h2>02 · Interpretation and next decision</h2><p class="status">HUMAN_REVIEW_PENDING</p></header><p>Question: can a one-row-per-participant survey export be joined to follow-up records?</p><p>Preserve 001 and 01 as distinct strings. Repeated 007, a blank ID and a trailing space must be investigated against original records before joining. Do not silently deduplicate, trim or infer a replacement ID.</p><p class="notice">Synthetic survey records. The operation checks identifier integrity; it cannot establish which person a record belongs to, correct IDs or verify a real join.</p><details><summary>Methods and provenance (supplied, not independently verified)</summary><pre dir="ltr">{
+  &quot;execution&quot;: &quot;Interpretation authored for the example; preceding identifier check computed at build time.&quot;,
+  &quot;relevant_skills&quot;: [
+    &quot;sample-metadata-management&quot;
+  ]
+}</pre></details></section><footer>Offline report · All records are included when printing, including filtered rows and methods. Original scientific artifacts must be retained alongside this report.</footer></main><script type="application/json" id="report-data">{"schema": "arf-scientific-report/1", "title": "Survey research: check participant IDs before merging records", "synthetic": true, "language": "en", "human_review": "pending", "sources": [{"file": "demo-identifiers-input.json", "sha256": "81a8805acb1e946ca232e37451d15dac5d9366d9a32931490eb826763ad10851"}], "analyses": [{"framework_version": "0.3.0", "operation": "sample-ids", "input_sha256": "44864db0bdd95817682a6edffebdb1697fc8ef7bd97062224cd07a1e264dcc06", "parameters": {"identifier_column": "participant_id", "csv": "participant_id,site,score\n001,A,18\n01,A,21\n002,B,19\n007,B,16\n007,C,22\n,C,17\n009 ,C,20\n010,A,23\n"}, "result": {"status": "INVALID", "findings": ["MISSING_SAMPLE_ID", "DUPLICATE_SAMPLE_ID", "IDENTIFIER_WHITESPACE"], "sample_ids": ["001", "01", "002", "007", "007", "", "009 ", "010"], "unique_count": 7, "rows": [{"participant_id": "001", "site": "A", "score": "18"}, {"participant_id": "01", "site": "A", "score": "21"}, {"participant_id": "002", "site": "B", "score": "19"}, {"participant_id": "007", "site": "B", "score": "16"}, {"participant_id": "007", "site": "C", "score": "22"}, {"participant_id": "", "site": "C", "score": "17"}, {"participant_id": "009 ", "site": "C", "score": "20"}, {"participant_id": "010", "site": "A", "score": "23"}]}, "result_sha256": "3bcb387f4a9ff5a9f830cd230b64c6c11380b93f0797df356812126a91969d1b", "human_review": "pending"}, {"schema": "arf-report-section/1", "title": "Interpretation and next decision", "status": "HUMAN_REVIEW_PENDING", "kind": "interpretation", "provenance": {"execution": "Interpretation authored for the example; preceding identifier check computed at build time.", "relevant_skills": ["sample-metadata-management"]}, "notes": ["Question: can a one-row-per-participant survey export be joined to follow-up records?", "Preserve 001 and 01 as distinct strings. Repeated 007, a blank ID and a trailing space must be investigated against original records before joining. Do not silently deduplicate, trim or infer a replacement ID."], "limitations": ["Synthetic survey records. The operation checks identifier integrity; it cannot establish which person a record belongs to, correct IDs or verify a real join."]}]}</script><script>'use strict';
+const blocks = [...document.querySelectorAll('.table-block')];
+function count(block) {
+  const rows = [...block.querySelectorAll('tbody tr')];
+  block.querySelector('.row-count').textContent = `${rows.filter(r => !r.hidden).length} / ${rows.length} records`;
+}
+for (const block of blocks) {
+  const input = block.querySelector('input');
+  input.addEventListener('input', () => {
+    const term = input.value.toLocaleLowerCase();
+    for (const row of block.querySelectorAll('tbody tr')) row.hidden = !row.textContent.toLocaleLowerCase().includes(term);
+    count(block);
+  });
+  for (const button of block.querySelectorAll('[data-sort]')) button.addEventListener('click', () => {
+    const col = Number(button.dataset.sort), th = button.closest('th');
+    const asc = th.getAttribute('aria-sort') !== 'ascending';
+    for (const other of block.querySelectorAll('th')) other.removeAttribute('aria-sort');
+    th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+    const body = block.querySelector('tbody');
+    const rows = [...body.rows];
+    rows.sort((a,b) => {
+      const x = a.cells[col].textContent, y = b.cells[col].textContent;
+      const numeric = /^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i;
+      const order = numeric.test(x) && numeric.test(y) ? Number(x)-Number(y) : x.localeCompare(y, undefined, {numeric:true});
+      return (asc ? 1 : -1) * order;
+    });
+    body.append(...rows);
+  });
+  count(block);
+}
+document.querySelector('#reset').addEventListener('click', () => {
+  for (const block of blocks) { const input = block.querySelector('input'); input.value = ''; input.dispatchEvent(new Event('input')); }
+});
+let openBeforePrint;
+window.addEventListener('beforeprint', () => {
+  openBeforePrint = [...document.querySelectorAll('details')].map(el => [el,el.open]);
+  for (const [el] of openBeforePrint) el.open = true;
+  for (const table of document.querySelectorAll('table')) {
+    table.style.removeProperty('--print-scale');
+    // A4 with 14 mm margins: scale wide tables together; never split an identifier.
+    const available = Math.min(table.parentElement.clientWidth, 182 * 96 / 25.4);
+    const width = Math.max(table.getBoundingClientRect().width, table.scrollWidth);
+    table.style.setProperty('--print-scale', Math.min(1, available / width));
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const [el,open] of openBeforePrint || []) el.open = open;
+  for (const table of document.querySelectorAll('table')) table.style.removeProperty('--print-scale');
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+document.querySelector('#download').addEventListener('click', () => {
+  const blob = new Blob([document.querySelector('#report-data').textContent], {type:'application/json'});
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = 'scientific-report.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script></body></html>

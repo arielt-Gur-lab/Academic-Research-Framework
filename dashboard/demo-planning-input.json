@@ -1,17 +1,41 @@
 {
-  "question": "What should the project do next when controls fail and a deadline is approaching?",
+  "question": "Which experiments should a thermal-energy-storage materials project run next to distinguish formulation effects from processing effects and choose a candidate for further study?",
   "records": [
     {
-      "source": "Run A",
-      "evidence": "Expected-size bands in 6/8 field extracts; no extraction blank or inhibition control; target identity unconfirmed."
+      "source": "P1 — project objectives",
+      "evidence": "Screen phase-change composite formulations for thermal conductivity >=0.80 W/(m K), latent heat >=140 J/g and mass loss <=2% after 100 thermal cycles. These are project screening thresholds, not industry standards."
     },
     {
-      "source": "Run B",
-      "evidence": "Known positive amplified, but the no-template control also amplified."
+      "source": "P2 — formulation A, reference",
+      "evidence": "Two independently prepared batches at curing condition X: conductivity 0.62 and 0.65 W/(m K); latent heat 165 and 162 J/g. One cycling result: 1.1% mass loss."
     },
     {
-      "source": "Constraint",
-      "evidence": "One laboratory day available this week. The immediate decision is whether sample results are interpretable, not whether the assay is field-ready."
+      "source": "P3 — formulation B, low filler",
+      "evidence": "Two independent batches at X: conductivity 0.82 and 0.86; latent heat 151 and 148. No cycling result."
+    },
+    {
+      "source": "P4 — formulation C, high filler",
+      "evidence": "Two independent batches at Y: conductivity 1.01 and 1.05; latent heat 135 and 132. No cycling result."
+    },
+    {
+      "source": "P5 — formulation D, intermediate filler",
+      "evidence": "One batch at Y: conductivity 0.94; latent heat 146. No cycling result. No independent repeat."
+    },
+    {
+      "source": "P6 — process log",
+      "evidence": "Curing condition changed from X to Y between B and C. No formulation has been prepared under both conditions. Instrument check passed; batch-to-batch variability at Y is not established."
+    },
+    {
+      "source": "P7 — competing explanations",
+      "evidence": "H1: filler fraction drives the conductivity/latent-heat trade-off. H2: curing condition contributes to the observed change. Both are working hypotheses, not established mechanisms."
+    },
+    {
+      "source": "P8 — resources and deadline",
+      "evidence": "Six weeks remain. Twelve test slots total: eight fresh-batch characterization slots in weeks 1–2 (each includes conductivity and latent heat), and four 100-cycle tests in weeks 3–5. Each cycling test uses one previously characterized batch; four specimens can be run in parallel. Week 6 is reserved for analysis and writing. Material for A–D is available."
+    },
+    {
+      "source": "P9 — decision rule",
+      "evidence": "Prioritize a candidate that meets both fresh-property thresholds in two independently prepared batches at the same curing condition. Among eligible candidates prioritize the higher minimum observed conductivity; if tied, higher minimum latent heat. Then require <=2% mass loss in each of two cycling tests before calling the candidate promising for further validation."
     }
   ],
   "synthetic": true

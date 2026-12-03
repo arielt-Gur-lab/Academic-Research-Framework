@@ -402,6 +402,22 @@
       "upstream_decisions": "registry/upstream-candidates.json"
     },
     {
+      "name": "pcr-bench-sheet",
+      "description": "Turn an already-defined PCR experiment into a validated printable bench sheet with reaction counts, master mixes, thermal programs, tube mapping and gel loading.",
+      "version": "0.3.0",
+      "priority": "P1",
+      "path": ".agents/skills/pcr-bench-sheet/SKILL.md",
+      "sha256": "84064eb187b7a9eeb377cbcbafd3805758caf84289b4fc7d3422b5b3ea3986f6",
+      "provenance": "original-arf",
+      "decision": "DEVELOP",
+      "implementation": "bounded deterministic utility plus scientific procedure",
+      "content_policy": "references/content-audiences.md",
+      "output_selection": "consumer-dependent",
+      "operation": "pcr-bench",
+      "validation": "See reports; structural validity is not scientific validation",
+      "upstream_decisions": "registry/upstream-candidates.json"
+    },
+    {
       "name": "pcr-troubleshooting",
       "description": "Diagnose reported PCR failure or unexpected bands using experimental evidence and prioritized control-based explanations.",
       "version": "0.3.0",

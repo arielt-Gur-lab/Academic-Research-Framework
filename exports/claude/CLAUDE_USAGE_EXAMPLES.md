@@ -1,12 +1,14 @@
 ARF version: 0.3.0
-Canonical SHA-256: f68eb6d803ff964939dc954bbe393780bbda0e691bbaddb4b046431154ee63f2
+Canonical SHA-256: 02e311ea6cda4f35920e68f02e7f5b15f1b4c53195ded3bddee9e418a370df5c
 Generated snapshot; no automatic synchronization.
 
 # Everyday use
 
+- Discover a skill: "Is there an ARF skill for my question? Read and apply the smallest relevant
+  set of skills. If none fits, tell me. Return the requested result, not a workflow unless needed."
 - Specific skill: "Use ARF skill citation-verification on the attached paper and claims.
   Separate metadata checks from whether the paper supports each claim. State access limits."
-- Agent role: "Use the Evidence Validator role. Review the original supplied evidence before
+- Optional agent role: "Use the Evidence Validator role. Review the original supplied evidence before
   reading my interpretation. If you cannot delegate, label this a single-model review."
 - Combined skills: "Use scientific-literature-search, doi-validation, claim-evidence-mapping,
   then critical-paper-reading for my question. Save the search terms and unresolved sources."
@@ -27,7 +29,7 @@ Generated snapshot; no automatic synchronization.
 - Version check: "Read the ARF version and canonical SHA-256 from uploaded files. Report
   conflicting versions; do not invent the hash or assume the latest local repository is loaded."
 
-Workflow examples, in order: literature search → verification → critique → summary;
+Optional workflow examples, in order: literature search → verification → critique → summary;
 sequence QC → reference/variant checks → reproducibility review; primer QC → authorized
 specificity analysis → limitations; hypothesis → experimental/statistical review → critique;
 manuscript → citations → peer review → revision; project status → gaps → prioritized plan;

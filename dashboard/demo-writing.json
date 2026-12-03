@@ -1,24 +1,24 @@
 {
   "schema": "arf-scientific-report/1",
-  "title": "Scientific writing: replace an overclaim with traceable interpretation",
+  "title": "Environmental science | Revising a heat-mitigation manuscript",
   "synthetic": true,
   "language": "en",
   "human_review": "pending",
   "sources": [
     {
       "file": "demo-writing-input.json",
-      "sha256": "23ad5082653a7a5dc23d1321bf054e124d7adc7b6ea094f01f0d7a248c7507e3"
+      "sha256": "9604ad2b51a3682a077b6963df46935cbd70515f3a8513ca41b4ff7f02f04ed8"
     }
   ],
   "analyses": [
     {
       "schema": "arf-report-section/1",
-      "title": "Scientific writing: replace an overclaim with traceable interpretation",
+      "title": "Environmental science | Revising a heat-mitigation manuscript",
       "status": "ILLUSTRATIVE_REVIEW",
       "kind": "interpretation",
       "provenance": {
         "source": "fixtures/showcase.json",
-        "source_sha256": "40f6885690c70fb2bb67a865ff45ed5dc88127db4b0fefef4dafa8c576acc848",
+        "source_sha256": "70abb111bf56c348cf088e6c66e8ab21bcabad6304fbe449366077f24613834e",
         "execution": "Authored educational walkthrough; not an independent agent run.",
         "relevant_skills": [
           "academic-writing-improvement",
@@ -27,24 +27,36 @@
         ]
       },
       "notes": [
-        "Research question: How should a results paragraph change when the evidence supports less than the draft claims?",
-        "Worked deliverable: The assay examined colony diameter on agar and did not test plant infection or field efficacy (E1). The estimated difference between treatments was 3 response units (95% CI -5 to 11; p=0.42), leaving differences in either direction compatible with the reported interval (E2). These results do not establish equivalence, which would require justified equivalence bounds and an appropriate analysis. Plant-level efficacy and practical use remain to be evaluated."
+        "Research question: How should a manuscript distinguish measured surface cooling, uncertain air-temperature changes and unmeasured health benefits?",
+        "Worked deliverable: Across 48 street segments observed on six clear summer afternoons, shaded segments had lower surface temperatures than unshaded segments (difference -4.2 °C, 95% CI -5.6 to -2.8). The estimated air-temperature difference at 1.5 m was -0.4 °C (95% CI -1.1 to +0.3). These observational comparisons do not isolate the effect of canopy from differences in pavement and other site characteristics. The available interaction analysis does not establish comparable cooling across neighborhoods. Personal heat exposure, nighttime cooling and health outcomes were not evaluated."
       ],
       "tables": [
         {
           "caption": "Supplied synthetic evidence",
           "rows": [
             {
-              "source": "Draft paragraph",
-              "evidence": "Our compound prevents grapevine infection in the field. The treatments were equally effective because their difference was not significant. This confirms a practical solution."
+              "source": "W1 — draft abstract",
+              "evidence": "Tree canopy reduced neighborhood heat by 4.2 degrees and protected residents from heat-related illness. Cooling was equally effective in all neighborhoods."
             },
             {
-              "source": "E1 — supplied observation",
-              "evidence": "Colony diameter was measured on agar; no plant infection or field experiment was performed."
+              "source": "W2 — Methods, sampling",
+              "evidence": "Observational comparison of 24 shaded and 24 unshaded street segments on six clear summer afternoons; paired by neighborhood, not randomized. Surface temperature measured by infrared instrument; air temperature at 1.5 m."
             },
             {
-              "source": "E2 — supplied summary",
-              "evidence": "Difference 3 response units; 95% CI -5 to 11; p=0.42; no prespecified equivalence margin."
+              "source": "W3 — Results, surface temperature",
+              "evidence": "Shaded minus unshaded surface temperature: -4.2 °C (95% CI -5.6 to -2.8). The supplied interval uses a model accounting for repeated segment observations."
+            },
+            {
+              "source": "W4 — Results, air temperature",
+              "evidence": "Shaded minus unshaded air temperature: -0.4 °C (95% CI -1.1 to +0.3). Same measurement periods; no nighttime data."
+            },
+            {
+              "source": "W5 — supplement",
+              "evidence": "Neighborhood interaction p=0.31; no equivalence bounds or neighborhood-specific precision estimates supplied. Shaded segments also differed in pavement material."
+            },
+            {
+              "source": "W6 — study scope",
+              "evidence": "No personal exposure, health records or intervention cost data were collected."
             }
           ]
         },
@@ -52,19 +64,24 @@
           "caption": "Reasoning and consequences",
           "rows": [
             {
-              "finding": "Field prevention exceeds the measured endpoint.",
-              "basis": "E1",
-              "consequence": "Replace field efficacy with the agar-assay scope."
+              "finding": "The strongest result concerns surface temperature, not general neighborhood heat.",
+              "basis": "W2–W4",
+              "consequence": "Name the endpoint and sampling period; report the air-temperature estimate separately."
             },
             {
-              "finding": "Nonsignificance is not equivalence.",
-              "basis": "E2",
-              "consequence": "Report uncertainty rather than equal effectiveness."
+              "finding": "An observational comparison does not isolate a causal canopy effect.",
+              "basis": "W2, W5",
+              "consequence": "Describe an association and acknowledge residual confounding by pavement."
             },
             {
-              "finding": "Practical readiness was not evaluated.",
-              "basis": "E1 and E2",
-              "consequence": "Remove the deployment claim and name the missing validation."
+              "finding": "A nonsignificant interaction does not demonstrate uniform cooling.",
+              "basis": "W5",
+              "consequence": "Remove the equivalence claim; report that heterogeneity remains insufficiently characterized."
+            },
+            {
+              "finding": "Health protection is unmeasured.",
+              "basis": "W6",
+              "consequence": "Remove the health-effect conclusion from the abstract and discussion; distinguish motivation from findings."
             }
           ]
         },
@@ -73,20 +90,25 @@
           "rows": [
             {
               "priority": "1",
-              "action": "Verify the endpoint, units and interval against the original analysis.",
-              "completion": "Each quantitative statement traces to an inspected source."
+              "action": "Reconcile abstract, figures and results against W2–W5.",
+              "completion": "Every numerical claim identifies its endpoint, units, comparison and uncertainty."
             },
             {
               "priority": "2",
-              "action": "Align the abstract, discussion and title with the same scope.",
-              "completion": "No field-efficacy or equivalence claim remains unsupported."
+              "action": "Inspect original model specification and segment-level data, including pavement and repeated measures.",
+              "completion": "Model assumptions and intervals verified or explicitly unresolved."
+            },
+            {
+              "priority": "3",
+              "action": "Restrict the discussion to the measured scope; identify design needed for causal or health claims.",
+              "completion": "No unmeasured effect is presented as an observed result."
             }
           ]
         }
       ],
       "limitations": [
-        "E1 and E2 are synthetic teaching records, not real citations.",
-        "The revision is authored demonstration text; no manuscript review by an independent agent occurred."
+        "All manuscript fragments and values are synthetic. No underlying dataset, model or published article was inspected.",
+        "The revised abstract is an authored example, not an independently reviewed manuscript."
       ]
     }
   ]

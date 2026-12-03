@@ -1,13 +1,29 @@
 {
-  "question": "Can 12 leaves from each of two plants establish a treatment effect?",
+  "question": "Can a reading-support intervention be evaluated across 12 classrooms without confounding treatment with school, teacher or assessment timing?",
   "records": [
     {
-      "source": "Draft protocol",
-      "evidence": "One treated plant and one control plant; 12 leaves measured per plant; analyze 24 leaves as independent observations."
+      "source": "D1 — research aim",
+      "evidence": "Estimate the effect of eight weeks of supplementary reading instruction on a prespecified standardized reading score, compared with usual teaching."
     },
     {
-      "source": "Available resources",
-      "evidence": "16 plants in four greenhouse shelf blocks; treatment is applied to whole plants; no variance or target effect is supplied."
+      "source": "D2 — recruitment",
+      "evidence": "Three schools, four eligible classes per school, approximately 24 pupils per class. Each class has a different teacher. Intervention is delivered to the entire class."
+    },
+    {
+      "source": "D3 — proposed allocation",
+      "evidence": "School A starts now (four intervention classes); schools B and C provide eight control classes. Investigators plan a pupil-level t-test."
+    },
+    {
+      "source": "D4 — timetable",
+      "evidence": "All three schools can start in the same two-week window. Each can host two intervention classes and two usual-teaching classes. One coach can support at most six classes."
+    },
+    {
+      "source": "D5 — pilot records",
+      "evidence": "Pupil reading scores vary by class; the pilot has only two classes and provides no credible intraclass correlation estimate. Schools use different routine reading assessments."
+    },
+    {
+      "source": "D6 — follow-up",
+      "evidence": "Transfers and absences are expected. The intervention teachers cannot be blinded; an external assessor can score a common test without allocation labels."
     }
   ],
   "synthetic": true

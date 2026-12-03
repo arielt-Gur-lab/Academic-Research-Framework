@@ -1,12 +1,12 @@
 ARF version: 0.3.0
-Canonical SHA-256: f68eb6d803ff964939dc954bbe393780bbda0e691bbaddb4b046431154ee63f2
+Canonical SHA-256: 02e311ea6cda4f35920e68f02e7f5b15f1b4c53195ded3bddee9e418a370df5c
 Generated snapshot; no automatic synchronization.
 
 # ChatGPT Classic setup and compatibility
 
 1. Open ChatGPT in your own account and create a Project, for example Academic Research Framework.
 2. In Project settings → Instructions, paste CHATGPT_PROJECT_INSTRUCTIONS.md (including its version).
-3. Upload the five other CHATGPT_*.md files from this bundle. CORE_SKILLS contains all 52 actual
+3. Upload the five other CHATGPT_*.md files from this bundle. CORE_SKILLS contains all 53 actual
    skill procedures and shared references, and AGENT_REGISTRY contains all 13 full role definitions. These are not links
    to inaccessible local files. File limits depend on plan; if only a smaller allowance is
    available, prioritize CORE_SKILLS, AGENT_REGISTRY and USAGE_EXAMPLES.

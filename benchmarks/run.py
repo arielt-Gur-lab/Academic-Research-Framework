@@ -18,6 +18,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
 SPEC = importlib.util.spec_from_file_location("arf_benchmark_target", ROOT / "tools" / "arf.py")
 arf = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(arf)
