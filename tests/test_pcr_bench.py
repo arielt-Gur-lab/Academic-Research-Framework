@@ -147,6 +147,42 @@ class PCRBench(unittest.TestCase):
         self.assertGreater(len(reader.pages),1)
         self.assertIn('Gel loading','\n'.join(page.extract_text() for page in reader.pages))
 
+
+    @unittest.skipUnless(importlib.util.find_spec('reportlab') and importlib.util.find_spec('pypdf'), 'optional PDF inspection packages unavailable')
+    def test_canonical_design_section_order_and_reference_case(self):
+        from io import BytesIO
+        from pypdf import PdfReader
+        from pcr_bench_pdf import render
+        p=fixture()
+        p['experiment']='Synthetic reference-layout case'
+        p['groups']=[dict(recipe='R1',program='A',samples=[None]*11,replicates=1)]
+        reader=PdfReader(BytesIO(render(analyze('pcr-bench',p))))
+        self.assertEqual(len(reader.pages),1)
+        body=reader.pages[0].extract_text()
+        sections=['01  Experiment','02  Master mix','03  Thermal program','04  PCR strip map',
+                  '05  Sample key','06  Gel loading']
+        # Normalize whitespace; some PDF extractors combine adjacent runs.
+        body=' '.join(body.split())
+        indexes=[body.index(' '.join(label.split())) for label in sections]
+        self.assertEqual(indexes,sorted(indexes))
+        for label in ('PCR BENCH SHEET','Operator:','13.2','Added','Total premix',
+                      'NTC','Gel / image ID:','No marker.','Notes:'):
+            self.assertIn(label,body)
+        self.assertNotIn('07 Results',body)
+        # Verify the full-width sections and side-by-side bottom panels geometrically.
+        positions={}
+        def visitor(txt,cm,tm,font,size):
+            for label in sections:
+                if ' '.join(label.split()) in ' '.join(txt.split()):
+                    positions[label]=(tm[4]*cm[0]+tm[5]*cm[2]+cm[4],
+                                      tm[4]*cm[1]+tm[5]*cm[3]+cm[5])
+        reader.pages[0].extract_text(visitor_text=visitor)
+        self.assertEqual(set(positions),set(sections))
+        xs=[positions[label][0] for label in sections[:4]]
+        self.assertLess(max(xs)-min(xs),2)
+        self.assertGreater(positions[sections[5]][0]-positions[sections[4]][0],200)
+        self.assertAlmostEqual(positions[sections[4]][1],positions[sections[5]][1],delta=2)
+
     @unittest.skipUnless(importlib.util.find_spec('reportlab'), 'optional ReportLab not installed')
     def test_language_configuration_requires_complete_labels(self):
         from pcr_bench_pdf import LABELS, render
