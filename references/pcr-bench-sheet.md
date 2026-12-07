@@ -17,9 +17,32 @@ space. The PDF command creates a same-stem JSON receipt with original parameters
 input hashes, result hash, PDF hash, Python/ReportLab versions and command. Output paths must be fresh.
 `VALIDATED_PLAN` means arithmetic/allocation validation, not experimental validation.
 
-Small plans use a measured compact layout: mix/program panels above a strip map, then a single
-two-column sample key beside gel instructions. The 8- and 12-tube fixtures fit one A4 page.
-Larger or longer content falls back to flowing pages, retaining readable text and writing space.
+## Canonical visual contract (default English)
+
+Reference: user-approved `CYP51_bench-7.12.26.pdf` (7 December 2026), portrait A4.
+This defines visual layout only, not scientific parameters. Use the deterministic renderer;
+do not redraw a one-off PDF. The layout is:
+
+- Large uppercase PCR BENCH SHEET title; experiment subtitle; Date, Operator, Run ID blanks.
+- Four-metric pale-blue strip: total reactions with control breakdown, mix equivalents with excess,
+  final reaction volume(s), total PCR cycles (per-program values if different).
+- 01 Experiment (navy #254D61): gene, primer pair, stock information, program, master-mix lot blank.
+- 02 Master mix (teal #256E65): full-width Reagent / 1× / actual equivalents × / Added table,
+  checkboxes per reagent, total premix and exact separate DNA/water dispensing instructions.
+- 03 Thermal program (purple #62537F): full-width Stage / Repeats / Temperature / time table.
+- 04 PCR strip map (navy): labeled strip and mix/program assignment, numeric tube cells only,
+  dash-marked unused positions; mixed strips explicitly label per-tube assignment.
+- 05 Sample key (teal) and 06 Gel loading (ochre #806329) side by side when measured to fit;
+  one key row per tube, blank handwriting cells, actual gel well ranges, marker only if requested,
+  gel/image ID and notes lines. Results only on explicit request.
+- Restrained dark ink, pale blue-gray header and alternating white/pale rows; readable sans serif,
+  thin grid, modest margins; footer identifies plan validation and source hash.
+
+Keep 01–04 full width, including on large or multi-program plans. If the measured compact
+layout does not fit, flow onto additional A4 pages without shrinking writing space or dropping
+reactions. Translated/custom-label output retains the existing translation-compatible renderer.
+Use exact validated values, never import scientific values from the reference. Visual inspection
+of every output page is required separately from arithmetic validation.
 Numeric input is bounded to at most nine decimal places, eighteen significant digits and values
 below 1e10 to keep decimal arithmetic exact within the supported calculation bounds.
 
