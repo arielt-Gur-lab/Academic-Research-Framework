@@ -10,6 +10,26 @@ metadata:
 
 # pcr-bench-sheet
 
+## Economy default
+
+Use the lowest-cost available model capable of preserving the input schema, calling local tools
+and inspecting the rendered PDF. Prefer low reasoning effort where supported. Determine cost
+from the host's current model catalog or configured economy tier; do not guess prices from model
+names or claim that an untested model is proven sufficient. An explicit user model choice wins.
+When the host supports authorized per-task model selection, select that economy model. If selection
+is available only through delegation, use at most one economy worker with just this skill, its
+reference and the supplied experiment; do not build a reviewer team or repeat the worker's work.
+This is a routing instruction, not a native per-skill model setting: SKILL.md cannot itself change
+the active chat model. If the host cannot switch or delegate, briefly disclose that limitation
+and use the current model only for input preparation and the required visual check.
+
+Run the existing deterministic scripts for all calculations, allocation and PDF generation;
+do not rewrite them, calculate manually, browse for routine setup or rerun the ARF test suite
+for each bench sheet. For complete JSON input, go directly to the PDF command, which validates
+the plan itself. Ask for missing scientific facts in one concise request. Retain every required
+validation and visual check. Escalate model capability only for a demonstrated parsing or layout
+failure; missing experimental parameters require the user's facts, not a more expensive model.
+
 ## Required inputs
 
 Experiment title, gene and primer names, explicit sample/primer-pair/program/replicate combinations,

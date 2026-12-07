@@ -407,7 +407,7 @@
       "version": "0.3.0",
       "priority": "P1",
       "path": ".agents/skills/pcr-bench-sheet/SKILL.md",
-      "sha256": "84064eb187b7a9eeb377cbcbafd3805758caf84289b4fc7d3422b5b3ea3986f6",
+      "sha256": "65c4ef802e19a13e0b600f227aaa2cc1e20aa33d9fb99843755e7932218a12ee",
       "provenance": "original-arf",
       "decision": "DEVELOP",
       "implementation": "bounded deterministic utility plus scientific procedure",
