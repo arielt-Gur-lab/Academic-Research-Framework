@@ -61,18 +61,29 @@ Read `references/pcr-bench-sheet.md` for the executable JSON schema and syntheti
    eight-position PCR strips. Other gel formats require their actual capacity.
 6. Run `python tools/pcr_bench_pdf.py input.json --output fresh.pdf` with the optional ReportLab
    dependency available. This revalidates the source and writes an A4 PDF and hashed JSON receipt.
-   Default language is English, with restrained section colors and repeatable headers. Prefer one
-   A4 page for small experiments; the renderer measures a two-column layout before using it and
-   paginates larger plans without shrinking text or removing writing space. Follow the
-   language/font options and renderer limits in the reference for another requested language.
+   Default English output MUST use the canonical CYP51 bench-sheet visual contract in the
+   reference, implemented by the renderer. Do not improvise a new layout or recreate the PDF
+   manually. Full-width experiment, master mix, thermal program and strip map; sample key and gel
+   loading side by side only when measured to fit. Paginate larger plans without shrinking text
+   or removing writing space. Follow the language/font options and renderer limits for translations.
 7. Render every PDF page to images and inspect legibility, clipping, table splits, blank writing
    space and identifier fidelity. Check the final PDF against the JSON before handing it to the bench.
+
+## Canonical output design
+
+The user-approved CYP51_bench-7.12.26.pdf is the visual standard, not a source of PCR conditions.
+Use portrait A4, a large uppercase title and experiment subtitle, writable Date / Operator / Run ID,
+a four-metric summary strip, numbered dark section bars (navy, teal, purple, navy, teal, ochre),
+light alternating table rows, reagent checkboxes, eight-position strip cells, and one two-column
+sample key next to gel instructions with handwritten notes when space permits. Use exact validated
+values and user-supplied names; never copy example concentrations, timings, counts or controls.
+Inspect the generated pages against this contract; do not claim visual verification without it.
 
 ## Expected outputs
 
 Printable English A4 PDF and separate source-linked JSON plan/receipt with counts, mixtures,
 reaction identities, strip positions, one sample key, gel allocation and explicit limitations.
-Keep the source JSON unchanged. Date and run identifier remain writable at the top.
+Keep the source JSON unchanged. Date, operator and run identifier remain writable at the top.
 
 ## Content audience
 
