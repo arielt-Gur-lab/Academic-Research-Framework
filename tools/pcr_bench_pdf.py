@@ -272,12 +272,12 @@ def canonical_sheet(data, plan, face, source_hash, compact=True):
         rows=[['Reagent', '1× (µL)', f'{eq}× (µL)', 'Added']]
         for c in mix['components']:
             reagent=c['name']
-            if c['stock_unit']!='neat' and c['name'] not in ():
+            if c['stock_unit']!='neat':
                 reagent+=f" ({c['stock_value']} {c['stock_unit']})"
             rows.append([reagent,vol(c['volume_ul']),vol(c['total_ul']),''])
         rows.append(['Total premix',vol(mix['mix_ul']),vol(mix['total_mix_ul']),''])
         t=table(rows,[width*.64,width*.135,width*.135,width*.09],centers=(1,2,3))
-        t.setStyle(TableStyle([('FONTNAME',(0,-1),(-1,-1),bold)]))
+        t._cellvalues[-1] = [p(v, centered_bold if j else strong) for j,v in enumerate(rows[-1])]
         # Draw checkboxes as vector cells: not dependent on Unicode glyph coverage.
         for i in range(1,len(rows)-1):
             mark=Table([['']],colWidths=[8],rowHeights=[8])
@@ -295,7 +295,10 @@ def canonical_sheet(data, plan, face, source_hash, compact=True):
         for block in program['blocks']:
             steps=block['steps']
             def step(s):
-                return f"{s['temperature_c']}°C / "+('hold' if s.get('hold') else f"{s['seconds']} s")
+                if s.get('hold'): return f"{s['temperature_c']}°C / hold"
+                seconds=Decimal(str(s['seconds']))
+                duration=f'{seconds/60:.0f} min' if seconds>=120 and seconds%60==0 else f"{s['seconds']} s"
+                return f"{s['temperature_c']}°C / {duration}"
             finite=[s for s in steps if not s.get('hold')]
             if finite: rows.append([block['name'],block['repeats'],' → '.join(step(s) for s in finite)])
             if steps[-1].get('hold'): rows.append(['Final hold','—',step(steps[-1])])
